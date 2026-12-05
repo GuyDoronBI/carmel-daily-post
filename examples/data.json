@@ -1,4 +1,29 @@
-{"kicker":"החידוש של השבוע ב-Copilot","headline":"Copilot נכנס <em>למחלקת הכספים</em>","subtitle":"ה-Accounting skills ב-Excel וב-Cowork – כבר כאן","caveat":"בפריסה עולמית עד סוף נובמבר · דורש רישיון Copilot",
-"cards":[{"product":"Copilot","title":"התאמות בנק וספקים","line":"משווה יתרות ומוצא הפרשים"},
-{"product":"Copilot","title":"טיוטת פקודות יומן","line":"הפרשות, סיווגים – ובדיקת איזון"},
-{"product":"Copilot","title":"תיעוד מה שונה ולמה","line":"אתם בודקים ומאשרים"}]}
+{
+ "program": "Copilot",
+ "series_no": 13,
+ "date": "05.12.2026",
+ "kicker": "החידוש של השבוע ב-Copilot",
+ "headline": "Copilot נכנס <em>למחלקת הכספים</em>",
+ "subtitle": "התאמות בנק ופקודות יומן ישר מתוך אקסל",
+ "screenshot": "states/s2.png",
+ "focus": [
+  0.45,
+  0.35
+ ],
+ "video": true,
+ "bullets": [
+  [
+   "התאמות בנק וספקים",
+   "מוצא את ההפרשים לבד"
+  ],
+  [
+   "טיוטת פקודות יומן",
+   "מאוזנת ומוכנה לבדיקה"
+  ],
+  [
+   "תיעוד מה שונה ולמה",
+   "ואתם מאשרים"
+  ]
+ ],
+ "caveat": "בפריסה עולמית עד סוף נובמבר · דורש רישיון Copilot"
+}
