@@ -435,6 +435,7 @@ VMASK = Image.new("L", (1000, 1000), 0); ImageDraw.Draw(VMASK).rounded_rectangle
 
 def square_out(sq, now):
     out = sq.copy(); c = caption_at(now)
+    if now < bt(END0): put_static(out, "logo", 100, 62, max_w=170)   # Carmel logo in the corner all the way (the end card has the big one)
     if c: put_static(out, c[0], 540, SUB_Y, max_w=1050, alpha=c[1])
     return out
 
