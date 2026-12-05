@@ -26,7 +26,7 @@ BRAND = json.loads((ENGINE / "brand.json").read_text(encoding="utf-8")); C = dic
 PROG = d.get("program", ""); PT = BRAND.get("programs", {}).get(PROG, {}); C.update(PT.get("colors", {}))
 ICON = PT.get("icon", "💡"); COURSE = d.get("course") or ({"name": PT["course"], "url": PT["url"]} if PT.get("url") else None)
 series = (f'חידוש יומי #{d["series_no"]}' if d.get("series_no") else "חידוש יומי") + (f' · {d["date"]}' if d.get("date") else "")
-LOGO = (HERE / "logo.png").as_uri(); CHAR = (ENGINE / BRAND.get("character", "character.svg")).as_uri()
+LOGO = (HERE / "logo.png").as_uri(); CHAR = (ENGINE / BRAND.get("character", "character.png")).as_uri()
 
 CSS = f"""{FONT_FACE}
 *{{box-sizing:border-box;margin:0;padding:0}}

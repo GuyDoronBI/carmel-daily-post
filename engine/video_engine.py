@@ -115,7 +115,7 @@ def say(key, beat, extra=0.0):
 S = SPEC; SP = {}; SCENES = []; SECTIONS = []
 SP["tile"] = f'<div class="tile">{ICON}</div>'
 SP["series"] = f'<div class="series">{SERIES} · <bdi>{PROG or "Microsoft"}</bdi></div>'
-SP["char"] = f'<div class="char"><img src="{(HERE / BRAND.get("character", "character.svg")).as_uri()}"></div>'
+SP["char"] = f'<div class="char"><img src="{(HERE / BRAND.get("character", "character.png")).as_uri()}"></div>'
 SP["vhead"] = f'<div class="vhead">{ICON} <em>{SERIES}</em> · <bdi>{PROG or "Microsoft"}</bdi></div>'
 if COURSE:
     import qrcode
@@ -455,7 +455,7 @@ def vertical_out(BG, sq, now):
 
 def thumbnail(out):
     st = SPEC.get("thumb_state") or S["demo"][len(S["demo"]) // 2]["state"]
-    it = S["intro"]; logo = (HERE / BRAND["logo"]).as_uri(); ch = (HERE / BRAND.get("character", "character.svg")).as_uri()
+    it = S["intro"]; logo = (HERE / BRAND["logo"]).as_uri(); ch = (HERE / BRAND.get("character", "character.png")).as_uri()
     html = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;
