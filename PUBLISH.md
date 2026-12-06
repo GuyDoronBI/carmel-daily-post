@@ -1,6 +1,6 @@
 # פרסום הפוסט היומי
 
-The ONE publish procedure. Used (a) in the "אישור פוסט" conversation right after Guy approves, and (b) by the 10:00 task "פרסום פוסט" when the draft is still "pending".
+The ONE publish procedure. Used (a) in Guy's "אישור פוסט" conversation (his project conversation, woken daily at 04:41) right after Guy approves, and (b) by the 10:00 task "פרסום פוסט" when the draft is still "pending".
 Everything comes from the posts page artifact (slug `5c349782-d224-443f-a754-5b60b84e7d13`, title "פוסט יומי – חידושי מייקרוסופט | כרמל הדרכה", public: shared_live "public" + artifact_title on every publish, mode "patch"). No local files are needed.
 
 ## 0. Lock
@@ -31,6 +31,7 @@ Signed "סוכן פוסט יומי" – never Guy's name. No other version of th
 
 ## 6. Finish
 PushNotification to Guy: "פורסם: <program> – <item>" + VIDEO + SHORT, and whether the email went out.
+When publishing in Guy's approval conversation, also tell him there in a few short lines what was published and where (YouTube links, posts page, email sent). The day's approval page (drafts/<date>.json "preview") stays in the artifacts folder "אישור פוסטים"; do not delete it.
 
 ## Failure (top rule)
 A step in 1–4 fails → do NOT send the email; set the draft status back to "pending" if nothing was published yet, otherwise "failed" with what was done; push Guy + failure email (Gmail send_message from guydoron3@gmail.com to guy@guydoron.com; fallback Microsoft 365 outlook_send_mail): subject "תקלה בסוכן – פרסום פוסט – <DD.MM.YYYY HH:MM>", body: which step, the error, what was already published, "מה לעשות?".

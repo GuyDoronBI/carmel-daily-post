@@ -1,6 +1,6 @@
 # אישור פוסט – ההכנה היומית (04:00)
 
-Procedure for the scheduled task "אישור פוסט". Read STYLE.md and NARRATION.md first. Work fully on your own until step 8.
+Procedure for the scheduled task "אישור פוסט" (03:56). Read STYLE.md and NARRATION.md first. Work fully on your own through step 8, then finish. Steps APPROVAL and 9 happen in Guy's own conversation, not in the scheduled run.
 
 ## 0. Fixed resources
 - Repo: this repo (already cloned to /home/claude/carmel-daily-post). Use ONLY its engines; do not rewrite them.
@@ -39,16 +39,26 @@ publish_files (patch), label "draft YYYY-MM-DD", files:
 - drafts/YYYY-MM-DD.json: {"date","program","series_no","title","item","text" (with {{VIDEO}}/{{SHORT}}),"images":[...],"sources":[{"title","url"}],"course":{"name","url"},"yt_title","yt_desc","status":"pending","created":"<ISO time>","history":[]}
 (Video files are up to ~20 MB each; if a call is too large, publish the videos in a second call.) Take the new version id V.
 
-## 8. Ask Guy for approval (this conversation is "אישור פוסט")
-- First line of your reply: "אישור פוסט – DD.MM.YYYY".
-- Send him with SendUserFile: post.png (+ carousel), video.mp4, video_vertical.mp4, thumb.png. Then the post text in a SendUserMessage.
-- PushNotification: "אישור פוסט – DD.MM: <program> – <item>. מאשר? אם לא תאשר עד 10:00 – הפוסט יתפרסם."
-- End with a short message: "כתוב 'מאשר' כדי לפרסם עכשיו, או כתוב מה לתקן. אם לא תכתוב כלום עד 10:00 – אפרסם אוטומטית."
+## 8. Approval page (artifact) + notify Guy  (changed 06.12.2026)
+WHY: the scheduled run is a separate session that Guy does NOT see. Guy reviews the post on a private artifact page and approves in his project conversation (the "אישור פוסט" conversation that a separate scheduled task wakes at 04:41 – see APPROVAL below). Do not wait for him in this run.
+a. Build the page in a work folder: copy post/preview.html → index.html (do not change its design). Write posts.json = a JSON array with ONE object: {"date","title","image":"graphic.png","video":"square.mp4","text": draft text with {{VIDEO}} → "[קישור ליוטיוב – יתווסף בפרסום]" and {{SHORT}} → "[קישור – יתווסף בפרסום]","sources":[...]}.
+b. Create a NEW artifact with publish_files (no slug): files index.html + posts.json, title "אישור פוסט DD.MM.YYYY", icon "approval". It is private to Guy.
+c. Copy the media into it from the posts page with copy_file (from_slug 5c349782-d224-443f-a754-5b60b84e7d13, base_version = the new artifact's version): videos/<date>.mp4 → square.mp4, more_files: videos/<date>_v.mp4 → vertical.mp4, posts/<date>.png → graphic.png, videos/<date>_thumb.png → thumb.png.
+d. File it in Guy's artifacts folder "אישור פוסטים" (move_to_folder, folder_id 4b041ae2-9280-4f56-9359-06909ddc3cec). Never delete approval pages (deleting needs Guy's confirmation each time; he will ask to clean the folder himself).
+e. Check: list_files on the new artifact shows index.html, posts.json, square.mp4, vertical.mp4, graphic.png, thumb.png with the same sizes as on the posts page. The page makes a click anywhere on the graphic (which has a drawn "צפו בסרטון של דקה" button) replace it with the square video and play it, and also shows players for both videos. Any missing/mismatched file = failed step (top rule).
+f. Save the page in the draft: drafts/<date>.json gets "preview":{"slug","url"} (publish_files patch on the posts page).
+g. PushNotification: "אישור פוסט – DD.MM: <program> – <item>. הדף לאישור: <url>. מאשרים בשיחת אישור פוסט. אם לא תאשר עד 10:00 – הפוסט יתפרסם."
+h. Final reply: one line with the page link. Do NOT send files in this run; Guy does not see this session.
 
-## 9. When Guy answers in this conversation
+## APPROVAL (in Guy's conversation, woken daily at 04:41 by the task "הצגת פוסט לאישור")
+- Read drafts/<today>.json. If missing or status "failed": tell Guy in one line that today's draft is not ready and what the push/failure email said; stop.
+- Show Guy, in that conversation: first line "אישור פוסט – DD.MM.YYYY", program and item, the approval page link (preview.url) – the page shows the post exactly as on the posts page – and: "כתוב 'מאשר' כדי לפרסם עכשיו, או כתוב מה לתקן. אם לא תכתוב כלום עד 10:00 – אפרסם אוטומטית."
+- Give real links only. Never build file URLs by hand or send links you have not checked.
+
+## 9. When Guy answers in the approval conversation
 - "מאשר" (or a clear yes) → follow PUBLISH.md now.
-- A correction → FIRST update drafts/YYYY-MM-DD.json status "hold" (with the request in "history"), then fix only what he asked (keep everything else), re-render what changed, re-upload the changed files, show him the new version and ask again. Keep "hold" until he approves; on approval follow PUBLISH.md. (The 10:00 task does not publish a draft on hold.)
+- A correction → FIRST update drafts/YYYY-MM-DD.json status "hold" (with the request in "history"), then fix only what he asked (keep everything else), re-render what changed, re-upload the changed files, show him the new version and ask again. The 03:56 run's work folder does not exist in this conversation: a text-only fix is an edit of the draft text; a graphic or video fix means cloning the repo and redoing the needed parts of steps 4–6 here. After any fix, update the SAME approval page (its posts.json and/or media with publish_files / copy_file on its slug) and give Guy the same link again. Keep "hold" until he approves; on approval follow PUBLISH.md. (The 10:00 task does not publish a draft on hold.)
 - "לא לפרסם" → status "cancelled"; nothing is published today.
 
 ## Failure (top rule)
-Any step 1–7 fails → no draft with status "pending" is saved, nothing is published, nothing is sent to anyone but Guy. Push + failure email to Guy (from Gmail send_message guydoron3@gmail.com → guy@guydoron.com; if Gmail fails, Microsoft 365 outlook_send_mail): subject "תקלה בסוכן – אישור פוסט – <DD.MM.YYYY HH:MM>", body: which step, the error, "מה לעשות?".
+Any step 1–8 fails (incl. the approval page) → no draft with status "pending" is saved, nothing is published, nothing is sent to anyone but Guy. Push + failure email to Guy (from Gmail send_message guydoron3@gmail.com → guy@guydoron.com; if Gmail fails, Microsoft 365 outlook_send_mail): subject "תקלה בסוכן – אישור פוסט – <DD.MM.YYYY HH:MM>", body: which step, the error, "מה לעשות?".
