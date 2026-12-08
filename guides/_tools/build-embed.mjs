@@ -3,7 +3,7 @@
 // מה הסקריפט עושה:
 // 1. תוחם את כל העיצוב (CSS) של המדריך בתוך .cg-root, כדי שלא ישפיע על האתר.
 // 2. מקבע את המדריך למצב בהיר (האתר בהיר).
-// 3. הופך נתיבים יחסיים (תמונות, קישורים) לכתובות מלאות ב-GitHub Pages.
+// 3. הופך נתיבים יחסיים (תמונות, קישורים) לכתובות מלאות בשרת הקבצים של גיטהאב (raw).
 // 4. מחליף גלילה לראש החלון בגלילה לראש המדריך.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,7 @@ import { parse } from 'node-html-parser';
 
 const name = process.argv[2];
 if (!name) { console.error('usage: node build-embed.mjs <guide-folder>'); process.exit(1); }
-const BASE = `https://guydoronbi.github.io/carmel-daily-post/guides/${name}/`;
+const BASE = `https://raw.githubusercontent.com/GuyDoronBI/carmel-daily-post/main/guides/${name}/`;
 const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', name);
 const doc = parse(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'), { comment: false });
 
