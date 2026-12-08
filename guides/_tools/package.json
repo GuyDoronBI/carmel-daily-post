@@ -1,0 +1,2 @@
+{ "name": "guides-tools", "private": true, "type": "module",
+  "dependencies": { "node-html-parser": "^6.1.13", "postcss": "^8.4.47", "postcss-prefix-selector": "^1.16.1" } }
