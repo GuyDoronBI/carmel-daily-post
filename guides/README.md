@@ -4,7 +4,7 @@
 
 - `index.html` – המדריך המלא, עותק של הארטיפקט ב-claude.ai (לצפייה במדריך משתמשים בקישור לארטיפקט).
 - `embed.html` – גרסת הטמעה שהאתר של כרמל הדרכה מושך ומשלב בתוך דף. נוצרת אוטומטית, לא לערוך ידנית.
-- `embed-teaser.html` – גרסת טיזר (כשיש): דף הבית ופרקים 1 עד N מלאים, ובשאר הפרקים רק הכותרת וכפתור לטופס השארת פרטים באתר (אלמנט עם ID ‏guide-form). נבנית עם `--teaser=N`.
+- `embed-teaser.html` – גרסת טיזר (כשיש): דף הבית ופרקים 1 עד N מלאים, ובשאר הפרקים רק הכותרת וכפתור לטופס השארת פרטים באתר (אלמנט עם ID ‏guide-form). נבנית עם `--teaser=N` (כפתור לטופס: `--button=1`).
 - `fig/` – התמונות של המדריך.
 
 הכתובת הקבועה של כל מדריך (שרת הקבצים של גיטהאב, בלי צורך בהפעלת GitHub Pages):
@@ -24,4 +24,4 @@
 
 | תיקייה | מדריך | ארטיפקט | טיזר |
 |---|---|---|---|
-| power-query-copilot | Power Query בעזרת Copilot | https://claude.ai/artifact/49w8B6fyxYab2Sfs4S8Nkn | --teaser=2 |
+| power-query-copilot | Power Query בעזרת Copilot | https://claude.ai/artifact/49w8B6fyxYab2Sfs4S8Nkn | --teaser=3 |
