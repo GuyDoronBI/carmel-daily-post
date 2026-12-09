@@ -10,6 +10,10 @@
 הכתובת הקבועה של כל מדריך (שרת הקבצים של גיטהאב, בלי צורך בהפעלת GitHub Pages):
 `https://raw.githubusercontent.com/GuyDoronBI/carmel-daily-post/main/guides/<שם-התיקייה>/embed.html`
 
+## הטמעה באתר
+
+בווידג'ט HTML של אלמנטור מדביקים את `_tools/elementor-snippet.html`, ומחליפים את הכתובת ב-data-src (embed.html למדריך מלא, embed-teaser.html לטיזר). הקוד מושך את המדריך בדפדפן של הגולש ומציג אותו בתוך הדף.
+
 ## עדכון מדריך
 
 1. מעתיקים את כל קובצי הארטיפקט לתיקיית המדריך (index.html ו-fig/).

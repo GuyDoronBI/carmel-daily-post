@@ -1,0 +1,12 @@
+<div id="carmel-guide" data-src="https://raw.githubusercontent.com/GuyDoronBI/carmel-daily-post/main/guides/power-query-copilot/embed-teaser.html">טוען את המדריך...</div>
+<script>
+(function(){
+  var box = document.getElementById('carmel-guide');
+  fetch(box.getAttribute('data-src')).then(function(r){ return r.text(); }).then(function(html){
+    box.innerHTML = html;
+    box.querySelectorAll('script').forEach(function(old){
+      var s = document.createElement('script'); s.textContent = old.textContent; old.replaceWith(s);
+    });
+  }).catch(function(){ box.textContent = ''; });
+})();
+</script>
