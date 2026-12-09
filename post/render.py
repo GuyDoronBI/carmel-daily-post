@@ -9,7 +9,7 @@ data.json (Hebrew; <em> = accent colour, <b> = highlight, <bdi> for English insi
   "focus": [0.5, 0.4],                      # optional – point of the screenshot to keep in view (0..1)
   "bullets": [["title", "line"], x2-3],     # short; old "cards" [{"title","line"}] also work
   "caveat": "...",                          # one short line
-  "video": true,                            # adds a play badge "צפו בסרטון של דקה"
+  "video": true,                            # adds a caption strip (not a button): "רוצים לראות את זה בפעולה? הקישור לסרטון המלא נמצא בפוסט 👇"
   "slides": [{"title","line","screenshot","focus"}, ...]   # optional – bundle days: carousel out_1.png (cover) + one slide per item
 }
 Writes out.png (and out_2.png, out_3.png ... for a carousel). Every text line starts with a Hebrew word."""
@@ -42,8 +42,8 @@ h1 em,.b em{{font-style:normal;color:{C['accent']}}} h1 b{{color:{C['highlight']
 .sub{{font-size:34px;font-weight:600;color:#fff;margin-top:12px;line-height:1.3}}
 .shot{{position:relative;margin-top:26px;height:430px;border-radius:26px;overflow:hidden;border:6px solid #fff;box-shadow:0 22px 50px rgba(0,0,0,.45);background:#fff}}
 .shot img{{width:100%;height:100%;object-fit:cover}}
-.play{{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:14px;background:rgba(8,12,34,.86);border-radius:50px;padding:10px 26px 10px 12px;font-size:30px;font-weight:800}}
-.play i{{width:56px;height:56px;border-radius:50%;background:{C['accent']};display:flex;align-items:center;justify-content:center;font-style:normal;color:{C['bg_dark']};font-size:28px}}
+.vcap{{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(8,12,34,.92),rgba(8,12,34,.78));padding:14px 28px;font-size:29px;font-weight:700;color:#fff;text-align:right}}
+.vcap em{{font-style:normal;color:{C['accent']};font-weight:800}}
 .bl{{margin-top:26px;display:flex;flex-direction:column;gap:14px}}
 .b{{display:flex;gap:18px;align-items:baseline;font-size:34px;line-height:1.25}}
 .b .ck{{flex:none;width:44px;height:44px;border-radius:50%;background:{C['accent']};color:{C['bg_dark']};font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center;transform:translateY(6px)}}
@@ -61,7 +61,7 @@ bdi{{unicode-bidi:isolate;direction:ltr}}
 def shot(src, focus, play):
     if not src: return ""
     fx, fy = (focus or [0.5, 0.4])
-    pb = '<div class="play"><i>▶</i>צפו בסרטון של דקה</div>' if play else ""
+    pb = '<div class="vcap">רוצים לראות את זה בפעולה? <em>הקישור לסרטון המלא נמצא בפוסט 👇</em></div>' if play else ""
     return f'<div class="shot"><img src="{(BASE / src).as_uri()}" style="object-position:{fx * 100:.0f}% {fy * 100:.0f}%">{pb}</div>'
 
 
