@@ -25,5 +25,5 @@
 | תיקייה | מדריך | ארטיפקט | טיזר |
 |---|---|---|---|
 | power-query-copilot | Power Query בעזרת Copilot | https://claude.ai/artifact/49w8B6fyxYab2Sfs4S8Nkn | --teaser=3 (גם embed.html מלא) |
-| m365-copilot-map | מדריך Microsoft 365 Copilot – מפת היכולות | https://claude.ai/artifact/JhB7Wgtb5E2UjME7prSgJK | --teaser=3 (טיזר בלבד; בתיקייה רק התמונות של דף הבית ופרקים 1–3) |
-| excel-data-model | מודל נתונים בסיסי באקסל – מדריך למתחילים | https://claude.ai/artifact/VVQfWNYQqkNwM42LU9S1r7 | --teaser=3 (טיזר בלבד; בתיקייה רק התמונות של דף הבית ופרקים 0–3) |
+| m365-copilot-map | מדריך Microsoft 365 Copilot – מפת היכולות | https://claude.ai/artifact/JhB7Wgtb5E2UjME7prSgJK | --teaser=3 (גם embed.html מלא; F2_1 ו-F6_1 מטושטשים: שם קובץ ופרטי אייל) |
+| excel-data-model | מודל נתונים בסיסי באקסל – מדריך למתחילים | https://claude.ai/artifact/VVQfWNYQqkNwM42LU9S1r7 | --teaser=3 (גם embed.html מלא) |
