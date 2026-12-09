@@ -1,10 +1,10 @@
 # פרסום הפוסט היומי
 
-The ONE publish procedure. Used (a) in Guy's "אישור פוסט" conversation (his project conversation, woken daily at 04:41) right after Guy approves, and (b) by the 08:00 task "פרסום פוסט" when the draft is still "pending".
+The ONE publish procedure. Used (a) in Guy's "אישור פוסט" conversation (his project conversation, woken daily at 04:41) right after Guy approves, and (b) by the 12:00 task "פרסום פוסט" when the draft is still "pending".
 Everything comes from the posts page artifact (slug `5c349782-d224-443f-a754-5b60b84e7d13`, title "פוסט יומי – חידושי מייקרוסופט | כרמל הדרכה", public: shared_live "public" + artifact_title on every publish, mode "patch"). No local files are needed.
 
 ## 0. Lock
-read_file drafts/<YYYY-MM-DD>.json. Publish only if status is "pending" (10:00 task) or Guy approved in the conversation ("pending" or "hold"). If "publishing" or "published": stop (already handled). If "hold" (10:00 task) or "cancelled": do not publish.
+read_file drafts/<YYYY-MM-DD>.json. Publish only if status is "pending" (12:00 task) or Guy approved in the conversation ("pending" or "hold"). If "publishing" or "published": stop (already handled). If "hold" (12:00 task) or "cancelled": do not publish.
 Set status "publishing" (publish_files patch, drafts/<date>.json only) before anything else.
 
 ## 1. Public file URLs

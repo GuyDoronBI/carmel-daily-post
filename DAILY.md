@@ -52,12 +52,12 @@ h. Final reply: one line with the page link. Do NOT send files in this run; Guy 
 
 ## APPROVAL (in Guy's conversation, woken daily at 04:41 by the task "הצגת פוסט לאישור")
 - Read drafts/<today>.json. If missing or status "failed": tell Guy in one line that today's draft is not ready and what the push/failure email said; stop.
-- Show Guy, in that conversation: first line "אישור פוסט – DD.MM.YYYY", program and item, the approval page link (preview.url) – the page shows the post exactly as on the posts page – and: "כתוב 'מאשר' כדי לפרסם עכשיו, או כתוב מה לתקן. אם לא תכתוב כלום עד 10:00 – אפרסם אוטומטית."
+- Show Guy, in that conversation: first line "אישור פוסט – DD.MM.YYYY", program and item, the approval page link (preview.url) – the page shows the post exactly as on the posts page – and: "כתוב 'מאשר' כדי לפרסם עכשיו, או כתוב מה לתקן. אם לא תכתוב כלום עד 12:00 – אפרסם אוטומטית."
 - Give real links only. Never build file URLs by hand or send links you have not checked.
 
 ## 9. When Guy answers in the approval conversation
 - "מאשר" (or a clear yes) → follow PUBLISH.md now.
-- A correction → FIRST update drafts/YYYY-MM-DD.json status "hold" (with the request in "history"), then fix only what he asked (keep everything else), re-render what changed, re-upload the changed files, show him the new version and ask again. The 03:56 run's work folder does not exist in this conversation: a text-only fix is an edit of the draft text; a graphic or video fix means cloning the repo and redoing the needed parts of steps 4–6 here. After any fix, update the SAME approval page (its posts.json and/or media with publish_files / copy_file on its slug) and give Guy the same link again. Keep "hold" until he approves; on approval follow PUBLISH.md. (The 10:00 task does not publish a draft on hold.)
+- A correction → FIRST update drafts/YYYY-MM-DD.json status "hold" (with the request in "history"), then fix only what he asked (keep everything else), re-render what changed, re-upload the changed files, show him the new version and ask again. The 03:56 run's work folder does not exist in this conversation: a text-only fix is an edit of the draft text; a graphic or video fix means cloning the repo and redoing the needed parts of steps 4–6 here. After any fix, update the SAME approval page (its posts.json and/or media with publish_files / copy_file on its slug) and give Guy the same link again. Keep "hold" until he approves; on approval follow PUBLISH.md. (The 12:00 task does not publish a draft on hold.)
 - "לא לפרסם" → status "cancelled"; nothing is published today.
 
 ## Failure (top rule)
