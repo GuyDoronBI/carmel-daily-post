@@ -1,0 +1,156 @@
+<!-- גרסת הטמעה. נוצר אוטומטית מתוך index.html. לא לערוך ידנית. -->
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: methodical manual, calm and exact.
+   IDEA: a printed software manual with a timetable-like chapter index.
+   PICTURE: the real annotated screenshots carry each step.
+   COLOUR and TYPE: Carmel Training brand - navy #2B2C76, green #066758, lime #86BF3F; red kept for screenshot marks; Assistant.
+   LAYOUT: sticky chapter index on the right, one chapter per view, step cards. */
+.cg-root.cg-root.cg-root{color-scheme:light;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#555,#aaa);--line:light-dark(#ddd,#333);--soft:light-dark(#F2F4F8,#1a1a1a);--red:#e4002b;--navy:light-dark(#2B2C76,#b3b5f2);--green:light-dark(#066758,#5fc2a8);--lime:#86BF3F}
+.cg-root.cg-root.cg-root *{box-sizing:border-box;min-width:0}
+.cg-root.cg-root.cg-root{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,Arial,sans-serif;overflow-x:clip}
+.cg-root.cg-root.cg-root .wrap{direction:rtl;text-align:right}
+.cg-root.cg-root.cg-root bdi{unicode-bidi:isolate}
+.cg-root.cg-root.cg-root a{color:inherit}
+@media (prefers-reduced-motion:reduce){.cg-root.cg-root.cg-root *,.cg-root.cg-root.cg-root *::before,.cg-root.cg-root.cg-root *::after{animation:none!important;transition:none!important}}
+
+
+.cg-root.cg-root.cg-root .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px max(3vw,16px);background:var(--bg);border-bottom:3px solid var(--navy)}
+.cg-root.cg-root.cg-root .top .logo{flex:none;height:58px;width:auto;background:#fff;padding:4px 10px;border-radius:10px;display:block}
+.cg-root.cg-root.cg-root .top .brand{font-weight:800;text-decoration:none;color:var(--navy)}
+.cg-root.cg-root.cg-root .top .cur{color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-root.cg-root.cg-root .menu{display:none;margin-inline-start:auto;border:2px solid var(--navy);background:none;color:var(--navy);font:700 18px Assistant;min-width:44px;min-height:44px;border-radius:6px;cursor:pointer}
+.cg-root.cg-root.cg-root .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0;max-width:1440px;margin:0 auto}
+.cg-root.cg-root.cg-root .toc{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 86px);overflow:auto;padding:24px 16px;border-left:1px solid var(--line)}
+.cg-root.cg-root.cg-root .toc a{display:flex;gap:10px;align-items:baseline;padding:9px 10px;text-decoration:none;border-radius:6px;font-size:15px;line-height:1.35}
+.cg-root.cg-root.cg-root .toc a span{font-weight:800;min-width:1.4em;color:var(--mut)}
+.cg-root.cg-root.cg-root .toc a:hover{background:var(--soft)}
+.cg-root.cg-root.cg-root .toc a.on{background:var(--navy);color:var(--bg)}.cg-root.cg-root.cg-root .toc a.on span{color:var(--lime)}
+.cg-root.cg-root.cg-root .toc .home{font-weight:700;margin-bottom:6px}
+.cg-root.cg-root.cg-root main{padding:clamp(20px,3vw,48px) clamp(16px,4vw,56px) 80px}
+@media(max-width:900px){.cg-root.cg-root.cg-root .layout{grid-template-columns:minmax(0,1fr)}.cg-root.cg-root.cg-root .menu{display:block}.cg-root.cg-root.cg-root .toc{display:none;position:fixed;top:86px;inset-inline:0;bottom:0;z-index:4;background:var(--bg);max-height:none;border:0}.cg-root.cg-root.cg-root .toc.open{display:block}}
+
+
+.cg-root.cg-root.cg-root .hero{background:linear-gradient(135deg,#2B2C76 0%,#2B2C76 55%,#066758 100%);color:#fff;border-radius:18px;padding:clamp(22px,4vw,40px);max-width:1100px}
+.cg-root.cg-root.cg-root .hlogo{display:inline-block;background:#fff;border-radius:12px;padding:8px 14px;margin-bottom:18px}.cg-root.cg-root.cg-root .hlogo img{display:block;height:64px;width:auto}
+.cg-root.cg-root.cg-root .tag{direction:ltr;text-align:right;font-weight:600;letter-spacing:.04em;color:var(--lime);font-size:16px!important;margin:0 0 6px!important}
+.cg-root.cg-root.cg-root .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 14px;font-weight:800;text-wrap:balance}
+.cg-root.cg-root.cg-root .hero p{font-size:18px;max-width:68ch;margin:0 0 10px}
+.cg-root.cg-root.cg-root .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-block:1px solid rgba(255,255,255,.3);margin:22px 0}
+.cg-root.cg-root.cg-root .meta div{padding:14px 0 14px 16px}.cg-root.cg-root.cg-root .meta b{display:block;font-size:13px;color:rgba(255,255,255,.75);font-weight:500}
+.cg-root.cg-root.cg-root .start{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;background:#fff;color:#2B2C76;font-weight:700;text-decoration:none;border-radius:999px}
+.cg-root.cg-root.cg-root .hcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:34px;max-width:1100px}
+.cg-root.cg-root.cg-root .hc{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:16px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.cg-root.cg-root.cg-root .hc:hover{border-color:var(--navy)}.cg-root.cg-root.cg-root .hc b{color:var(--navy)}
+.cg-root.cg-root.cg-root .hn{grid-row:span 2;font-size:38px;font-weight:800;line-height:1;color:var(--green)}
+.cg-root.cg-root.cg-root .hc small{color:var(--mut);font-size:14px;line-height:1.45}
+
+
+.cg-root.cg-root.cg-root .ch{max-width:1100px}
+.cg-root.cg-root.cg-root .chh{display:flex;gap:22px;align-items:center;border-top:10px solid var(--navy);padding-top:18px;margin-bottom:22px}
+.cg-root.cg-root.cg-root .big{font-size:clamp(64px,9vw,104px);font-weight:800;line-height:.9;color:var(--green)}
+.cg-root.cg-root.cg-root .chh h1{color:var(--navy);font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.cg-root.cg-root.cg-root .chh p{margin:0;color:var(--mut);font-size:18px}
+.cg-root.cg-root.cg-root .brief{background:var(--soft);border-right:6px solid var(--navy);padding:14px 20px;margin:0 0 28px;border-radius:4px}
+.cg-root.cg-root.cg-root .brief ul{margin:6px 0 0;padding:0 20px 0 0}
+.cg-root.cg-root.cg-root h2{font-size:26px;line-height:1.2;margin:34px 0 10px;font-weight:800;color:var(--navy)}
+.cg-root.cg-root.cg-root .ch>p,.cg-root.cg-root.cg-root .ch p{max-width:72ch}
+.cg-root.cg-root.cg-root ul,.cg-root.cg-root.cg-root ol{padding:0 22px 0 0}
+.cg-root.cg-root.cg-root blockquote{margin:12px 0 20px;padding:14px 18px;border-right:4px solid var(--mut);background:var(--soft);font-size:16px;max-width:80ch}
+.cg-root.cg-root.cg-root .cycle{counter-reset:c;list-style:none;padding:0;display:grid;gap:8px;max-width:72ch}
+.cg-root.cg-root.cg-root .cycle li{counter-increment:c;display:flex;gap:12px;align-items:baseline;padding:10px 14px;border:1px solid var(--line);border-radius:6px}
+.cg-root.cg-root.cg-root .cycle li::before{content:counter(c);font-weight:800;color:var(--green);font-size:22px}
+.cg-root.cg-root.cg-root .box{margin:18px 0;padding:14px 18px;border-radius:6px;border:1px solid var(--line);max-width:80ch}
+.cg-root.cg-root.cg-root .box b{display:block;font-size:14px;margin-bottom:2px}.cg-root.cg-root.cg-root .box p{margin:0}
+.cg-root.cg-root.cg-root .box.note{border-right:6px solid #4a6fa5}.cg-root.cg-root.cg-root .box.note b{color:#4a6fa5}
+.cg-root.cg-root.cg-root .box.warn{border-right:6px solid var(--red)}.cg-root.cg-root.cg-root .box.warn b{color:var(--red)}
+.cg-root.cg-root.cg-root .box.tip{border-right:6px solid var(--green)}.cg-root.cg-root.cg-root .box.tip b{color:var(--green)}
+.cg-root.cg-root.cg-root .card{border:1px solid var(--line);border-radius:10px;padding:18px clamp(14px,2vw,24px);margin:22px 0;background:var(--bg)}
+.cg-root.cg-root.cg-root .card h3{margin:0 0 10px;font-size:21px;font-weight:800;color:var(--navy)}
+.cg-root.cg-root.cg-root .steps{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.cg-root.cg-root.cg-root .steps li{display:flex;gap:12px;align-items:flex-start}
+.cg-root.cg-root.cg-root .num,.cg-root.cg-root.cg-root .dot{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:15px;border:2px solid #fff;box-shadow:0 0 0 1px var(--red)}
+.cg-root.cg-root.cg-root .dot{width:12px;height:12px;margin:8px 9px 0;background:#999;border:0;box-shadow:none}
+.cg-root.cg-root.cg-root figure{margin:12px 0 4px}
+.cg-root.cg-root.cg-root figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:#fff}
+.cg-root.cg-root.cg-root figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.cg-root.cg-root.cg-root .tw{overflow-x:auto;margin:14px 0}
+.cg-root.cg-root.cg-root table{direction:rtl;border-collapse:collapse;width:100%;font-size:16px}
+.cg-root.cg-root.cg-root th,.cg-root.cg-root.cg-root td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cg-root.cg-root.cg-root th{border-bottom:3px solid var(--navy);font-weight:700;color:var(--navy)}
+.cg-root.cg-root.cg-root .legend{display:grid;gap:10px;max-width:72ch}.cg-root.cg-root.cg-root .legend div{display:flex;gap:12px;align-items:center}
+.cg-root.cg-root.cg-root .lg-frame{flex:none;width:40px;height:26px;border:4px solid var(--red);border-radius:6px}
+.cg-root.cg-root.cg-root .lg-arrow{flex:none;width:40px;height:4px;background:var(--red);position:relative}.cg-root.cg-root.cg-root .lg-arrow::after{content:"";position:absolute;left:-8px;top:-6px;border:8px solid transparent;border-right:10px solid var(--red);border-left:0}
+.cg-root.cg-root.cg-root .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:18px;border-top:3px solid var(--navy)}
+.cg-root.cg-root.cg-root .pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--navy);color:var(--navy);border-radius:999px;text-decoration:none;font-weight:700}
+.cg-root.cg-root.cg-root .pn a:last-child{background:var(--navy);color:var(--bg)}
+.cg-root.cg-root.cg-root .src a{color:var(--green)}
+.cg-root.cg-root.cg-root .foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;max-width:1100px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.cg-root.cg-root.cg-root .foot img{height:34px;width:auto;background:#fff;padding:3px 8px;border-radius:8px}
+.cg-root.cg-root.cg-root .foot a{color:var(--green);font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.cg-root.cg-root.cg-root .foot .wa{color:#fff;background:#25a244;padding:0 16px;border-radius:999px;text-decoration:none}
+.cg-root.cg-root.cg-root .foot .wa svg{width:18px;height:18px;fill:currentColor}
+.cg-root.cg-root.cg-root .lb{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.85);display:none;place-items:center;padding:16px;cursor:zoom-out}
+.cg-root.cg-root.cg-root .lb.open{display:grid}.cg-root.cg-root.cg-root .lb img{max-width:100%;max-height:100%;background:#fff}
+@media(max-width:600px){.cg-root.cg-root.cg-root table{font-size:14px}.cg-root.cg-root.cg-root .stack thead{display:none}.cg-root.cg-root.cg-root .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.cg-root.cg-root.cg-root .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.cg-root.cg-root.cg-root .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;color:var(--mut)}.cg-root.cg-root.cg-root .stack td:empty{display:none}.cg-root.cg-root.cg-root .chh{gap:14px}}
+
+
+.cg-root{all:initial;display:block;direction:rtl;text-align:right;background:var(--bg);color:var(--ink);font:17px/1.65 Assistant,Arial,sans-serif;overflow-x:clip}
+.cg-root.cg-root :where(*){all:revert}
+.cg-root.cg-root.cg-root *{box-sizing:border-box;min-width:0}
+.cg-root.cg-root.cg-root [hidden]{display:none!important}
+.cg-root.cg-root.cg-root .cg-lock{max-width:1100px;margin:24px 0;padding:28px;border-radius:14px;background:#F2F4F8;border-inline-start:6px solid #86BF3F}
+.cg-root.cg-root.cg-root .cg-lock b{display:block;font-size:22px;color:#2B2C76;margin-bottom:8px}
+.cg-root.cg-root.cg-root .cg-lock p{margin:0 0 18px;font-size:17px}
+.cg-root.cg-root.cg-root .cg-cta{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;background:#2B2C76;color:#fff;font-weight:700;text-decoration:none;border-radius:999px}
+.cg-root.cg-root.cg-root a.cg-locked::after{content:"";display:inline-block;width:.8em;height:.8em;margin-inline-start:8px;vertical-align:-.05em;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 10V7a6 6 0 0 1 12 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V7a4 4 0 0 0-8 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 10V7a6 6 0 0 1 12 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V7a4 4 0 0 0-8 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+</style>
+<script>var cgFirst=true;function cgScroll(){if(cgFirst){cgFirst=false;return}var r=document.querySelector('.cg-root');if(r)r.scrollIntoView({block:'start'})}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.cg-cta');if(!a)return;e.preventDefault();var t=document.getElementById(a.dataset.target)||document.querySelector('.elementor-form, form');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});</script>
+<div class="cg-root" dir="rtl" lang="he">
+
+<div class="wrap" dir="rtl" lang="he">
+
+<header class="top"><a href="https://ctraining.co.il" aria-label="כרמל הדרכה"><img class="logo" src="https://raw.githubusercontent.com/GuyDoronBI/carmel-daily-post/main/guides/power-query-copilot/fig/carmel-logo.svg" alt="כרמל הדרכה"></a><a class="brand" href="#home">ניסוח קוד <bdi>M</bdi> ל-<bdi>Power Query</bdi> בעזרת <bdi>Copilot</bdi></a><span class="cur" id="cur"></span><button class="menu" id="menu" aria-label="תוכן העניינים">☰</button></header>
+<div class="layout">
+<nav class="toc" id="toc"><a class="home" href="#home" data-id="home"><span>⌂</span>דף הבית</a><a href="#ch1" data-id="ch1"><span>1</span>מבוא</a><a href="#ch2" data-id="ch2"><span>2</span>רמות רישוי</a><a href="#ch3" data-id="ch3" class="cg-locked"><span>3</span>מפת המסך</a><a href="#ch4" data-id="ch4" class="cg-locked"><span>4</span>הדוגמה</a><a href="#ch5" data-id="ch5" class="cg-locked"><span>5</span>סבב 1: בקשה כללית</a><a href="#ch6" data-id="ch6" class="cg-locked"><span>6</span>סבב 2: תיקון לפי התוצאה</a><a href="#ch7" data-id="ch7" class="cg-locked"><span>7</span>סבב 3 וטעינה לאקסל</a><a href="#ch8" data-id="ch8" class="cg-locked"><span>8</span>עקרונות העבודה</a><a href="#ch9" data-id="ch9" class="cg-locked"><span>9</span>מילון מונחים ומקורות</a></nav>
+<main>
+
+<section id="home" class="ch" data-title="דף הבית">
+<div class="hero">
+<div class="hlogo"><img src="https://raw.githubusercontent.com/GuyDoronBI/carmel-daily-post/main/guides/power-query-copilot/fig/carmel-logo.svg" alt="כרמל הדרכה"></div>
+<p class="tag">LEARN. LEAD. IMPLEMENT.</p>
+<h1>ניסוח קוד <bdi>M</bdi> ל-<bdi>Power Query</bdi> בעזרת <bdi>Copilot</bdi></h1>
+<p>מדריך לשיטת עבודה שבה הכלי <bdi>Copilot</bdi> כותב את השאילתה בשפה <bdi>M</bdi>, והמשתמש מכוון אותו בסבבים של ניסוי וטעייה עד לתוצאה נכונה. השיטה מודגמת על דוח מכירות מבולגן שהופק ממערכת, בשלושה סבבים, עם צילומי מסך מסומנים.</p>
+<div class="meta"><div><b>מטרה</b>ניקוי ועיבוד נתונים מורכבים ב-<bdi>Power Query</bdi> בלי כתיבת קוד ידנית</div><div><b>קהל יעד</b>משתמשים שכבר עובדים עם <bdi>Power Query</bdi></div><div><b>היקף</b>אקסל ואפליקציית <bdi>Microsoft 365 Copilot</bdi></div><div><b>עדכניות</b>נבדק וצולם ב-06.12.2026</div></div>
+<a class="start" href="#ch1">התחלת הקריאה</a>
+</div>
+<div class="hcards"><a class="hc" href="#ch1"><span class="hn">1</span><b>מבוא</b><small>הכרת השיטה, מתי משתמשים בה ומה נדרש כדי לעבוד בה.</small></a><a class="hc" href="#ch2"><span class="hn">2</span><b>רמות רישוי</b><small>הבנת ההבדל בין <bdi>Copilot Chat</bdi> לבין רישיון <bdi>Microsoft 365 Copilot</bdi>, ומה מתאים לשיטה.</small></a><a class="hc cg-locked" href="#ch3"><span class="hn">3</span><b>מפת המסך</b><small>הכרת הרכיבים בעורך <bdi>Power Query</bdi> שמשתמשים בהם לאורך המדריך.</small></a><a class="hc cg-locked" href="#ch4"><span class="hn">4</span><b>הדוגמה</b><small>הכרת קובץ הנתונים שעליו מודגמת השיטה.</small></a><a class="hc cg-locked" href="#ch5"><span class="hn">5</span><b>סבב 1: בקשה כללית</b><small>קבלת שאילתה ראשונה מ-<bdi>Copilot</bdi>, הרצתה באקסל ובדיקת התוצאה.</small></a><a class="hc cg-locked" href="#ch6"><span class="hn">6</span><b>סבב 2: תיקון לפי התוצאה</b><small>החזרת השאילתה ל-<bdi>Copilot</bdi> עם הסבר מדויק, וטיפול בשגיאת כתיבה.</small></a><a class="hc cg-locked" href="#ch7"><span class="hn">7</span><b>סבב 3 וטעינה לאקסל</b><small>השלמת התיקונים האחרונים וטעינת הטבלה הנקייה.</small></a><a class="hc cg-locked" href="#ch8"><span class="hn">8</span><b>עקרונות העבודה</b><small>ריכוז הכללים לעבודה עם <bdi>Copilot</bdi> על שאילתות <bdi>Power Query</bdi>.</small></a><a class="hc cg-locked" href="#ch9"><span class="hn">9</span><b>מילון מונחים ומקורות</b><small>הגדרות למונחים שבמדריך, והמקורות שנבדקו.</small></a></div>
+</section>
+
+<article class="ch" id="ch1" data-title="מבוא" hidden><header class="chh"><span class="big">1</span><div><h1>מבוא</h1><p>הכרת השיטה, מתי משתמשים בה ומה נדרש כדי לעבוד בה.</p></div></header><div class="brief"><b>בקצרה</b><ul><li>השיטה מיועדת למי שכבר עובד עם <bdi>Power Query</bdi> ומכיר את העורך.</li><li>הכלי <bdi>Copilot</bdi> כותב את כל השאילתה בשפה <bdi>M</bdi>, והמשתמש מכוון אותו בסבבים של ניסוי וטעייה.</li><li>כל העבודה נעשית על שאילתה שלמה אחת: הדבקה שלמה ותיקון שלם.</li></ul></div><h2>קהל היעד</h2><p>המדריך מיועד למשתמשים שעובדים עם <bdi>Power Query</bdi> באקסל: פתיחת העורך, קריאת רשימת השלבים <bdi>Applied Steps</bdi> ושימוש בפעולות הבסיסיות. המדריך משלים את המדריך הבסיסי ל-<bdi>Power Query</bdi> שבאתר, ואינו מחליף אותו.</p><p>במדריך לא לומדים את השפה <bdi>M</bdi>, שפת הקוד שמאחורי כל שאילתה. לומדים לתת ל-<bdi>Copilot</bdi> לכתוב אותה, ולכוון אותו עד לקבלת תוצאה נכונה.</p><h2>מתי משתמשים בשיטה</h2><p>כשהכפתורים של העורך מספיקים, עובדים איתם. השיטה מתאימה כשהעבודה בכפתורים מסורבלת או לא אפשרית:</p><ul><li>דוח שהופק ממערכת, עם שורות כותרת, שורות סיכום ושורות ריקות באמצע.</li><li>ניקוי מורכב: תאריכים בכמה פורמטים, סכומים עם סימן ₪, רווחים כפולים.</li><li>תנאים מורכבים שקשה לבנות בחלון "עמודה מותנית".</li><li>איחוד קבצים שהמבנה שלהם לא זהה.</li></ul><h2>אופן העבודה</h2><p>העבודה מתחילה בבקשה כללית ל-<bdi>Copilot</bdi>: מאיפה מביאים את הנתונים ומה רוצים לקבל. מכאן מתחיל מעגל:</p><ol class="cycle"><li>הדבקת הקוד בעורך המתקדם והרצה.</li><li>בדיקת התוצאה: האם יש שגיאה? האם התוצאה שונה מהרצוי?</li><li>החזרת כל השאילתה ל-<bdi>Copilot</bdi>, עם הסבר מה לא עובד ולמה.</li><li>הדבקת הגרסה המתוקנת, הרצה ובדיקה, עד לתוצאה טובה.</li></ol><aside class="box note"><b>הערה</b><p>המעגל הזה הוא דרך העבודה הרגילה, ולא סימן לכישלון. ככל שהיכרות המשתמש עם <bdi>Power Query</bdi> עמוקה יותר, ההערות ל-<bdi>Copilot</bdi> מדויקות יותר והתוצאה מתקבלת מהר יותר. בדוגמה שבמדריך נדרשו שלושה סבבים.</p></aside><h2>מה נדרש</h2><div class="tw"><table class="stack "><thead><tr><th>רכיב</th><th>פירוט</th></tr></thead><tbody><tr><td>תוכנת <bdi>Excel</bdi></td><td>גרסה שולחנית עם <bdi>Power Query</bdi> (הכרטיסייה <bdi>Data</bdi>). צילומי המסך במדריך הם מממשק באנגלית.</td></tr><tr><td>אפליקציית <bdi>Microsoft 365 Copilot</bdi></td><td>כניסה עם חשבון עבודה. צילומי המסך במדריך הם מממשק בעברית.</td></tr><tr><td>רישיון</td><td>פירוט בפרק 2.</td></tr></tbody></table></div><h2>מוסכמות בצילומי המסך</h2><div class="legend"><div><span class="lg-frame"></span>מסגרת אדומה: הרכיב שלוחצים עליו או שצריך לשים אליו לב.</div><div><span class="num">1</span>עיגול ממוספר: מספר השלב בטקסט של אותו כרטיס.</div><div><span class="lg-arrow"></span>חץ: מקשר בין העיגול לרכיב.</div></div><nav class="pn"><a href="#home">→ דף הבית</a><a href="#ch2">הבא: רמות רישוי ←</a></nav></article><article class="ch" id="ch2" data-title="רמות רישוי" hidden><header class="chh"><span class="big">2</span><div><h1>רמות רישוי</h1><p>הבנת ההבדל בין <bdi>Copilot Chat</bdi> לבין רישיון <bdi>Microsoft 365 Copilot</bdi>, ומה מתאים לשיטה.</p></div></header><div class="brief"><b>בקצרה</b><ul><li>הצ'אט <bdi>Copilot Chat</bdi> כלול במנויי <bdi>Microsoft 365</bdi> עסקיים מתאימים, בלי רישיון נוסף.</li><li>הרישיון <bdi>Microsoft 365 Copilot</bdi> הוא תוספת בתשלום, עם גישה לנתוני העבודה וגישה מועדפת.</li><li>השיטה במדריך לא נשענת על נתוני העבודה, ולכן לא תלויה ברישיון הנוסף.</li></ul></div><p>מיקרוסופט מציעה שתי רמות של <bdi>Copilot</bdi> לחשבונות עבודה. ההבדל המהותי לשיטה הוא הגישה לנתוני העבודה והעדיפות בזמני עומס:</p><div class="tw"><table class="stack "><thead><tr><th>נושא</th><th>הצ'אט <bdi>Copilot Chat</bdi> (ללא רישיון נוסף)</th><th>רישיון <bdi>Microsoft 365 Copilot</bdi> (תוספת בתשלום)</th></tr></thead><tbody><tr><td>דרישה</td><td>כניסה עם חשבון <bdi>Microsoft 365</bdi> ומנוי עסקי או ארגוני מתאים</td><td>רישיון נוסף שמנהל המערכת מקצה למשתמש</td></tr><tr><td>מענה על בסיס מידע מהאינטרנט</td><td>כן</td><td>כן</td></tr><tr><td>מענה על בסיס נתוני העבודה</td><td>מוגבל לקבצים שמעלים לשיחה</td><td>מלא: פגישות, מיילים, צ'אטים, קבצים ועוד</td></tr><tr><td>גישה בזמני עומס</td><td>רגילה, ועלולה להיות מוגבלת בשעות עומס</td><td>מועדפת: מהירה ואמינה יותר</td></tr><tr><td>סוכנים מתקדמים</td><td>מוגבל</td><td>כלול (למשל <bdi>Researcher</bdi> ו-<bdi>Analyst</bdi>)</td></tr><tr><td>התאמה לשיטה במדריך</td><td>מתאים: הבקשה מתארת את הקובץ במילים</td><td>מתאים</td></tr></tbody></table></div><aside class="box note"><b>הערה</b><p>הדוגמה במדריך הורצה עם רישיון <bdi>Microsoft 365 Copilot</bdi> (<bdi>Premium</bdi>). לא נבדק אם איכות הקוד שונה כשעובדים עם <bdi>Copilot Chat</bdi> בלבד.</p></aside><aside class="box note"><b>הערה</b><p>המידע נבדק מול התיעוד הרשמי של מיקרוסופט בתאריך 06.12.2026. הרמות והשמות משתנים מעת לעת.</p></aside><nav class="pn"><a href="#ch1">→ הקודם: מבוא</a><a href="#ch3" class="cg-locked">הבא: מפת המסך ←</a></nav></article><article class="ch" id="ch3" data-title="מפת המסך" hidden><header class="chh"><span class="big">3</span><div><h1>מפת המסך</h1><p>הכרת הרכיבים בעורך <bdi>Power Query</bdi> שמשתמשים בהם לאורך המדריך.</p></div></header><div class="cg-lock"><b>להמשך המדריך</b><p>המדריך המלא כולל את כל שלבי העבודה, עם צילומי מסך מסומנים. לקבלת המדריך המלא יש להשאיר פרטים.</p><a class="cg-cta" href="#guide-form" data-target="guide-form">לקבלת המדריך המלא</a></div></article><article class="ch" id="ch4" data-title="הדוגמה" hidden><header class="chh"><span class="big">4</span><div><h1>הדוגמה</h1><p>הכרת קובץ הנתונים שעליו מודגמת השיטה.</p></div></header><div class="cg-lock"><b>להמשך המדריך</b><p>המדריך המלא כולל את כל שלבי העבודה, עם צילומי מסך מסומנים. לקבלת המדריך המלא יש להשאיר פרטים.</p><a class="cg-cta" href="#guide-form" data-target="guide-form">לקבלת המדריך המלא</a></div></article><article class="ch" id="ch5" data-title="סבב 1: בקשה כללית" hidden><header class="chh"><span class="big">5</span><div><h1>סבב 1: בקשה כללית</h1><p>קבלת שאילתה ראשונה מ-<bdi>Copilot</bdi>, הרצתה באקסל ובדיקת התוצאה.</p></div></header><div class="cg-lock"><b>להמשך המדריך</b><p>המדריך המלא כולל את כל שלבי העבודה, עם צילומי מסך מסומנים. לקבלת המדריך המלא יש להשאיר פרטים.</p><a class="cg-cta" href="#guide-form" data-target="guide-form">לקבלת המדריך המלא</a></div></article><article class="ch" id="ch6" data-title="סבב 2: תיקון לפי התוצאה" hidden><header class="chh"><span class="big">6</span><div><h1>סבב 2: תיקון לפי התוצאה</h1><p>החזרת השאילתה ל-<bdi>Copilot</bdi> עם הסבר מדויק, וטיפול בשגיאת כתיבה.</p></div></header><div class="cg-lock"><b>להמשך המדריך</b><p>המדריך המלא כולל את כל שלבי העבודה, עם צילומי מסך מסומנים. לקבלת המדריך המלא יש להשאיר פרטים.</p><a class="cg-cta" href="#guide-form" data-target="guide-form">לקבלת המדריך המלא</a></div></article><article class="ch" id="ch7" data-title="סבב 3 וטעינה לאקסל" hidden><header class="chh"><span class="big">7</span><div><h1>סבב 3 וטעינה לאקסל</h1><p>השלמת התיקונים האחרונים וטעינת הטבלה הנקייה.</p></div></header><div class="cg-lock"><b>להמשך המדריך</b><p>המדריך המלא כולל את כל שלבי העבודה, עם צילומי מסך מסומנים. לקבלת המדריך המלא יש להשאיר פרטים.</p><a class="cg-cta" href="#guide-form" data-target="guide-form">לקבלת המדריך המלא</a></div></article><article class="ch" id="ch8" data-title="עקרונות העבודה" hidden><header class="chh"><span class="big">8</span><div><h1>עקרונות העבודה</h1><p>ריכוז הכללים לעבודה עם <bdi>Copilot</bdi> על שאילתות <bdi>Power Query</bdi>.</p></div></header><div class="cg-lock"><b>להמשך המדריך</b><p>המדריך המלא כולל את כל שלבי העבודה, עם צילומי מסך מסומנים. לקבלת המדריך המלא יש להשאיר פרטים.</p><a class="cg-cta" href="#guide-form" data-target="guide-form">לקבלת המדריך המלא</a></div></article><article class="ch" id="ch9" data-title="מילון מונחים ומקורות" hidden><header class="chh"><span class="big">9</span><div><h1>מילון מונחים ומקורות</h1><p>הגדרות למונחים שבמדריך, והמקורות שנבדקו.</p></div></header><div class="cg-lock"><b>להמשך המדריך</b><p>המדריך המלא כולל את כל שלבי העבודה, עם צילומי מסך מסומנים. לקבלת המדריך המלא יש להשאיר פרטים.</p><a class="cg-cta" href="#guide-form" data-target="guide-form">לקבלת המדריך המלא</a></div></article>
+<footer class="foot"><img src="https://raw.githubusercontent.com/GuyDoronBI/carmel-daily-post/main/guides/power-query-copilot/fig/carmel-logo.svg" alt="כרמל הדרכה"><span>מדריך מבית כרמל הדרכה</span><a href="https://ctraining.co.il">לאתר כרמל הדרכה: ctraining.co.il</a><a class="wa" href="https://wa.me/972526139911"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"></path></svg>וואטסאפ: 052-6139911</a><a href="tel:+972723926124">טלפון: <bdi dir="ltr">072-3926124</bdi></a><span>© כרמל הדרכה</span></footer>
+</main>
+</div>
+<div class="lb" id="lb"><img alt=""></div>
+</div>
+<script>
+{
+for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+const toc=document.getElementById('toc'),cur=document.getElementById('cur'),menu=document.getElementById('menu');
+const show=()=>{const id=(location.hash||'#home').slice(1);let found=false;
+  for(const s of document.querySelectorAll('.ch')){const on=s.id===id;s.hidden=!on;if(on){found=true;cur.textContent=id==='home'?'':s.dataset.title}}
+  if(!found){document.getElementById('home').hidden=false}
+  for(const a of toc.querySelectorAll('a'))a.classList.toggle('on',a.dataset.id===(found?id:'home'));
+  toc.classList.remove('open');cgScroll()};
+window.addEventListener('hashchange',show);show();
+menu.addEventListener('click',()=>toc.classList.toggle('open'));
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.addEventListener('click',e=>{const im=e.target.closest('figure img');if(im){li.src=im.src;li.alt=im.alt;lb.classList.add('open')}});
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+}
+</script>
+
+</div>

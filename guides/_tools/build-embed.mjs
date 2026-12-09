@@ -5,6 +5,10 @@
 // 2. מקבע את המדריך למצב בהיר (האתר בהיר).
 // 3. הופך נתיבים יחסיים (תמונות, קישורים) לכתובות מלאות בשרת הקבצים של גיטהאב (raw).
 // 4. מחליף גלילה לראש החלון בגלילה לראש המדריך.
+// גרסת טיזר: node build-embed.mjs <שם> --teaser=2 [--cta=guide-form]
+//   יוצר embed-teaser.html שבו רק דף הבית ופרקים 1 עד N מלאים. בשאר הפרקים נשארת
+//   רק הכותרת, ובמקום התוכן מופיעה קריאה להשאיר פרטים. התוכן הנעול לא נכלל בקובץ בכלל.
+//   הכפתור גולל לאלמנט באתר שה-ID שלו הוא ערך cta (ברירת מחדל: guide-form).
 import fs from 'node:fs';
 import path from 'node:path';
 import postcss from 'postcss';
@@ -12,6 +16,9 @@ import prefixer from 'postcss-prefix-selector';
 import { parse } from 'node-html-parser';
 
 const name = process.argv[2];
+const arg = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1];
+const TEASER = arg('teaser') ? Number(arg('teaser')) : 0;
+const CTA = arg('cta') || 'guide-form';
 if (!name) { console.error('usage: node build-embed.mjs <guide-folder>'); process.exit(1); }
 const BASE = `https://raw.githubusercontent.com/GuyDoronBI/carmel-daily-post/main/guides/${name}/`;
 const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', name);
@@ -46,6 +53,19 @@ const fonts = doc.querySelectorAll('head link[rel=stylesheet]').map(l => l.toStr
 
 // 3. תוכן הגוף עם נתיבים מלאים
 const body = doc.querySelector('body');
+if (TEASER) {
+  const num = id => Number((id || '').replace(/^ch/, ''));
+  for (const art of body.querySelectorAll('article.ch')) {
+    if (num(art.id) <= TEASER) continue;
+    const head = art.querySelector('header.chh');
+    art.set_content((head ? head.toString() : '') +
+      `<div class="cg-lock"><b>להמשך המדריך</b><p>המדריך המלא כולל את כל שלבי העבודה, עם צילומי מסך מסומנים. לקבלת המדריך המלא יש להשאיר פרטים.</p>` +
+      `<a class="cg-cta" href="#${CTA}" data-target="${CTA}">לקבלת המדריך המלא</a></div>`);
+  }
+  for (const a of body.querySelectorAll('a[href^="#ch"]')) {
+    if (num(a.getAttribute('href').slice(1)) > TEASER) a.classList.add('cg-locked');
+  }
+}
 for (const el of body.querySelectorAll('[src],[href]')) {
   for (const a of ['src', 'href']) { const v = el.getAttribute(a); if (v != null) el.setAttribute(a, abs(v)); }
 }
@@ -59,11 +79,18 @@ ${ROOT}{all:initial;display:block;direction:rtl;text-align:right;background:var(
 ${ROOT}.${'cg-root'} :where(*){all:revert}
 ${P} *{box-sizing:border-box;min-width:0}
 ${P} [hidden]{display:none!important}
+${TEASER ? `${P} .cg-lock{max-width:1100px;margin:24px 0;padding:28px;border-radius:14px;background:#F2F4F8;border-inline-start:6px solid #86BF3F}
+${P} .cg-lock b{display:block;font-size:22px;color:#2B2C76;margin-bottom:8px}
+${P} .cg-lock p{margin:0 0 18px;font-size:17px}
+${P} .cg-cta{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;background:#2B2C76;color:#fff;font-weight:700;text-decoration:none;border-radius:999px}
+${P} a.cg-locked::after{content:"";display:inline-block;width:.8em;height:.8em;margin-inline-start:8px;vertical-align:-.05em;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 10V7a6 6 0 0 1 12 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V7a4 4 0 0 0-8 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 10V7a6 6 0 0 1 12 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V7a4 4 0 0 0-8 0z'/%3E%3C/svg%3E") center/contain no-repeat}` : ''}
 </style>
-<script>var cgFirst=true;function cgScroll(){if(cgFirst){cgFirst=false;return}var r=document.querySelector('${ROOT}');if(r)r.scrollIntoView({block:'start'})}</script>
+<script>var cgFirst=true;function cgScroll(){if(cgFirst){cgFirst=false;return}var r=document.querySelector('${ROOT}');if(r)r.scrollIntoView({block:'start'})}${TEASER ? `
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.cg-cta');if(!a)return;e.preventDefault();var t=document.getElementById(a.dataset.target)||document.querySelector('.elementor-form, form');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});` : ''}</script>
 <div class="cg-root" dir="rtl" lang="he">
 ${html}
 </div>
 `;
-fs.writeFileSync(path.join(dir, 'embed.html'), out);
-console.log('embed.html written:', out.length, 'bytes');
+const file = TEASER ? 'embed-teaser.html' : 'embed.html';
+fs.writeFileSync(path.join(dir, file), out);
+console.log(file, 'written:', out.length, 'bytes');
