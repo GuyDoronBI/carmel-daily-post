@@ -44,6 +44,7 @@ const scoped = postcss([
     prefix: P,
     transform(prefix, sel, prefixed) {
       if (sel.startsWith(':root') || sel === 'body') return prefix;
+      if (/^body[.:#\[ ]/.test(sel)) return sel.replace(/^body/, prefix);
       if (sel.startsWith('*')) return `${prefix} ${sel}`;
       if (sel.startsWith('.wrap')) return `${prefix} ${sel}`;
       return prefixed;
@@ -58,18 +59,18 @@ const fonts = doc.querySelectorAll('head link[rel=stylesheet]').map(l => l.toStr
 const body = doc.querySelector('body');
 // בהטמעה באתר כרמל (לבקשת עודד, 09.12.2026): בלי הלוגו בכותרת העליונה ובלי הכותרת התחתונה.
 // הארטיפקט המקורי לא משתנה.
-for (const img of body.querySelectorAll('header.top img.logo')) {
+for (const img of body.querySelectorAll('header.top img.logo, header img.logo')) {
   const a = img.closest('a'); (a || img).remove();
 }
 for (const f of body.querySelectorAll('footer.foot')) f.remove();
 if (TEASER) {
-  for (const t of body.querySelectorAll('header.top .brand, .hero h1')) {
+  for (const t of body.querySelectorAll('header .brand, header .top-t, .hero h1')) {
     t.set_content('טעימה מהמדריך: ' + t.innerHTML);
   }
   const num = id => Number((id || '').replace(/^ch/, ''));
-  for (const art of body.querySelectorAll('article.ch')) {
-    if (num(art.id) <= TEASER) continue;
-    const head = art.querySelector('header.chh');
+  for (const art of body.querySelectorAll('article.ch, section.ch, section.page')) {
+    if (!/^ch\d+$/.test(art.id) || num(art.id) <= TEASER) continue;
+    const head = art.querySelector('header.chh, .ch-head, .banner');
     art.set_content((head ? head.toString() : '') +
       `<div class="cg-lock"><p>${LOCK_TEXT}</p>` +
       (BUTTON ? `<a class="cg-cta" href="#${CTA}" data-target="${CTA}">לקבלת המדריך המלא</a>` : '') + `</div>`);
@@ -81,7 +82,9 @@ if (TEASER) {
 for (const el of body.querySelectorAll('[src],[href]')) {
   for (const a of ['src', 'href']) { const v = el.getAttribute(a); if (v != null) el.setAttribute(a, abs(v)); }
 }
-let html = body.innerHTML.replace(/window\.scrollTo\(0,\s*0\)/g, 'cgScroll()');
+let html = body.innerHTML.replace(/window\.scrollTo\(0,\s*0\)/g, 'cgScroll()')
+  .replace(/document\.body\.classList/g, "document.querySelector('.cg-root').classList")
+  .replace(/history\.scrollRestoration\s*=\s*'manual';?/g, '');
 
 const out = `<!-- גרסת הטמעה. נוצר אוטומטית מתוך index.html. לא לערוך ידנית. -->
 ${fonts}
@@ -91,6 +94,7 @@ ${ROOT}{all:initial;display:block;direction:rtl;text-align:right;background:var(
 ${ROOT}.${'cg-root'} :where(*){all:revert}
 ${P} *{box-sizing:border-box;min-width:0}
 ${P} [hidden]{display:none!important}
+${/#toc\{position:fixed/.test(css) ? `@media(min-width:901px){${P} .wrap{display:grid;grid-template-columns:270px minmax(0,1fr);align-items:start}${P} .wrap>header,${P} .wrap>footer,${P} .wrap>.lb,${P} .wrap>#lb{grid-column:1/-1}${P} #toc{position:sticky;top:75px;bottom:auto;right:auto;max-height:calc(100vh - 75px)}${P} main{margin-right:0}}` : ''}
 ${TEASER ? `${P} .cg-lock{max-width:1100px;margin:24px 0;padding:28px;border-radius:14px;background:#F2F4F8;border-inline-start:6px solid #86BF3F}
 ${P} .cg-lock b{display:block;font-size:22px;color:#2B2C76;margin-bottom:8px}
 ${P} .cg-lock p{margin:0;font-size:22px;font-weight:700;color:#2B2C76}
