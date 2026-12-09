@@ -56,7 +56,16 @@ const fonts = doc.querySelectorAll('head link[rel=stylesheet]').map(l => l.toStr
 
 // 3. תוכן הגוף עם נתיבים מלאים
 const body = doc.querySelector('body');
+// בהטמעה באתר כרמל (לבקשת עודד, 09.12.2026): בלי הלוגו בכותרת העליונה ובלי הכותרת התחתונה.
+// הארטיפקט המקורי לא משתנה.
+for (const img of body.querySelectorAll('header.top img.logo')) {
+  const a = img.closest('a'); (a || img).remove();
+}
+for (const f of body.querySelectorAll('footer.foot')) f.remove();
 if (TEASER) {
+  for (const t of body.querySelectorAll('header.top .brand, .hero h1')) {
+    t.set_content('טעימה מהמדריך: ' + t.innerHTML);
+  }
   const num = id => Number((id || '').replace(/^ch/, ''));
   for (const art of body.querySelectorAll('article.ch')) {
     if (num(art.id) <= TEASER) continue;
