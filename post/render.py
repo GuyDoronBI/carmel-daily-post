@@ -9,7 +9,7 @@ data.json (Hebrew; <em> = accent colour, <b> = highlight, <bdi> for English insi
   "focus": [0.5, 0.4],                      # optional – point of the screenshot to keep in view (0..1)
   "bullets": [["title", "line"], x2-3],     # short; old "cards" [{"title","line"}] also work
   "caveat": "...",                          # one short line
-  "video": true,                            # adds a caption strip (not a button): "רוצים לראות את זה בפעולה? קישור לסרטון הדגמה נמצא בפוסט 👇"
+  "video": true,                            # adds a caption strip (not a button): "רוצים לראות את זה בפעולה? קישור לסרטון ההדגמה בסוף הפוסט 👇"
   "slides": [{"title","line","screenshot","focus"}, ...]   # optional – bundle days: carousel out_1.png (cover) + one slide per item
 }
 Writes out.png (and out_2.png, out_3.png ... for a carousel). Every text line starts with a Hebrew word."""
@@ -65,7 +65,7 @@ bdi{{unicode-bidi:isolate;direction:ltr}}
 def shot(src, focus, play):
     if not src: return ""
     fx, fy = (focus or [0.5, 0.4])
-    pb = '<div class="vcap">רוצים לראות את זה בפעולה? <em>קישור לסרטון הדגמה נמצא בפוסט 👇</em></div>' if play else ""
+    pb = '<div class="vcap">רוצים לראות את זה בפעולה? <em>קישור לסרטון ההדגמה בסוף הפוסט 👇</em></div>' if play else ""
     return f'<div class="shot"><img src="{(BASE / src).as_uri()}" style="object-position:{fx * 100:.0f}% {fy * 100:.0f}%">{pb}</div>'
 
 
