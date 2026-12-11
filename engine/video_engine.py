@@ -74,7 +74,7 @@ body{{font-family:'Heebo',Arial,sans-serif;direction:rtl;display:flex;align-item
 .sub{{font-size:60px;font-weight:700;color:#E8F5E0;text-align:center;line-height:1.3}}
 .contact{{font-size:48px;font-weight:700;color:#fff;text-align:center;line-height:1.5}}
 .contact div{{direction:ltr;unicode-bidi:isolate}}
-.plate{{padding:10px;filter:drop-shadow(0 0 14px rgba(255,255,255,.45)) drop-shadow(0 10px 26px rgba(0,0,0,.3))}}
+.plate{{padding:10px;filter:drop-shadow(0 0 5px rgba(255,255,255,.75)) drop-shadow(0 0 16px rgba(255,255,255,.35)) drop-shadow(0 10px 26px rgba(0,0,0,.3))}}
 .plate img{{width:520px;display:block}}
 bdi{{unicode-bidi:isolate;direction:ltr}}
 .tile{{width:210px;height:210px;border-radius:52px;background:linear-gradient(145deg,{C['accent']},{C['bg_mid']});display:flex;align-items:center;justify-content:center;font-size:130px;box-shadow:0 16px 44px rgba(0,0,0,.4);border:6px solid rgba(255,255,255,.55)}}
@@ -202,7 +202,10 @@ def write_chapters(path):
     out = []
     for sec in SECTIONS:
         t = round(sec[1] * B); title = names.get(sec[0], sec[0])
-        if out and (title == out[-1]["title"] or t - out[-1]["t"] < 10): continue
+        if out and title == out[-1]["title"]: continue
+        if out and t - out[-1]["t"] < 10:
+            if sec[0] == "demo": out[-1]["title"] = title   # the demo chapter always shows (it absorbs a short intro before it)
+            continue
         out.append({"t": t, "title": title})
     out[0]["t"] = 0
     while len(out) > 1 and DUR - out[-1]["t"] < 10: out.pop()
@@ -559,6 +562,7 @@ def encoder(path, w, h, wav):
 def build():
     BG = Background()
     if STILL is not None:
+        write_chapters(BASE / SPEC.get("chapters", "chapters.json"))
         sq = frame(BG, STILL)
         out = BASE / f"still_{STILL:06.2f}.png"; square_out(sq, STILL).convert("RGB").save(out)
         vout = BASE / f"still_v_{STILL:06.2f}.png"; vertical_out(BG, sq, STILL).convert("RGB").save(vout); print("still", out, vout); return
