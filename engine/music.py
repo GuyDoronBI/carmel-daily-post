@@ -34,6 +34,7 @@ STYLES = {
     "nu_disco": dict(he="ניו דיסקו", bpm=(112, 118), swing=(0.0, 0.06), chord="pluck", lead="lead", bass="octave", drums="disco", duck=0.45),
     "rnb_groove": dict(he="גרוב R&B", bpm=(94, 102), swing=(0.16, 0.26), chord="epiano", lead="marimba", bass="glide", drums="rnb", duck=0.7),
     "synth_funk": dict(he="סינת' פאנק", bpm=(106, 114), swing=(0.06, 0.14), chord="brass", lead="lead", bass="slap", drums="funk", duck=0.5),
+    "chill_pop": dict(he="צ'יל פופ", bpm=(88, 94), swing=(0.10, 0.18), chord="pluck", lead="bell", bass="sub", drums="rnb", duck=0.6),   # 5th style: one music style per content type (Carmel)
 }
 ORDER = ["deep_house", "nu_disco", "rnb_groove", "synth_funk"]
 

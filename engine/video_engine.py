@@ -22,7 +22,7 @@ demo step "point": [x, y] (0..1 of the screen) = where the cursor goes, clicks a
 Outputs: video.mp4 (square, captions in the frame), video_vertical.mp4 (9:16), thumb.png (1280x720).
 cam: cx, cy = 0..1 point of the screen to center on, zoom 1.0 = whole screen (1.3-1.7 = zoom in).
 """
-import json, math, subprocess, sys, wave
+import json, math, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageChops
@@ -44,10 +44,11 @@ import os
 BRAND_DIR = Path(os.environ.get("BRAND_DIR") or (HERE.parent / "profiles" / "carmel" / "brand")).resolve()   # the profile's brand folder
 BRAND = json.loads((BRAND_DIR / "brand.json").read_text(encoding="utf-8")); C = dict(BRAND["colors"])
 PROG = SPEC.get("program", ""); PT = BRAND.get("programs", {}).get(PROG, {})
-C.update(PT.get("colors", {}))                        # per-program colours
+if BRAND.get("program_colors", True): C.update(PT.get("colors", {}))   # per-program colours (off for Carmel: always the brand colours)
 ICON = PT.get("icon", "💡")
 COURSE = SPEC.get("course") or ({"name": PT["course"], "url": PT["url"]} if PT.get("url") else None)
-SERIES = f'חידוש יומי #{SPEC["series_no"]}' if SPEC.get("series_no") else "חידוש יומי"
+SLABEL = SPEC.get("series_label", "חידוש יומי")   # changes with the day's content type
+SERIES = f'{SLABEL} #{SPEC["series_no"]}' if SPEC.get("series_no") else SLABEL
 STATES = (BASE / SPEC.get("states_dir", "states"))
 WORK = BASE / "work"; SPR_DIR = WORK / "sprites"; HTML_DIR = WORK / "html"
 SPR_DIR.mkdir(parents=True, exist_ok=True); HTML_DIR.mkdir(parents=True, exist_ok=True)
@@ -73,7 +74,7 @@ body{{font-family:'Heebo',Arial,sans-serif;direction:rtl;display:flex;align-item
 .sub{{font-size:60px;font-weight:700;color:#E8F5E0;text-align:center;line-height:1.3}}
 .contact{{font-size:48px;font-weight:700;color:#fff;text-align:center;line-height:1.5}}
 .contact div{{direction:ltr;unicode-bidi:isolate}}
-.plate{{background:#fff;border-radius:40px;padding:36px 56px;box-shadow:0 14px 40px rgba(0,0,0,.35)}}
+.plate{{padding:10px;filter:drop-shadow(0 0 14px rgba(255,255,255,.45)) drop-shadow(0 10px 26px rgba(0,0,0,.3))}}
 .plate img{{width:520px;display:block}}
 bdi{{unicode-bidi:isolate;direction:ltr}}
 .tile{{width:210px;height:210px;border-radius:52px;background:linear-gradient(145deg,{C['accent']},{C['bg_mid']});display:flex;align-items:center;justify-content:center;font-size:130px;box-shadow:0 16px 44px rgba(0,0,0,.4);border:6px solid rgba(255,255,255,.55)}}
@@ -88,6 +89,13 @@ bdi{{unicode-bidi:isolate;direction:ltr}}
 .char img{{width:420px;display:block;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}}
 .vhead{{font-size:56px;font-weight:900;color:#fff;white-space:nowrap;text-shadow:0 6px 24px rgba(0,0,0,.45)}}
 .vhead em{{font-style:normal;color:{C['accent']}}}
+.slogan{{font-size:64px;font-weight:900;color:#fff;letter-spacing:4px;direction:ltr;white-space:nowrap;text-shadow:0 6px 24px rgba(0,0,0,.45)}}
+.slogan span{{color:{C['accent']}}} .slogan i{{font-style:normal;color:{C['highlight']}}}
+.cq{{font-size:104px;font-weight:900;color:#fff;line-height:1.1;text-align:center;text-shadow:0 8px 30px rgba(0,0,0,.45);max-width:980px}}
+.cq em{{font-style:normal;color:{C['highlight']}}}
+.vals{{display:flex;gap:26px;direction:rtl}}
+.val{{width:300px;background:rgba(255,255,255,.96);border-radius:30px;padding:26px 18px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.35);border-top:12px solid {C['accent']}}}
+.val .i{{font-size:76px;line-height:1}} .val p{{font-size:40px;font-weight:800;color:{C['card_title']};margin-top:12px;line-height:1.2}}
 """
 
 
@@ -125,15 +133,23 @@ if COURSE:
     SP["course"] = f'<div class="course">🎓 {COURSE["name"]}</div>'
     SP["qr"] = f'<div class="qr"><img src="{qp.as_uri()}"><div>לפרטים ולהרשמה</div></div>'
 b = 0
-for k, scene in enumerate(S["hook"][:2]):
+COVER = S.get("cover")   # {"q": "the question the video answers?", "value": [[icon, short text] x3]} – the video opens with it (Carmel)
+if COVER:
+    L = need("cover", 10)
+    SP["cq"] = f'<div class="cq">{COVER["q"]}</div>'
+    SP["vals"] = '<div class="vals">' + "".join(f'<div class="val"><div class="i">{ic}</div><p>{t}</p></div>' for ic, t in COVER["value"][:3]) + '</div>'
+    SCENES.append((b, b + L, "text", [("cq", b, b + L, 540, 330), ("vals", b + 2, b + L, 540, 780)])); SECTIONS.append(("cover", b, b + L)); say("cover", b); b += L
+HOOKS = S["hook"][:1] if COVER else S["hook"][:2]   # with a cover the opening keeps one pain scene (length stays 60–100 s)
+for k, scene in enumerate(HOOKS):
     items = []; L = need(f"h{k}", 8)
     ys = [400, 660] if len(scene) == 2 else [540]
     for j, (cls, html) in enumerate(scene):
         n = f"h{k}{j}"; SP[n] = f'<div class="{cls}">{html}</div>'; items.append((n, b + 2 * j, b + L, 540, ys[j]))
-    if k == 0: items += [("tile", b, b + L, 540, 150), ("series", b + 0.5, b + L, 540, 870)]
+    if k == 0 and not COVER: items += [("tile", b, b + L, 540, 150), ("series", b + 0.5, b + L, 540, 870)]
+    elif k == 0: items.append(("series", b + 0.5, b + L, 540, 870))
     else: items.append(("char", b + 1, b + L, 165, 870))
     SCENES.append((b, b + L, "text", items)); say(f"h{k}", b); b += L
-SECTIONS.append(("hook", 0, b))
+SECTIONS.append(("hook", SECTIONS[-1][2] if COVER else 0, b))
 it = S["intro"]; L = need("intro", 8, 1)
 SP["ik"] = f'<div class="pill">{it["kicker"]}</div>'; SP["in"] = f'<div class="big">{it["name"]}</div>'; SP["is"] = f'<div class="sub">{it["sub"]}</div>'
 SCENES.append((b, b + L, "text", [("ik", b, b + L, 540, 260), ("in", b + 1, b + L, 540, 540), ("is", b + 2, b + L, 540, 780)])); SECTIONS.append(("intro", b, b + L)); say("intro", b + 1); b += L
@@ -166,7 +182,9 @@ t1, t2 = S["takeaway"][:2]; L = need("take", 16)
 SP["m1"] = f'<div class="mid">{t1}</div>'; SP["m2"] = f'<div class="mid">{t2}</div>'
 SCENES.append((b, b + L, "text", [("m1", b, b + L, 540, 390), ("m2", b + 4, b + L, 540, 660)])); SECTIONS.append(("takeaway", b, b + L)); say("take", b); b += L
 ec = BRAND["end_card"]
-SP["logo"] = f'<div class="plate"><img src="{(BRAND_DIR / BRAND["logo"]).as_uri()}"></div>'
+SP["logo"] = f'<div class="plate"><img src="{(BRAND_DIR / BRAND.get("logo_on_dark", BRAND["logo"])).as_uri()}"></div>'
+SLOGAN = BRAND.get("slogan")   # fixed closing line, part of the logo on the last slide
+if SLOGAN: SP["slogan"] = '<div class="slogan">' + SLOGAN + '</div>'
 SP["title"] = f'<div class="big" style="font-size:120px">{BRAND["name"]}</div>'
 SP["o1"] = '<div class="sub">סדנאות מעשיות ב-Copilot,<br>Excel ו-Power BI</div>'
 SP["o3"] = '<div class="contact">' + "".join(f"<div>{x}</div>" for x in ec["contact_lines"]) + "</div>"
@@ -174,6 +192,22 @@ L = need("end", 24, 1)
 END_TALK = b + 0.5 + (VDUR.get("end", 0) + VLEAD) / B + 0.5   # contact line appears after the narrator finishes
 END0 = b; SCENES.append((b, b + L, "end", None)); SECTIONS.append(("end", b, b + L)); say("end", b + 0.5); b += L
 TOTAL_BEATS = b; DUR = TOTAL_BEATS * B
+
+
+def write_chapters(path):
+    """YouTube / website table of contents: chapters.json [{"t": seconds, "mmss": "0:00", "title": ...}] – first at 0:00, each ≥ 10 s."""
+    names = {"cover": "השאלה של הסרטון", "hook": "הבעיה", "intro": re.sub("<[^>]+>", "", S["intro"]["name"]).strip(),
+             "demo": "הדגמה שלב אחר שלב", "question": "ומה עוד אפשר לעשות?", "example": "ומה עוד אפשר לעשות?",
+             "warn": "חשוב לדעת", "takeaway": "השורה התחתונה", "end": "לסיום"}
+    out = []
+    for sec in SECTIONS:
+        t = round(sec[1] * B); title = names.get(sec[0], sec[0])
+        if out and (title == out[-1]["title"] or t - out[-1]["t"] < 10): continue
+        out.append({"t": t, "title": title})
+    out[0]["t"] = 0
+    while len(out) > 1 and DUR - out[-1]["t"] < 10: out.pop()
+    for c in out: c["mmss"] = f'{c["t"] // 60}:{c["t"] % 60:02d}'
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8"); print("chapters", path, len(out))
 
 # ---------------------------------------------------------------- synced captions (word by word)
 CAPS = SPEC.get("captions", {}); CHUNKS = []        # (t0, t1, [(word, ws, we)], chunk id)
@@ -415,14 +449,14 @@ def frame(BG, now):
         e, z = END0, TOTAL_BEATS
         if COURSE:
             put_sprite(canvas, "logo", 540, 165, bt(e), bt(z), now, max_w=470)
-            put_sprite(canvas, "title", 540, 340, bt(e + .5), bt(z), now, max_w=760)
+            put_sprite(canvas, "slogan" if SLOGAN else "title", 540, 340, bt(e + .5), bt(z), now, max_w=900 if SLOGAN else 760)
             put_sprite(canvas, "course", 540, 480, bt(e + 1.5), bt(z), now, max_w=1000)
             put_sprite(canvas, "qr", 600, 720, bt(e + 2.5), bt(z), now, max_h=330)
             put_sprite(canvas, "char", 190, 760, bt(e + 1), bt(z), now, max_h=400)
             put_sprite(canvas, "o3", 540, 960, bt(max(e + 4, END_TALK)), bt(z), now, max_w=900, max_h=150)
         else:
             put_sprite(canvas, "logo", 540, 250, bt(e), bt(z), now, max_w=560)
-            put_sprite(canvas, "title", 540, 500, bt(e + .5), bt(z), now, max_w=900)
+            put_sprite(canvas, "slogan" if SLOGAN else "title", 540, 500, bt(e + .5), bt(z), now, max_w=900)
             put_sprite(canvas, "o1", 540, 690, bt(e + 2), bt(z), now, max_w=980)
             put_sprite(canvas, "o3", 540, 900, bt(e + 4), bt(z), now, max_w=900)
     since = now - bt(s0)
@@ -456,31 +490,64 @@ def vertical_out(BG, sq, now):
     return bg
 
 
+def _shot(html, out, w, h, name):
+    f = HTML_DIR / name; f.write_text(html, encoding="utf-8")
+    subprocess.run(["google-chrome", "--headless", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", f"--window-size={w},{h}",
+                    "--virtual-time-budget=3000", "--force-device-scale-factor=1", "--allow-file-access-from-files", f"--screenshot={out}", f.as_uri()],
+                   check=True, capture_output=True)
+
+
 def thumbnail(out):
+    """YouTube thumbnail 1280x720. With a "cover" in the spec: the question + a 3-item value infographic (Carmel, 06.12/08.12)."""
     st = SPEC.get("thumb_state") or S["demo"][len(S["demo"]) // 2]["state"]
-    it = S["intro"]; logo = (BRAND_DIR / BRAND["logo"]).as_uri(); ch = (BRAND_DIR / BRAND.get("character", "character.png")).as_uri()
-    html = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
+    it = S["intro"]; logo = (BRAND_DIR / BRAND.get("logo_on_dark", BRAND["logo"])).as_uri()
+    shot = (STATES / (st + '.png')).as_uri()
+    head = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;
+body{{overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;
 background:radial-gradient(circle at 78% 25%,{C['bg_mid']},{C['bg_dark']} 72%)}}
+em{{font-style:normal;color:{C['highlight']}}} b{{color:{C['accent']}}}
+bdi{{unicode-bidi:isolate;direction:ltr}}
+.lg img{{display:block;filter:drop-shadow(0 8px 20px rgba(0,0,0,.35))}}
+"""
+    if COVER:
+        vals = "".join(f'<div class="v"><div class="i">{ic}</div><p>{t}</p></div>' for ic, t in COVER["value"][:3])
+        html = head + f"""body{{width:1280px;height:720px}}
+.q{{position:absolute;right:60px;top:60px;width:1160px;font-size:78px;font-weight:900;color:#fff;line-height:1.08;text-shadow:0 8px 26px rgba(0,0,0,.45)}}
+.vs{{position:absolute;right:60px;bottom:60px;display:flex;gap:22px}}
+.v{{width:250px;background:#fff;border-radius:24px;padding:18px 14px;text-align:center;border-top:10px solid {C['accent']};box-shadow:0 14px 34px rgba(0,0,0,.35)}}
+.v .i{{font-size:56px;line-height:1}} .v p{{font-size:30px;font-weight:800;color:{C['card_title']};margin-top:8px;line-height:1.15}}
+.lg{{position:absolute;left:56px;bottom:56px}} .lg img{{height:150px}}
+</style></head><body><div class="q">{COVER['q']}</div><div class="vs">{vals}</div><div class="lg"><img src="{logo}"></div></body></html>"""
+    else:
+        html = head + f"""body{{width:1280px;height:720px}}
 .t{{position:absolute;right:56px;top:54px;width:640px}}
 .s{{display:inline-block;font-size:34px;font-weight:800;color:{C['bg_dark']};background:{C['accent']};border-radius:40px;padding:8px 28px}}
 h1{{font-size:96px;font-weight:900;color:#fff;line-height:1.02;margin-top:26px;text-shadow:0 8px 26px rgba(0,0,0,.45)}}
-h1 em{{font-style:normal;color:{C['accent']}}} h1 b{{color:{C['highlight']}}}
-p{{font-size:40px;font-weight:700;color:{C['highlight']};margin-top:18px}}
+h1 em{{color:{C['accent']}}}
 .shot{{position:absolute;left:44px;top:92px;width:560px;border-radius:22px;border:7px solid #fff;transform:rotate(-3deg);box-shadow:0 20px 50px rgba(0,0,0,.5)}}
-.ch{{position:absolute;left:470px;bottom:-40px;height:330px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.4))}}
-.lg{{position:absolute;right:56px;bottom:36px;background:#fff;border-radius:18px;padding:12px 22px}} .lg img{{height:58px;display:block}}
+.lg{{position:absolute;right:56px;bottom:36px}} .lg img{{height:110px}}
+</style></head><body><img class="shot" src="{shot}">
+<div class="t"><div class="s">{ICON} {SERIES} · <bdi>{PROG or 'Microsoft'}</bdi></div><h1>{it['name']}</h1></div><div class="lg"><img src="{logo}"></div></body></html>"""
+    _shot(html, out, 1280, 720, "thumb.html"); print("thumbnail", out)
+
+
+def site_cover(out):
+    """Website featured image 1024x1024 (Carmel, 26.11): the video's name as the title, only the waves from the logo, a background tied to the video."""
+    waves = BRAND.get("logo_waves")
+    if not waves: return
+    st = SPEC.get("thumb_state") or S["demo"][len(S["demo"]) // 2]["state"]
+    title = SPEC.get("site_title") or re.sub("<[^>]+>", "", S["intro"]["name"])
+    html = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1024px;height:1024px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;background:{C['bg_dark']}}}
+.bg{{position:absolute;inset:0;background:url('{(STATES / (st + '.png')).as_uri()}') center/cover;filter:blur(3px) saturate(.9);opacity:.55}}
+.tint{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,61,58,.35),{C['bg_dark']} 78%)}}
+.w{{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:520px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.35))}}
+h1{{position:absolute;right:70px;left:70px;bottom:110px;font-size:92px;font-weight:900;color:#fff;line-height:1.1;text-align:center;text-shadow:0 8px 26px rgba(0,0,0,.5)}}
 bdi{{unicode-bidi:isolate;direction:ltr}}
-</style></head><body>
-<img class="shot" src="{(STATES / (st + '.png')).as_uri()}">
-<div class="t"><div class="s">{ICON} {SERIES} · <bdi>{PROG or 'Microsoft'}</bdi></div><h1>{it['name']}</h1><p>{it.get('kicker', '')}</p></div>
-<img class="ch" src="{ch}"><div class="lg"><img src="{logo}"></div></body></html>"""
-    f = HTML_DIR / "thumb.html"; f.write_text(html, encoding="utf-8")
-    subprocess.run(["google-chrome", "--headless", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--window-size=1280,720",
-                    "--virtual-time-budget=3000", "--force-device-scale-factor=1", "--allow-file-access-from-files", f"--screenshot={out}", f.as_uri()],
-                   check=True, capture_output=True)
-    print("thumbnail", out)
+</style></head><body><div class="bg"></div><div class="tint"></div><img class="w" src="{(BRAND_DIR / waves).as_uri()}"><h1>{title}</h1></body></html>"""
+    _shot(html, out, 1024, 1024, "site_cover.html"); print("site cover", out)
 
 
 def encoder(path, w, h, wav):
@@ -496,6 +563,8 @@ def build():
         out = BASE / f"still_{STILL:06.2f}.png"; square_out(sq, STILL).convert("RGB").save(out)
         vout = BASE / f"still_v_{STILL:06.2f}.png"; vertical_out(BG, sq, STILL).convert("RGB").save(vout); print("still", out, vout); return
     thumbnail(BASE / SPEC.get("thumb", "thumb.png"))
+    site_cover(BASE / SPEC.get("site_cover", "site_cover.png"))
+    write_chapters(BASE / SPEC.get("chapters", "chapters.json"))
     wav = WORK / "music.wav"; music(wav, DUR + 0.5)
     out = BASE / SPEC.get("out", "video.mp4"); vout = BASE / SPEC.get("out_vertical", "video_vertical.mp4")
     enc, venc = encoder(out, W, H, wav), encoder(vout, VW, VH, wav)

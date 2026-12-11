@@ -2,7 +2,7 @@
   "_הסבר": "קובץ המיתוג של פרופיל כרמל. המנוע קורא אותו מהתיקייה שבמשתנה BRAND_DIR (ברירת מחדל: profiles/carmel/brand). כדי לייצר מיתוג אחר: מעתיקים את התיקייה לפרופיל אחר ומחליפים לוגו, דמות וערכים.",
   "name": "כרמל הדרכה",
   "logo": "logo.svg",
-  "logo_on_dark": "white-plate",
+  "logo_on_dark": "logo_on_dark.png",
   "font": "Heebo",
   "colors": {
     "bg_dark": "#0B3D3A",
@@ -22,7 +22,7 @@
     "download": "הקובץ להורדה חינם · הקישור בתיאור",
     "contact_lines": [
       "ctraining.co.il",
-      "info@ctraining.co.il  |  077-2007445"
+      "info@ctraining.co.il  |  072-3926124"
     ]
   },
   "programs": {
@@ -113,6 +113,13 @@
     }
   },
   "character": "character.png",
-  "logo_png": "logo.png",
-  "post_cta_fallback": "סדנאות Copilot, Excel ו-Power BI לארגונים<span>ctraining.co.il</span>"
+  "logo_png": "logo_transparent.png",
+  "post_cta_fallback": "סדנאות Copilot, Excel ו-Power BI לארגונים<span>ctraining.co.il</span>",
+  "logo_transparent": "logo_transparent.png",
+  "logo_waves": "waves.png",
+  "program_colors": false,
+  "slogan": "LEARN<span>.</span> LEAD<span>.</span> IMPLEMENT<span>.</span>",
+  "_logo": "logo_on_dark.png = הלוגו של כרמל (PNG שקוף מצפנת, 07.12) עם הטקסט בלבן לרקע כהה; logo_transparent.png = המקור; waves.png = רק הגלים (צפנת, 26.11) לקאבר באתר. אין משטח לבן (צפנת, 07.12).",
+  "_program_colors": "false = כל הסרטונים והגרפיקות בצבעי כרמל בלבד (צפנת, 06.12/08.12). לכל תוכנה נשארים רק הסמל והקורס.",
+  "_phone": "072-3926124 = המספר שבאתר, שכרמל מודדים ממנו שיחות נכנסות (צפנת, 07.12)."
 }

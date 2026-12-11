@@ -19,6 +19,7 @@ a. youtube_upload_video: square URL, title = draft yt_title, description, privac
 b. youtube_upload_video: vertical URL, title = yt_title + " #Shorts" (≤ 100 chars) → id B.
 c. youtube_add_video_to_playlist: A, then B.
 d. youtube_update_video_thumbnail: A, thumb URL. A refused thumbnail (e.g. phone not verified) is noted in the push, not a failure.
+e. Shorts first comment (Carmel, 06.12): for B, the course / category link from the draft: Zapier youtube_make_api_mutating_request, POST https://www.googleapis.com/youtube/v3/commentThreads?part=snippet, body {"snippet":{"videoId":"B","topLevelComment":{"snippet":{"textOriginal":"🎓 <course name>: <url>"}}}} on the same connection. Not tested yet: if refused (scope/permission), note it in the push to Guy – not a failure.
 Links per target: VIDEO = https://www.youtube.com/watch?v=A, SHORT = https://www.youtube.com/shorts/B. The links that go into the post text come from the target marked first in the list. Retry a failed call once; still failing = failed step.
 
 ## 3. OneDrive copies (Zapier OneDriveCLIAPI)
@@ -34,3 +35,10 @@ Push + email to `private.owner.notify_email`, subject "הפוסט היומי פ�
 
 ## Failure
 A step in 1–4 fails → draft status back to "pending" if nothing was published yet, otherwise "failed" with what was done; push + failure email (what was already published).
+
+## 6. Carmel website – only if `profile.publish.website.enabled` (now false)
+After the Carmel YouTube upload. API by Zapier, connection `private.profiles.<profile>.website.zapier_connection_id` (02b67ff8-f0fb-8a77-aa0a-6c7379fe2f12):
+a. Featured image: videos/<date>_site.png (1024x1024). POST https://ctraining.co.il/wp-json/wp/v2/media with the PNG as the body (headers Content-Type image/png, Content-Disposition attachment; filename="<date>.png") → media id M. NOT TESTED YET (binary body through API by Zapier) – test before enabling the target.
+b. POST https://ctraining.co.il/wp-json/wp/v2/videos: title = yt_title without " | כרמל הדרכה", content = the YouTube description WITHOUT "עקבו אחרינו", with the Carmel YouTube video embedded at the top, status "publish", featured_media M, cat_video = the category id from CHANNELS.md. Tested 11.12.2026 (draft created and deleted).
+c. Verify the page URL (GET), put it in posts.json ("site").
+Ad videos (content.ad_video) never go to the website.

@@ -8,6 +8,7 @@ Install once: `pip install --break-system-packages -q qrcode`. Needs python3 wit
 Posts page = artifact `private.profiles.<profile>.posts_page.slug` (title `...posts_page.title`).
 
 ## 1. Already done today?
+Israel weekday Friday or Saturday and the profile lists it in `content.no_post_days` → final reply "אין פוסט בשישי ובשבת." and stop (no notice, no failure).
 read_file posts.json and drafts/<YYYY-MM-DD>.json (Israel date; missing = not started). If posts.json has today, or the draft exists with status "pending", "test", "hold", "publishing" or "published": push Guy "הפוסט של היום כבר מוכן/פורסם" and stop.
 
 ## 2. Content: program, research, item
@@ -15,6 +16,10 @@ Follow `profile.content`. For type "microsoft-news":
 - Today's program = the one after the newest posts.json entry that has "program" in `content.rotation` (none → `first_program_if_empty`).
 - Research news for that program since the last posts.json entry of that program (none → `window_days_if_no_previous` days), in `content.sources`. Note date, URL, GA / preview / rollout. Do not repeat a topic or URL already in posts.json. No new item → a somewhat older important one (≤ `older_item_max_months`). Monthly bundles → as in `content.monthly_bundles`.
 - Pick per `content.pick`.
+For type "weekly-mix" (Carmel): today's entry in `content.days` (sun..thu) gives the kind, the series label (spec/data "series_label") and the music style (spec "music": {"style": ...}).
+- Topic: per `content.topic_rotation` from `content.topics`. The topic must have a category/playlist in CHANNELS.md; a missing one → pick the next topic and mention it in the notice to Guy.
+- kind "news": as in microsoft-news above, for the topic. kinds "tip", "mistake", "adoption", "prompt": a practical item from the official docs/support pages of the topic (`content.sources`), something an end user can do tomorrow; "mistake" = a common mistake + the fix, shown as before/after; "prompt" = a ready prompt/automation/skill idea shown working. Never invent features, shortcuts or field stories (`content.field_story`). Use the English UI names.
+- Record "kind" and "topic" in the draft and in posts.json.
 Other content types are defined in their profile's own files.
 
 ## 3. Post text
@@ -23,14 +28,14 @@ Per the style file. Leave the YouTube links as {{VIDEO}} and {{SHORT}} (filled a
 ## 4. Screens + spec
 Work folder: `<repo>/work/day` (inside the repo so the examples' relative engine path works; `work/` is git-ignored). Copy examples/states_day.py, spec.json, data.json and adapt:
 - states_day.py: 4–6 recreated screens with FICTITIOUS data (engine/apps.py helpers: excel, copilot_app, powerbi, generic_app). Fix its engine path to `<repo>/engine` if needed. Run it.
-- spec.json: per the style file; "program", "series_no" (= posts.json entries + 1), "date"; a "point" for every demo step.
+- spec.json: per the style file; "program", "series_no" (= posts.json entries + 1), "date"; a "point" for every demo step; "cover" (the question + 3 values) when the style file asks for it; "series_label"; "music"; "course" (the matched course or category page, see "Course link").
 
 ## 5. Narration
 Per NARRATION.md: voice/lines.json, record each line, download, transcribe, then `python3 <repo>/engine/narration.py spec.json`. Read every CHECK line; re-record only a mispronounced line. Use the pronunciation dictionary.
 
 ## 6. Video, thumbnail, graphic
 - Stills first: `python3 <repo>/engine/video_engine.py spec.json --still T` for T = 3, 20, 35, 50, 65, 78 – open each still_*.png and still_v_*.png with Read; fix cut / overlapping / wrong-direction text and any WARNING.
-- Full render: `python3 <repo>/engine/video_engine.py spec.json` (long timeout) → video.mp4, video_vertical.mp4, thumb.png. Both durations 60–100 s (ffprobe); look at a contact sheet of each.
+- Full render: `python3 <repo>/engine/video_engine.py spec.json` (long timeout) → video.mp4, video_vertical.mp4, thumb.png, site_cover.png (when the brand has logo_waves), chapters.json. Open thumb.png and site_cover.png with Read. Both durations 60–100 s (ffprobe); look at a contact sheet of each.
 - Graphic: data.json per the style file, `python3 <repo>/post/render.py data.json post.png` (+ post_2.png … for a carousel). Open with Read and fix until clean.
 
 ## 7. Social video (for Facebook / LinkedIn)
@@ -39,8 +44,8 @@ Per NARRATION.md: voice/lines.json, record each line, download, transcribe, then
 ## 8. Save the draft on the posts page
 publish_files (patch), label "draft YYYY-MM-DD" (videos in a second call if one call is too large):
 - posts/YYYY-MM-DD.png (+ _2.png … for a carousel)
-- videos/YYYY-MM-DD.mp4, videos/YYYY-MM-DD_v.mp4, videos/YYYY-MM-DD_thumb.png, videos/YYYY-MM-DD_social.mp4
-- drafts/YYYY-MM-DD.json: {"date","profile","program","series_no","title","item","text" (with {{VIDEO}}/{{SHORT}}),"images":[...],"sources":[{"title","url"}],"course":{"name","url"},"yt_title","yt_desc","status": "pending" (live) or "test" (test),"created":"<ISO time>","history":[]}
+- videos/YYYY-MM-DD.mp4, videos/YYYY-MM-DD_v.mp4, videos/YYYY-MM-DD_thumb.png, videos/YYYY-MM-DD_social.mp4, videos/YYYY-MM-DD_site.png (site_cover.png, when made)
+- drafts/YYYY-MM-DD.json: {"date","profile","program","series_no","title","item","text" (with {{VIDEO}}/{{SHORT}}),"images":[...],"sources":[{"title","url"}],"course":{"name","url","matched"},"kind","topic","chapters":[...from chapters.json],"yt_title","yt_desc" (per the style file's YouTube description format, TOC from chapters),"status": "pending" (live) or "test" (test),"created":"<ISO time>","history":[]}
 Then list_files and check every file is there with the right size.
 
 ## 9. Preview page (private artifact) + notice

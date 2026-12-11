@@ -25,9 +25,11 @@ out = Path(sys.argv[2]).resolve()
 import os
 BRAND_DIR = Path(os.environ.get("BRAND_DIR") or (HERE.parent / "profiles" / "carmel" / "brand")).resolve()   # the profile's brand folder
 BRAND = json.loads((BRAND_DIR / "brand.json").read_text(encoding="utf-8")); C = dict(BRAND["colors"])
-PROG = d.get("program", ""); PT = BRAND.get("programs", {}).get(PROG, {}); C.update(PT.get("colors", {}))
+PROG = d.get("program", ""); PT = BRAND.get("programs", {}).get(PROG, {})
+if BRAND.get("program_colors", True): C.update(PT.get("colors", {}))   # off for Carmel: brand colours only
 ICON = PT.get("icon", "💡"); COURSE = d.get("course") or ({"name": PT["course"], "url": PT["url"]} if PT.get("url") else None)
-series = (f'חידוש יומי #{d["series_no"]}' if d.get("series_no") else "חידוש יומי") + (f' · {d["date"]}' if d.get("date") else "")
+SLABEL = d.get("series_label", "חידוש יומי")
+series = (f'{SLABEL} #{d["series_no"]}' if d.get("series_no") else SLABEL) + (f' · {d["date"]}' if d.get("date") else "")
 LOGO = (BRAND_DIR / BRAND.get("logo_png", "logo.png")).as_uri(); CHAR = (BRAND_DIR / BRAND.get("character", "character.png")).as_uri()
 
 CSS = f"""{FONT_FACE}

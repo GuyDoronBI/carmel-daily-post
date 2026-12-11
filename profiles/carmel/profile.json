@@ -9,35 +9,88 @@
   "channels_map": "profiles/carmel/CHANNELS.md",
   "narration": "procedures/NARRATION.md",
   "content": {
-    "type": "microsoft-news",
-    "rotation": [
-      "Copilot",
-      "Excel",
-      "Power BI",
-      "Office 365",
-      "Planner",
-      "Visio",
-      "Azure"
+    "_הסבר": "תוכן לפי יום בשבוע (צפנת, 06.12 ו-08.12). אין פוסט בשישי ובשבת. לכל סוג – תווית סדרה, מבנה ומוזיקה משלו.",
+    "type": "weekly-mix",
+    "days": {
+      "sun": {
+        "kind": "tip",
+        "label": "טיפ יומי",
+        "he": "טיפ מעשי ב-Excel / Outlook / Teams / Copilot וכו' – משהו שאפשר ליישם מחר בבוקר",
+        "music": "deep_house"
+      },
+      "mon": {
+        "kind": "news",
+        "label": "חידוש יומי",
+        "he": "חידוש של מייקרוסופט או של Claude מהתקופה האחרונה, מהמקורות הרשמיים",
+        "music": "nu_disco"
+      },
+      "tue": {
+        "kind": "mistake",
+        "label": "טעות נפוצה",
+        "he": "טעות נפוצה בארגון ודרך התיקון (בעיה בארגון ← פתרון), עם הדגמה של לפני ואחרי",
+        "music": "rnb_groove"
+      },
+      "wed": {
+        "kind": "adoption",
+        "label": "טיפ להטמעה",
+        "he": "איך גורמים לצוות לאמץ כלי חדש, או טיפ מעשי נוסף",
+        "music": "synth_funk"
+      },
+      "thu": {
+        "kind": "prompt",
+        "label": "רעיון מוכן",
+        "he": "פרומפט, אוטומציה או רעיון לסקיל – מוכן להעתקה, עם הדגמה",
+        "music": "chill_pop"
+      }
+    },
+    "no_post_days": [
+      "fri",
+      "sat"
     ],
-    "first_program_if_empty": "Copilot",
+    "topics": [
+      "Copilot",
+      "Copilot Cowork",
+      "Claude",
+      "Claude Code",
+      "Office with Copilot",
+      "Planner",
+      "Power Automate",
+      "Power BI",
+      "Teams",
+      "OneDrive",
+      "Power Platform",
+      "הטמעת M365",
+      "הטמעת Copilot"
+    ],
+    "_topics": "רשימת הנושאים של צפנת (08.12). Copilot Cowork נכנס תחת הקטגוריה של Copilot (צפנת, 10.12). פיתוח למידה בארגונים – לא בפוסטים היומיים. Excel/Word/PowerPoint/Outlook נכנסים תחת Office with Copilot.",
+    "topic_rotation": "each day the topic after the newest posts.json entry's topic in `topics` that fits the day's kind; skip a topic with no Carmel category/playlist yet (CHANNELS.md) – tell Guy instead",
     "window_days_if_no_previous": 30,
     "older_item_max_months": 3,
-    "monthly_bundles": "Microsoft monthly bundles are presented as \"עדכוני <חודש>\" with a carousel graphic",
     "sources": [
       "techcommunity.microsoft.com",
-      "powerbi.microsoft.com/blog",
+      "support.microsoft.com",
+      "learn.microsoft.com",
       "microsoft.com/microsoft-365/blog",
-      "azure.microsoft.com/updates",
+      "powerbi.microsoft.com/blog",
       "Microsoft 365 roadmap",
-      "learn.microsoft.com what's new"
+      "anthropic.com/news",
+      "support.claude.com",
+      "docs.claude.com"
     ],
-    "pick": "ONE item: the most practical and time-saving for the audience in the style file; never repeat a topic or URL already in posts.json"
+    "pick": "ONE item that the audience in STYLE.md can use in daily work; never repeat a topic or URL already in posts.json; only facts from the sources; UI names exactly as in the English interface",
+    "field_story": "no real field stories yet (Guy, 07.12) – never invent one",
+    "ad_video": {
+      "every_weeks": 3,
+      "targets": "all channels except the Carmel website",
+      "status": "waiting for material: the ad videos/script Guy sent on the weekend of 05–06.12 must be added to the repo before this runs"
+    }
   },
   "schedule": {
     "timezone": "Asia/Jerusalem",
-    "prepare": "03:56 every day",
-    "publish_youtube": "12:00 every day",
-    "publish_social": "every hour at :27 from 12:27 to 21:27, until published on all social targets"
+    "days": "Sunday–Thursday only (no Friday/Saturday)",
+    "prepare": "03:56 Sun–Thu",
+    "publish_youtube": "12:00 Sun–Thu",
+    "publish_social": "every hour at :27 from 12:27 to 21:27 Sun–Thu, until published on all social targets"
   },
   "publish": {
     "_הסבר": "רשימת יעדי הפרסום. enabled=false = לא מפרסמים שם. ההגדרות הנוכחיות משקפות את ההחלטה של גיא מ-07.12.2026: רק בערוצים של גיא, שום דבר בחשבונות כרמל עד הוראה חדשה.",
