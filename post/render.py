@@ -1,0 +1,105 @@
+"""Post graphic, 4:5 (1080x1350 PNG) – or a carousel for bundles.
+Usage: python3 render.py data.json out.png
+data.json (Hebrew; <em> = accent colour, <b> = highlight, <bdi> for English inside Hebrew):
+{
+  "program": "Copilot",                     # colours / icon / course from ../engine/brand.json "programs"
+  "series_no": 13, "date": "05.12.2026",    # "חידוש יומי #13 · 05.12.2026"
+  "kicker": "...", "headline": "Copilot נכנס <em>למחלקת הכספים</em>", "subtitle": "...",
+  "screenshot": "states/s3.png",            # screen of the feature (relative to data.json), from the video's states
+  "focus": [0.5, 0.4],                      # optional – point of the screenshot to keep in view (0..1)
+  "bullets": [["title", "line"], x2-3],     # short; old "cards" [{"title","line"}] also work
+  "caveat": "...",                          # one short line
+  "video": true,                            # adds a caption strip (not a button): "רוצים לראות את זה בפעולה? קישור לסרטון הדגמה נמצא בפוסט 👇"
+  "slides": [{"title","line","screenshot","focus"}, ...]   # optional – bundle days: carousel out_1.png (cover) + one slide per item
+}
+Writes out.png (and out_2.png, out_3.png ... for a carousel). Every text line starts with a Hebrew word."""
+import sys, json, subprocess
+from pathlib import Path
+HERE = Path(__file__).parent
+ENGINE = HERE.parent / "engine"
+sys.path.insert(0, str(ENGINE))
+from apps import FONT_FACE
+
+d = json.load(open(sys.argv[1], encoding="utf-8")); BASE = Path(sys.argv[1]).resolve().parent
+out = Path(sys.argv[2]).resolve()
+import os
+BRAND_DIR = Path(os.environ.get("BRAND_DIR") or (HERE.parent / "profiles" / "carmel" / "brand")).resolve()   # the profile's brand folder
+BRAND = json.loads((BRAND_DIR / "brand.json").read_text(encoding="utf-8")); C = dict(BRAND["colors"])
+PROG = d.get("program", ""); PT = BRAND.get("programs", {}).get(PROG, {}); C.update(PT.get("colors", {}))
+ICON = PT.get("icon", "💡"); COURSE = d.get("course") or ({"name": PT["course"], "url": PT["url"]} if PT.get("url") else None)
+series = (f'חידוש יומי #{d["series_no"]}' if d.get("series_no") else "חידוש יומי") + (f' · {d["date"]}' if d.get("date") else "")
+LOGO = (BRAND_DIR / BRAND.get("logo_png", "logo.png")).as_uri(); CHAR = (BRAND_DIR / BRAND.get("character", "character.png")).as_uri()
+
+CSS = f"""{FONT_FACE}
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{width:1080px;height:1350px;font-family:'Heebo',Arial,sans-serif;direction:rtl;color:#fff;overflow:hidden;position:relative;
+background:radial-gradient(circle at 85% 8%,{C['bg_mid']} 0,transparent 55%),radial-gradient(circle at 5% 70%,{C['bg_deep']} 0,transparent 60%),{C['bg_dark']}}}
+.wrap{{position:relative;padding:48px 60px 0}}
+.top{{display:flex;align-items:center;justify-content:space-between}}
+.series{{background:{C['accent']};color:{C['bg_dark']};font-weight:800;font-size:30px;padding:9px 26px;border-radius:40px}}
+.tile{{width:96px;height:96px;border-radius:26px;background:linear-gradient(145deg,{C['accent']},{C['bg_mid']});display:flex;align-items:center;justify-content:center;font-size:56px;border:4px solid rgba(255,255,255,.55)}}
+.kicker{{font-size:30px;font-weight:700;color:{C['highlight']};margin-top:20px}}
+h1{{font-size:70px;font-weight:900;line-height:1.08;margin-top:6px}}
+h1 em,.b em{{font-style:normal;color:{C['accent']}}} h1 b{{color:{C['highlight']}}}
+.sub{{font-size:34px;font-weight:600;color:#fff;margin-top:12px;line-height:1.3}}
+.shot{{position:relative;margin-top:26px;height:430px;border-radius:26px;overflow:hidden;border:6px solid #fff;box-shadow:0 22px 50px rgba(0,0,0,.45);background:#fff}}
+.shot img{{width:100%;height:100%;object-fit:cover}}
+.vcap{{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(8,12,34,.92),rgba(8,12,34,.78));padding:14px 28px;font-size:29px;font-weight:700;color:#fff;text-align:right}}
+.vcap em{{font-style:normal;color:{C['accent']};font-weight:800}}
+.bl{{margin-top:26px;display:flex;flex-direction:column;gap:14px}}
+.b{{display:flex;gap:18px;align-items:baseline;font-size:34px;line-height:1.25}}
+.b .ck{{flex:none;width:44px;height:44px;border-radius:50%;background:{C['accent']};color:{C['bg_dark']};font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center;transform:translateY(6px)}}
+.b strong{{font-weight:800}} .b span{{color:#E6ECF5;font-weight:500}}
+.cav{{margin-top:22px;display:inline-block;background:rgba(0,0,0,.35);border-right:8px solid {C['highlight']};border-radius:12px;padding:10px 22px;font-size:27px;font-weight:700;color:#fff}}
+.foot{{position:absolute;bottom:0;left:0;right:0;height:112px;background:#fff;display:flex;align-items:center;gap:26px;padding:0 60px;color:{C['card_title']}}}
+.foot img.lg{{height:76px}}
+.foot .cta{{font-size:29px;font-weight:800;line-height:1.2}} .foot .cta span{{display:block;font-size:24px;font-weight:700;color:#0B6B57;direction:ltr;text-align:right}}
+.char{{position:absolute;left:26px;bottom:84px;height:300px;filter:drop-shadow(0 12px 26px rgba(0,0,0,.4))}}
+.num{{position:absolute;left:60px;top:52px;font-size:30px;font-weight:800;background:rgba(255,255,255,.14);border-radius:30px;padding:6px 20px}}
+bdi{{unicode-bidi:isolate;direction:ltr}}
+"""
+
+
+def shot(src, focus, play):
+    if not src: return ""
+    fx, fy = (focus or [0.5, 0.4])
+    pb = '<div class="vcap">רוצים לראות את זה בפעולה? <em>קישור לסרטון הדגמה נמצא בפוסט 👇</em></div>' if play else ""
+    return f'<div class="shot"><img src="{(BASE / src).as_uri()}" style="object-position:{fx * 100:.0f}% {fy * 100:.0f}%">{pb}</div>'
+
+
+def foot():
+    cta = f'🎓 {COURSE["name"]}<span>{COURSE["url"].replace("https://", "").rstrip("/")}</span>' if COURSE else BRAND.get("post_cta_fallback", "")
+    return f'<div class="foot"><img class="lg" src="{LOGO}"><div class="cta">{cta}</div></div><img class="char" src="{CHAR}">'
+
+
+def bullets(items):
+    return '<div class="bl">' + "".join(f'<div class="b"><div class="ck">✓</div><div><strong>{t}</strong> <span>– {l}</span></div></div>' for t, l in items) + "</div>"
+
+
+def page(body):
+    return f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}</body></html>'
+
+
+def shoot(html, path):
+    tmp = path.with_suffix(".html"); tmp.write_text(html, encoding="utf-8")
+    subprocess.run(["google-chrome", "--headless", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--window-size=1080,1350",
+                    "--virtual-time-budget=3000", "--allow-file-access-from-files", "--force-device-scale-factor=1",
+                    "--screenshot=" + str(path), tmp.as_uri()], check=True, capture_output=True)
+    tmp.unlink(); print("post", path)
+
+
+items = d.get("bullets") or [[c["title"], c["line"]] for c in d.get("cards", [])]
+slides = d.get("slides") or []
+head = f'<div class="top"><div class="series">{ICON} {series}</div><div class="tile">{ICON}</div></div>'
+cover = (f'<div class="wrap">{head}<div class="kicker">{d.get("kicker", "")}</div><h1>{d["headline"]}</h1>'
+         + (f'<div class="sub">{d["subtitle"]}</div>' if d.get("subtitle") else "")
+         + shot(d.get("screenshot"), d.get("focus"), d.get("video"))
+         + (bullets(items[:3]) if not slides else f'<div class="cav">החליקו לכל החידושים ←</div>')
+         + (f'<div><div class="cav">⚠️ {d["caveat"]}</div></div>' if d.get("caveat") and not slides else "")
+         + '</div>' + foot())
+shoot(page(cover), out)
+for i, sl in enumerate(slides, 2):
+    body = (f'<div class="wrap">{head}<div class="num">{i - 1}/{len(slides)}</div><h1 style="margin-top:28px">{sl["title"]}</h1>'
+            f'<div class="sub">{sl.get("line", "")}</div>' + shot(sl.get("screenshot") or d.get("screenshot"), sl.get("focus"), False)
+            + (bullets(sl["bullets"][:3]) if sl.get("bullets") else "") + '</div>' + foot())
+    shoot(page(body), out.with_name(f"{out.stem}_{i}{out.suffix}"))

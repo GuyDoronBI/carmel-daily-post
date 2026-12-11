@@ -1,0 +1,49 @@
+{
+  "_הסבר": "תבנית לשגרה חדשה. מעתיקים את התיקייה _template לתיקייה בשם השגרה (למשל profiles/guy), ממלאים, מוסיפים brand/ ו-STYLE.md, ומוסיפים בקובץ הפרטי מפתח profiles.<id>.",
+  "id": "<id>",
+  "name": "<שם השגרה>",
+  "mode": "test",
+  "_mode": "test = מכינים טיוטה ודף תצוגה בלבד, בלי פרסום בשום ערוץ. live = פרסום מלא. מעבירים ל-live רק באישור של גיא.",
+  "brand_dir": "profiles/<id>/brand",
+  "style": "profiles/<id>/STYLE.md",
+  "channels_map": "",
+  "narration": "procedures/NARRATION.md",
+  "content": {
+    "type": "<סוג התוכן – למשל microsoft-news, או סוג חדש שמוגדר בקובץ CONTENT.md של הפרופיל>",
+    "pick": "<איך בוחרים נושא>"
+  },
+  "schedule": {
+    "timezone": "Asia/Jerusalem",
+    "prepare": "<שעה>",
+    "publish_youtube": "<שעה>",
+    "publish_social": "<חלון ניסיונות>"
+  },
+  "publish": {
+    "youtube": [
+      {
+        "target": "<key in private config>",
+        "enabled": true,
+        "privacy": "unlisted",
+        "playlist_key": "<key>",
+        "description_format": "STYLE.md youtube section"
+      }
+    ],
+    "onedrive_copies": false,
+    "social": [
+      {
+        "target": "guy_facebook_profile",
+        "enabled": true,
+        "procedure": "procedures/PUBLISH_SOCIAL.md#facebook-profile"
+      },
+      {
+        "target": "guy_linkedin_profile",
+        "enabled": true,
+        "procedure": "procedures/PUBLISH_SOCIAL.md#linkedin-profile"
+      }
+    ],
+    "notify_carmel_by_email": false
+  },
+  "exclusive_with": [
+    "carmel"
+  ]
+}

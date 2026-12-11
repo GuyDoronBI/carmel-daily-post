@@ -1,0 +1,118 @@
+{
+  "_הסבר": "קובץ המיתוג של פרופיל כרמל. המנוע קורא אותו מהתיקייה שבמשתנה BRAND_DIR (ברירת מחדל: profiles/carmel/brand). כדי לייצר מיתוג אחר: מעתיקים את התיקייה לפרופיל אחר ומחליפים לוגו, דמות וערכים.",
+  "name": "כרמל הדרכה",
+  "logo": "logo.svg",
+  "logo_on_dark": "white-plate",
+  "font": "Heebo",
+  "colors": {
+    "bg_dark": "#0B3D3A",
+    "bg_mid": "#066758",
+    "bg_deep": "#2B2C76",
+    "accent": "#8DC63F",
+    "highlight": "#FFDE17",
+    "alert": "#FF5A5F",
+    "ok": "#8DC63F",
+    "pill_bg": "#16224F",
+    "card_title": "#2B2C76",
+    "card_text": "#3A4A5A",
+    "text": "#FFFFFF"
+  },
+  "end_card": {
+    "tagline": "ניתוח נתונים חכם באקסל",
+    "download": "הקובץ להורדה חינם · הקישור בתיאור",
+    "contact_lines": [
+      "ctraining.co.il",
+      "info@ctraining.co.il  |  077-2007445"
+    ]
+  },
+  "programs": {
+    "_הסבר": "צבעים, סמל וקורס לכל תוכנה. spec.json \"program\" בוחר אחד מהם. הקורס מופיע בכרטיס הסיום ובקוד ה-QR.",
+    "Copilot": {
+      "icon": "✨",
+      "colors": {
+        "bg_dark": "#1A1240",
+        "bg_mid": "#5B2BB5",
+        "bg_deep": "#0E4F86",
+        "accent": "#C3A1FF",
+        "highlight": "#FFDE17"
+      },
+      "course": "קורס Microsoft 365 Copilot",
+      "url": "https://ctraining.co.il/course/microsoft-copilot/"
+    },
+    "Excel": {
+      "icon": "🧮",
+      "colors": {
+        "bg_dark": "#0A3320",
+        "bg_mid": "#107C41",
+        "bg_deep": "#1B3F5E",
+        "accent": "#8EE59B",
+        "highlight": "#FFDE17"
+      },
+      "course": "קורס אקסל ו-AI למתקדמים",
+      "url": "https://ctraining.co.il/course/advanced-excel-and-ai-tools-course/"
+    },
+    "Power BI": {
+      "icon": "📊",
+      "colors": {
+        "bg_dark": "#241C05",
+        "bg_mid": "#8A6A00",
+        "bg_deep": "#1E2A4A",
+        "accent": "#F2C811",
+        "highlight": "#FFF3B0"
+      },
+      "course": "קורס Power BI",
+      "url": "https://ctraining.co.il/course/power-bi/"
+    },
+    "Office 365": {
+      "icon": "💼",
+      "colors": {
+        "bg_dark": "#330D05",
+        "bg_mid": "#B83A17",
+        "bg_deep": "#2B2C76",
+        "accent": "#FF9A6B",
+        "highlight": "#FFDE17"
+      },
+      "course": "קורס Microsoft 365",
+      "url": "https://ctraining.co.il/course/microsoft-365/"
+    },
+    "Planner": {
+      "icon": "✅",
+      "colors": {
+        "bg_dark": "#062E28",
+        "bg_mid": "#0F7B6C",
+        "bg_deep": "#1E3A5F",
+        "accent": "#5EE0C2",
+        "highlight": "#FFDE17"
+      },
+      "course": "קורס Microsoft Planner",
+      "url": "https://ctraining.co.il/course/microsoft-365-planner/"
+    },
+    "Visio": {
+      "icon": "🔀",
+      "colors": {
+        "bg_dark": "#0A1C47",
+        "bg_mid": "#3955A3",
+        "bg_deep": "#16245E",
+        "accent": "#8FB0FF",
+        "highlight": "#FFDE17"
+      },
+      "course": "קורס Visio",
+      "url": "https://ctraining.co.il/course/microsoft-visio/"
+    },
+    "Azure": {
+      "icon": "☁️",
+      "colors": {
+        "bg_dark": "#031E3B",
+        "bg_mid": "#0078D4",
+        "bg_deep": "#0B2D5C",
+        "accent": "#62C6FF",
+        "highlight": "#FFDE17"
+      },
+      "course": "קורס Azure Administrator",
+      "url": "https://ctraining.co.il/course/microsoft-azure-administrator/"
+    }
+  },
+  "character": "character.png",
+  "logo_png": "logo.png",
+  "post_cta_fallback": "סדנאות Copilot, Excel ו-Power BI לארגונים<span>ctraining.co.il</span>"
+}

@@ -1,0 +1,98 @@
+{
+  "_הסבר": "הפרופיל של שגרת כרמל. כל מה שמבדיל את השגרה הזאת משגרה אחרת נמצא כאן. פרטים אישיים ומזהים (מיילים, מזהי חיבורים, מזהי דפים) נמצאים בקובץ הפרטי ב-Drive, תחת המפתח profiles.carmel.",
+  "id": "carmel",
+  "name": "כרמל הדרכה – חידוש יומי",
+  "mode": "test",
+  "_mode": "test = מכינים טיוטה ודף תצוגה בלבד, בלי פרסום בשום ערוץ. live = פרסום מלא. מעבירים ל-live רק באישור של גיא.",
+  "brand_dir": "profiles/carmel/brand",
+  "style": "profiles/carmel/STYLE.md",
+  "channels_map": "profiles/carmel/CHANNELS.md",
+  "narration": "procedures/NARRATION.md",
+  "content": {
+    "type": "microsoft-news",
+    "rotation": [
+      "Copilot",
+      "Excel",
+      "Power BI",
+      "Office 365",
+      "Planner",
+      "Visio",
+      "Azure"
+    ],
+    "first_program_if_empty": "Copilot",
+    "window_days_if_no_previous": 30,
+    "older_item_max_months": 3,
+    "monthly_bundles": "Microsoft monthly bundles are presented as \"עדכוני <חודש>\" with a carousel graphic",
+    "sources": [
+      "techcommunity.microsoft.com",
+      "powerbi.microsoft.com/blog",
+      "microsoft.com/microsoft-365/blog",
+      "azure.microsoft.com/updates",
+      "Microsoft 365 roadmap",
+      "learn.microsoft.com what's new"
+    ],
+    "pick": "ONE item: the most practical and time-saving for the audience in the style file; never repeat a topic or URL already in posts.json"
+  },
+  "schedule": {
+    "timezone": "Asia/Jerusalem",
+    "prepare": "03:56 every day",
+    "publish_youtube": "12:00 every day",
+    "publish_social": "every hour at :27 from 12:27 to 21:27, until published on all social targets"
+  },
+  "publish": {
+    "_הסבר": "רשימת יעדי הפרסום. enabled=false = לא מפרסמים שם. ההגדרות הנוכחיות משקפות את ההחלטה של גיא מ-07.12.2026: רק בערוצים של גיא, שום דבר בחשבונות כרמל עד הוראה חדשה.",
+    "youtube": [
+      {
+        "target": "guy_channel",
+        "enabled": true,
+        "privacy": "unlisted",
+        "playlist_key": "guy_playlist",
+        "description_format": "STYLE.md youtube section"
+      },
+      {
+        "target": "carmel_channel",
+        "enabled": false,
+        "privacy": "public",
+        "playlist_from": "CHANNELS.md",
+        "description_format": "CHANNELS.md youtube description"
+      }
+    ],
+    "onedrive_copies": true,
+    "social": [
+      {
+        "target": "guy_facebook_profile",
+        "enabled": true,
+        "procedure": "procedures/PUBLISH_SOCIAL.md#facebook-profile"
+      },
+      {
+        "target": "guy_linkedin_profile",
+        "enabled": true,
+        "procedure": "procedures/PUBLISH_SOCIAL.md#linkedin-profile"
+      },
+      {
+        "target": "carmel_facebook_page",
+        "enabled": false,
+        "procedure": "procedures/PUBLISH_SOCIAL.md#facebook-page"
+      },
+      {
+        "target": "carmel_linkedin_company",
+        "enabled": false,
+        "procedure": "procedures/PUBLISH_SOCIAL.md#linkedin-company"
+      }
+    ],
+    "website": {
+      "target": "carmel_website",
+      "enabled": false,
+      "procedure": "CHANNELS.md website"
+    },
+    "google_business": {
+      "enabled": false,
+      "note": "Planned later (Tzafnat wants it handled before publishing on Carmel's accounts starts)"
+    },
+    "notify_carmel_by_email": false
+  },
+  "exclusive_with": [
+    "guy"
+  ],
+  "_exclusive_with": "כשהפרסום בחשבונות כרמל יופעל: מה שמתפרסם אצל כרמל לא מתפרסם בשגרה של גיא (בקשה של כרמל). כרגע, כשהשגרה מפרסמת רק בערוצים של גיא, אין התנגשות."
+}

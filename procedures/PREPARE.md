@@ -1,0 +1,57 @@
+# Prepare the daily post (any profile)
+
+Deliverable: a complete draft on the profile's posts page – post text, graphic, square video, vertical video, YouTube thumbnail and social video, plus `drafts/<date>.json` – AND a private preview page artifact, AND a notice to Guy. Status "pending" (live mode) or "test" (test mode). If any step fails: no pending/test draft is saved, nothing is published, failure report (COMMON.md 4, procedure name "הכנת פוסט").
+
+Read first: COMMON.md, the profile's style file, procedures/NARRATION.md. Use ONLY this repo's engines; do not rewrite them. Every engine command runs with `BRAND_DIR=<repo>/<profile.brand_dir>` in the environment.
+Install once: `pip install --break-system-packages -q qrcode`. Needs python3 with numpy, scipy, Pillow, google-chrome, ffmpeg.
+
+Posts page = artifact `private.profiles.<profile>.posts_page.slug` (title `...posts_page.title`).
+
+## 1. Already done today?
+read_file posts.json and drafts/<YYYY-MM-DD>.json (Israel date; missing = not started). If posts.json has today, or the draft exists with status "pending", "test", "hold", "publishing" or "published": push Guy "הפוסט של היום כבר מוכן/פורסם" and stop.
+
+## 2. Content: program, research, item
+Follow `profile.content`. For type "microsoft-news":
+- Today's program = the one after the newest posts.json entry that has "program" in `content.rotation` (none → `first_program_if_empty`).
+- Research news for that program since the last posts.json entry of that program (none → `window_days_if_no_previous` days), in `content.sources`. Note date, URL, GA / preview / rollout. Do not repeat a topic or URL already in posts.json. No new item → a somewhat older important one (≤ `older_item_max_months`). Monthly bundles → as in `content.monthly_bundles`.
+- Pick per `content.pick`.
+Other content types are defined in their profile's own files.
+
+## 3. Post text
+Per the style file. Leave the YouTube links as {{VIDEO}} and {{SHORT}} (filled at publish time).
+
+## 4. Screens + spec
+Work folder: `<repo>/work/day` (inside the repo so the examples' relative engine path works; `work/` is git-ignored). Copy examples/states_day.py, spec.json, data.json and adapt:
+- states_day.py: 4–6 recreated screens with FICTITIOUS data (engine/apps.py helpers: excel, copilot_app, powerbi, generic_app). Fix its engine path to `<repo>/engine` if needed. Run it.
+- spec.json: per the style file; "program", "series_no" (= posts.json entries + 1), "date"; a "point" for every demo step.
+
+## 5. Narration
+Per NARRATION.md: voice/lines.json, record each line, download, transcribe, then `python3 <repo>/engine/narration.py spec.json`. Read every CHECK line; re-record only a mispronounced line. Use the pronunciation dictionary.
+
+## 6. Video, thumbnail, graphic
+- Stills first: `python3 <repo>/engine/video_engine.py spec.json --still T` for T = 3, 20, 35, 50, 65, 78 – open each still_*.png and still_v_*.png with Read; fix cut / overlapping / wrong-direction text and any WARNING.
+- Full render: `python3 <repo>/engine/video_engine.py spec.json` (long timeout) → video.mp4, video_vertical.mp4, thumb.png. Both durations 60–100 s (ffprobe); look at a contact sheet of each.
+- Graphic: data.json per the style file, `python3 <repo>/post/render.py data.json post.png` (+ post_2.png … for a carousel). Open with Read and fix until clean.
+
+## 7. Social video (for Facebook / LinkedIn)
+`bash <repo>/tools/social_video.sh post.png video.mp4 social.mp4` – 2.5 s of the graphic, then the square video, 720x900, ≤ 3,700,000 bytes (the artifact read tool returns ≤ 4 MB and Chrome file_upload takes ≤ 3.8 MB). The script checks size and duration and exits non-zero on failure = failed step.
+
+## 8. Save the draft on the posts page
+publish_files (patch), label "draft YYYY-MM-DD" (videos in a second call if one call is too large):
+- posts/YYYY-MM-DD.png (+ _2.png … for a carousel)
+- videos/YYYY-MM-DD.mp4, videos/YYYY-MM-DD_v.mp4, videos/YYYY-MM-DD_thumb.png, videos/YYYY-MM-DD_social.mp4
+- drafts/YYYY-MM-DD.json: {"date","profile","program","series_no","title","item","text" (with {{VIDEO}}/{{SHORT}}),"images":[...],"sources":[{"title","url"}],"course":{"name","url"},"yt_title","yt_desc","status": "pending" (live) or "test" (test),"created":"<ISO time>","history":[]}
+Then list_files and check every file is there with the right size.
+
+## 9. Preview page (private artifact) + notice
+a. Work folder: copy post/preview.html → index.html (do not change its design). posts.json = a JSON array with ONE object: {"date","title","image":"graphic.png","video":"square.mp4","text": draft text with {{VIDEO}} → "[קישור ליוטיוב – יתווסף בפרסום]" and {{SHORT}} → "[קישור – יתווסף בפרסום]","sources":[...]}.
+b. Create a NEW artifact with publish_files (no slug): index.html + posts.json, title "פוסט יומי DD.MM.YYYY" (test mode: "ניסיון – פוסט יומי DD.MM.YYYY"), icon "approval". It is private to Guy.
+c. copy_file the media into it from the posts page (from_slug = posts page, base_version = the new artifact's version): videos/<date>.mp4 → square.mp4, more_files: videos/<date>_v.mp4 → vertical.mp4, posts/<date>.png → graphic.png, videos/<date>_thumb.png → thumb.png.
+d. Best-effort (not a failure): move_to_folder to `private.profiles.<profile>.preview_folder_id`.
+e. Check: list_files on the new artifact shows the six files with the same sizes as on the posts page. Missing/mismatched = failed step.
+f. Save the link in the draft: drafts/<date>.json gets "preview":{"slug","url"} (publish_files patch on the posts page).
+g. Notice to Guy (push + email to `private.owner.notify_email`, subject "הפוסט היומי מוכן – DD.MM.YYYY"):
+   live: "הפוסט של היום מוכן ויתפרסם אוטומטית ב-<publish time> – DD.MM: <program> – <item>. הדף לצפייה: <url>."
+   test: "ניסיון – הפוסט של היום הוכן במערכת החדשה ולא יתפרסם – DD.MM: <program> – <item>. הדף לצפייה: <url>."
+   Push missing is not a failure if the email was sent; both failing is.
+h. Final reply: one Hebrew line with the preview link.
