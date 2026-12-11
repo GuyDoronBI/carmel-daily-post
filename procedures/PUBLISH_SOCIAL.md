@@ -34,10 +34,12 @@ On failure after readiness: retry once (after the duplicate guard); still failin
 If LinkedIn fails after Facebook was published: partial result – say exactly that ("פורסם בפייסבוק, לא בלינקדאין – מה לעשות?"). Never delete the Facebook post. A later run publishes only the missing target.
 
 ## facebook-page
-Carmel's Facebook page (not enabled yet). Per profiles/carmel/CHANNELS.md: the video with the post text, published as a Reel, course link at the end of the text. The exact steps are written here and tested with Guy before the target is enabled.
+Carmel's Facebook page (Zapier, cloud – needs no computer and no Chrome readiness). Decision (Guy, 11.12.2026): a post with a LINK to the video, never a direct video upload, because our tools cannot always upload a video without Guy's computer. Use Zapier FacebookV2CLIAPI "Create Page Photo" (facebook_pages_create_page_photo) or "Create Page Post" with connection `private.profiles.<profile>.facebook.zapier_connection_id`, page = the Carmel page: message = the post text with the Carmel YouTube link (VIDEO of the carmel_channel target) inside the text and the course link at the end; photo = posts/<date>.png by its public posts-page URL. Duplicate guard: before posting, read the page's latest posts (Zapier) and skip if today's text is already there. Verify the new post id/link. Mark it in the state file.
 
 ## linkedin-company
-Carmel's LinkedIn company page (not enabled yet). Same as above: written and tested before enabling.
+Carmel's LinkedIn company page (Zapier, cloud – needs no computer). Same decision and same post as facebook-page: Zapier LinkedInCLIAPI linkedin_create_company_update, company_id = the Carmel page, comment = the post text with the Carmel YouTube link inside it and the course link at the end (escape LinkedIn reserved characters such as parentheses), image = posts/<date>.png public URL with image_type "post_media". Duplicate guard as above. Verify, mark in the state file.
+
+Targets that run in the cloud (facebook-page, linkedin-company) do not wait for Chrome readiness: if they are the only enabled targets, skip section 2.
 
 ## 3. Updating the state file
 The Drive connector cannot change file content. Write the updated JSON (keep all dates, add today under the target's key) to <working folder>/state/<state file name> (exact same name). In the Chrome tab: https://drive.google.com/drive/my-drive → the file's row → ⋮ → "File information" → "Manage versions". Before "Upload new version", patch the page with javascript the same way (file input .click/dispatchEvent intercepted, aria-label "claude-file-input"), trigger the button with synthetic pointerdown/mousedown/pointerup/mouseup/click, find the input, file_upload the JSON. Verify with download_file_content. If this fails after posts were published: the posts stay; push + failure email ("פורסם, אבל קובץ המצב לא עודכן – מה לעשות?").

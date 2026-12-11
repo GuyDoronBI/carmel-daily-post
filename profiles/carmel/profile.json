@@ -72,12 +72,16 @@
       {
         "target": "carmel_facebook_page",
         "enabled": false,
-        "procedure": "procedures/PUBLISH_SOCIAL.md#facebook-page"
+        "procedure": "procedures/PUBLISH_SOCIAL.md#facebook-page",
+        "format": "post_with_video_link",
+        "via": "zapier"
       },
       {
         "target": "carmel_linkedin_company",
         "enabled": false,
-        "procedure": "procedures/PUBLISH_SOCIAL.md#linkedin-company"
+        "procedure": "procedures/PUBLISH_SOCIAL.md#linkedin-company",
+        "format": "post_with_video_link",
+        "via": "zapier"
       }
     ],
     "website": {
@@ -87,9 +91,10 @@
     },
     "google_business": {
       "enabled": false,
-      "note": "Planned later (Tzafnat wants it handled before publishing on Carmel's accounts starts)"
+      "note": "מתוכנן להמשך; לא תנאי לפרסום (גיא ואייל, 11.12.2026)"
     },
-    "notify_carmel_by_email": false
+    "notify_carmel_by_email": false,
+    "_social_format": "בחשבונות כרמל: פוסט עם קישור לסרטון, בלי העלאת הסרטון עצמו (גיא, 11.12.2026) – הכלים לא תמיד מעלים סרטון בלי המחשב של גיא. בפרופילים של גיא: פוסט וידאו דרך כרום."
   },
   "exclusive_with": [
     "guy"
