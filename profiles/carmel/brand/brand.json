@@ -110,6 +110,11 @@
       },
       "course": "קורס Azure Administrator",
       "url": "https://ctraining.co.il/course/microsoft-azure-administrator/"
+    },
+    "Teams": {
+      "icon": "💬",
+      "course": "קורס Teams",
+      "url": "https://ctraining.co.il/course/teams/"
     }
   },
   "character": "character.png",
