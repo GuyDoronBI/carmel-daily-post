@@ -38,7 +38,7 @@ A step in 1–4 fails → draft status back to "pending" if nothing was publishe
 
 ## 6. Carmel website – only if `profile.publish.website.enabled` (now false)
 After the Carmel YouTube upload. API by Zapier, connection 02b67ff8-f0fb-8a77-aa0a-6c7379fe2f12 (API by Zapier, "אתר כרמל - סוכן פוסט יומי"):
-a. Featured image: videos/<date>_site.png (1024x1024). POST https://ctraining.co.il/wp-json/wp/v2/media with the PNG as the body (headers Content-Type image/png, Content-Disposition attachment; filename="<date>.png") → media id M. NOT TESTED YET (binary body through API by Zapier) – test before enabling the target.
+a. Featured image: videos/<date>_site.png (1024x1024) by its public posts-page URL. Zapier code action `code_action_app235435cliapi__upload_media_from_url` (API by Zapier, execute_zapier_write_action) with image_url, file_name "<date>.png", title, mode "multipart" → media id M. Tested 11.12.2026: upload 201, then deleted. (A raw image body through "API Request" is refused with 415 – use the code action.) If the code action is missing, recreate it with write_code_action: download the image without auth, POST it as multipart/form-data field "file" to /wp-json/wp/v2/media with the connection's auth.
 b. POST https://ctraining.co.il/wp-json/wp/v2/videos: title = yt_title without " | כרמל הדרכה", content = the YouTube description WITHOUT "עקבו אחרינו", with the Carmel YouTube video embedded at the top, status "publish", featured_media M, cat_video = the category id from CHANNELS.md. Tested 11.12.2026 (draft created and deleted).
 c. Verify the page URL (GET), put it in posts.json ("site").
 Ad videos (content.ad_video) never go to the website.
