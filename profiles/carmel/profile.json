@@ -63,7 +63,7 @@
       "הטמעת Copilot"
     ],
     "_topics": "רשימת הנושאים של צפנת (08.12). Copilot Cowork נכנס תחת הקטגוריה של Copilot (צפנת, 10.12). פיתוח למידה בארגונים – לא בפוסטים היומיים. Excel/Word/PowerPoint/Outlook נכנסים תחת Office with Copilot.",
-    "topic_rotation": "each day the topic after the newest posts.json entry's topic in `topics` that fits the day's kind; skip a topic with no Carmel category/playlist yet (CHANNELS.md) – tell Guy instead",
+    "topic_rotation": "each day the topic after the newest posts.json entry's topic in `topics` that fits the day's kind. Only while a Carmel target is enabled in `publish`: the topic must also have a category/playlist in CHANNELS.md (none → next topic, and tell Guy). While only Guy's channels are enabled, every topic in the list is allowed.",
     "window_days_if_no_previous": 30,
     "older_item_max_months": 3,
     "sources": [

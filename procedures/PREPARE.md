@@ -17,7 +17,7 @@ Follow `profile.content`. For type "microsoft-news":
 - Research news for that program since the last posts.json entry of that program (none → `window_days_if_no_previous` days), in `content.sources`. Note date, URL, GA / preview / rollout. Do not repeat a topic or URL already in posts.json. No new item → a somewhat older important one (≤ `older_item_max_months`). Monthly bundles → as in `content.monthly_bundles`.
 - Pick per `content.pick`.
 For type "weekly-mix" (Carmel): today's entry in `content.days` (sun..thu) gives the kind, the series label (spec/data "series_label") and the music style (spec "music": {"style": ...}).
-- Topic: per `content.topic_rotation` from `content.topics`. The topic must have a category/playlist in CHANNELS.md; a missing one → pick the next topic and mention it in the notice to Guy.
+- Topic: per `content.topic_rotation` from `content.topics` (the CHANNELS.md category check applies only while a Carmel target is enabled).
 - kind "news": as in microsoft-news above, for the topic. kinds "tip", "mistake", "adoption", "prompt": a practical item from the official docs/support pages of the topic (`content.sources`), something an end user can do tomorrow; "mistake" = a common mistake + the fix, shown as before/after; "prompt" = a ready prompt/automation/skill idea shown working. Never invent features, shortcuts or field stories (`content.field_story`). Use the English UI names.
 - Record "kind" and "topic" in the draft and in posts.json.
 Other content types are defined in their profile's own files.
@@ -63,6 +63,6 @@ h. Final reply: one Hebrew line with the preview link.
 
 ## Course link (Guy, 11.12.2026)
 Every post links to a REAL Carmel course when one matches the topic; otherwise to the matching category page on the site (CHANNELS.md mapping). Never invent a course URL.
-- Live course list: API by Zapier, connection `private.profiles.<profile>.website.zapier_connection_id` (02b67ff8-f0fb-8a77-aa0a-6c7379fe2f12), GET https://ctraining.co.il/wp-json/wp/v2/course with query_params per_page=100, page=1..X-WP-TotalPages, _fields=id,title,link (≈224 courses, 3 pages).
+- Live course list: API by Zapier, connection 02b67ff8-f0fb-8a77-aa0a-6c7379fe2f12 (API by Zapier, "אתר כרמל - סוכן פוסט יומי"), GET https://ctraining.co.il/wp-json/wp/v2/course with query_params per_page=100, page=1..X-WP-TotalPages, _fields=id,title,link (≈224 courses, 3 pages).
 - Pick the course whose title is clearly about the same product and level as the topic (e.g. Copilot Cowork → "קורס Copilot Cowork"; Excel + Copilot → excel-365-copilot; Power Automate → power-automate). Prefer an end-user course over an admin/developer one. No clear match → the category page.
 - The chosen name + link replace the brand.json course for this post (post text, end card / QR, YouTube description, website page). Record "course": {"name","url","matched": true|false} in the draft.

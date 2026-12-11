@@ -37,7 +37,7 @@ Push + email to `private.owner.notify_email`, subject "הפוסט היומי פ�
 A step in 1–4 fails → draft status back to "pending" if nothing was published yet, otherwise "failed" with what was done; push + failure email (what was already published).
 
 ## 6. Carmel website – only if `profile.publish.website.enabled` (now false)
-After the Carmel YouTube upload. API by Zapier, connection `private.profiles.<profile>.website.zapier_connection_id` (02b67ff8-f0fb-8a77-aa0a-6c7379fe2f12):
+After the Carmel YouTube upload. API by Zapier, connection 02b67ff8-f0fb-8a77-aa0a-6c7379fe2f12 (API by Zapier, "אתר כרמל - סוכן פוסט יומי"):
 a. Featured image: videos/<date>_site.png (1024x1024). POST https://ctraining.co.il/wp-json/wp/v2/media with the PNG as the body (headers Content-Type image/png, Content-Disposition attachment; filename="<date>.png") → media id M. NOT TESTED YET (binary body through API by Zapier) – test before enabling the target.
 b. POST https://ctraining.co.il/wp-json/wp/v2/videos: title = yt_title without " | כרמל הדרכה", content = the YouTube description WITHOUT "עקבו אחרינו", with the Carmel YouTube video embedded at the top, status "publish", featured_media M, cat_video = the category id from CHANNELS.md. Tested 11.12.2026 (draft created and deleted).
 c. Verify the page URL (GET), put it in posts.json ("site").
