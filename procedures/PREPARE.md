@@ -55,3 +55,9 @@ g. Notice to Guy (push + email to `private.owner.notify_email`, subject "הפו�
    test: "ניסיון – הפוסט של היום הוכן במערכת החדשה ולא יתפרסם – DD.MM: <program> – <item>. הדף לצפייה: <url>."
    Push missing is not a failure if the email was sent; both failing is.
 h. Final reply: one Hebrew line with the preview link.
+
+## Course link (Guy, 11.12.2026)
+Every post links to a REAL Carmel course when one matches the topic; otherwise to the matching category page on the site (CHANNELS.md mapping). Never invent a course URL.
+- Live course list: API by Zapier, connection `private.profiles.<profile>.website.zapier_connection_id` (02b67ff8-f0fb-8a77-aa0a-6c7379fe2f12), GET https://ctraining.co.il/wp-json/wp/v2/course with query_params per_page=100, page=1..X-WP-TotalPages, _fields=id,title,link (≈224 courses, 3 pages).
+- Pick the course whose title is clearly about the same product and level as the topic (e.g. Copilot Cowork → "קורס Copilot Cowork"; Excel + Copilot → excel-365-copilot; Power Automate → power-automate). Prefer an end-user course over an admin/developer one. No clear match → the category page.
+- The chosen name + link replace the brand.json course for this post (post text, end card / QR, YouTube description, website page). Record "course": {"name","url","matched": true|false} in the draft.
