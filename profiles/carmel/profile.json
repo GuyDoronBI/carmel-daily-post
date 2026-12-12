@@ -90,7 +90,7 @@
     "days": "Sunday–Thursday only (no Friday/Saturday)",
     "prepare": "03:56 Sun–Thu",
     "publish_youtube": "12:00 Sun–Thu",
-    "publish_social": "every hour at :27 from 12:27 to 21:27 Sun–Thu, until published on all social targets",
+    "publish_social": "every hour at :27, every day, around the clock (Guy, 12.12.2026): a retry loop – each run with a waiting post tries to publish it through Guy's computer and emails Guy the result; once published on all social targets the loop closes (runs with nothing waiting finish quietly)",
     "manual_run": "on demand from a chat (procedures/MANUAL_RUN.md, tasks/carmel/manual-run.md) – any day, all stages at once"
   },
   "carmel_switches": {

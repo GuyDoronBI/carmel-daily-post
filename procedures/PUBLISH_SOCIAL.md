@@ -1,24 +1,28 @@
 # Publish: Facebook and LinkedIn via Chrome (any profile)
 
-Deliverable: today's post published as a VIDEO post on EVERY enabled target of `profile.publish.social`. Procedure name for reports: "פרסום ברשתות".
+Deliverable: each waiting post (section 0) published as a VIDEO post on EVERY enabled target of `profile.publish.social`. Procedure name for reports: "פרסום ברשתות".
 Read first: COMMON.md. If profile "mode" is "test": do nothing; final reply "מצב ניסיון – לא פורסם כלום." and stop.
 This procedure never uploads or changes anything on YouTube and never builds a video. It uses no folder on Guy's computer.
 
 ## Manual run
-If this run's firing text contains `MANUAL KEY: <KEY>` (sent by the manual run, MANUAL_RUN.md), follow MANUAL_RUN.md section 2 "Social stage" and use KEY: the rules below about the 12:27–21:27 window, finishing quietly and the 15:27 / 21:27 messages do not apply to this run.
+If this run's firing text contains `MANUAL KEY: <KEY>` (sent by the manual run, MANUAL_RUN.md), the post to publish is the one with that KEY. Everything else below applies as written (it is one attempt of the retry loop).
 
-## 0. Schedule and retry (runs every hour, see profile.schedule.publish_social)
-- Today already marked for every enabled target in the state file → finish quietly (no push, no email).
-- Today not yet in posts.json (the 12:00 publish is still running, or the draft is pending / hold / publishing / missing / failed) → publish nothing, finish quietly. Draft "cancelled" or "test" → finish quietly.
-- Readiness fails (Chrome or Guy's computer not reachable, or a network not signed in) → publish nothing, finish quietly. Not a failure, no push, no email, except:
-  • the 15:27 run: if still not published everywhere, one short push only: what is blocking, e.g. "הפוסט של היום עוד לא פורסם בפייסבוק ובלינקדאין שלך – המחשב/כרום לא זמין. אמשיך לנסות כל שעה עד 21:27.";
-  • the 21:27 run (last): if still not published everywhere, push + failure email: what blocked it all day and "מה לעשות?".
-- Real failures after publishing started → push + failure email right away.
-- DUPLICATE GUARD: before publishing on a target, open it (Facebook profile: https://www.facebook.com/me/reels/ and the feed; LinkedIn profile: https://www.linkedin.com/in/me/recent-activity/all/) and check whether today's post is already there (posted today, same opening line / first frame = today's image). If it is, do not publish again – only mark it in the state file.
+## 0. The retry loop (Guy, 12.12.2026)
+Guy's Facebook and LinkedIn profiles are published ONLY through Guy's computer (Chrome). The task runs every hour, every day, around the clock (profile.schedule.publish_social; the task prompt's "12:27–21:27" wording and its 21:27 rule are outdated – this file decides). The hourly runs are the loop: a post keeps being tried every hour until it is published on every enabled social target; then the loop for that post is closed (it is marked in the state file and never tried again).
+- **Waiting posts** = posts.json entries whose "date" is today or one of the 3 previous days (Israel time) and whose key ("id" if present, otherwise "date") is not yet marked in the state file for every enabled social target. With `MANUAL KEY`, only that KEY.
+- No waiting post → the loop is closed: finish quietly (no push, no email). This is the normal state of most runs.
+- Draft of a waiting post is "cancelled" or "test" → skip it, quietly.
+- Otherwise this run is an ATTEMPT. Every attempt ends with ONE email to `private.owner.notify_email` (Gmail send_message from `private.owner.gmail`; fallback Microsoft 365 outlook_send_mail), in every outcome:
+  • subject "פרסום ברשתות – ניסיון <HH:MM> – <הצליח / לא הצליח / הצליח חלקית> – DD.MM.YYYY";
+  • body, short Hebrew, every sentence starting with a Hebrew word: which post (title + key); the result per network (Facebook / LinkedIn: פורסם + link, or לא פורסם + why, in plain words, e.g. "המחשב או כרום לא היו זמינים", "לא היית מחובר ללינקדאין"); and the next step: on failure "אנסה שוב בעוד שעה" (+ "מה לעשות?" when Guy must act, e.g. sign in); on success "הלולאה נסגרה".
+  • On success also a push "הפוסט (<title>) פורסם בפייסבוק ובלינקדאין שלך".
+- Readiness fails (Chrome or Guy's computer not reachable, or a network not signed in) → publish nothing; send the attempt email ("לא הצליח"); the next hourly run tries again. This is not a failure: no "תקלה בסוכן" email.
+- Real failures after publishing started → the attempt email with "תקלה בסוכן" at the start of its subject (COMMON.md 4, marked important) + push, right away.
+- DUPLICATE GUARD: before publishing on a target, open it (Facebook profile: https://www.facebook.com/me/reels/ and the feed; LinkedIn profile: https://www.linkedin.com/in/me/recent-activity/all/) and check whether the waiting post is already there (same opening line / first frame = its image). If it is, do not publish again – only mark it in the state file.
 
-## 1. Get today's post
-- State file first (cheap): Google Drive file id `private.profiles.<profile>.state_file.drive_id`, content {"<network>":[dates],...} (today the keys are "facebook" and "linkedin" for Guy's profiles). download_file_content, read the saved local file. Cannot be read → failed step, publish nothing. Never publish the same day twice on the same target.
-- posts.json on the posts page (read only, never publish or change the posts page here): today's entry (Israel date): title, image, video, short, text.
+## 1. Get the waiting post (below, "today's" = the waiting post's)
+- State file first (cheap): Google Drive file id `private.profiles.<profile>.state_file.drive_id`, content {"<network>":[keys],...} (the keys are "facebook" and "linkedin" for Guy's profiles; each value lists post keys = "id" or "date"). download_file_content, read the saved local file. Cannot be read → failed step, publish nothing. Never publish the same post twice on the same target.
+- posts.json on the posts page (read only, never publish or change the posts page here): the waiting post(s), oldest first: title, image, video, short, text. Below, <date> = the post's key.
 - Readiness (section 2) BEFORE downloading anything, so runs while the computer is off stay short.
 - Download videos/<date>_social.mp4 and posts/<date>.png with mcp__claude-artifacts__read_file using "paths" and max_bytes 4194304; copy them into the working folder (not /tmp). ffprobe: plays, first frame = the post image, < 3.8 MB. Missing / unreadable / too big → failed step ("סרטון הרשתות של היום חסר בדף הפוסטים או גדול מדי – מה לעשות?").
 
@@ -45,7 +49,7 @@ Carmel's LinkedIn company page (Zapier, cloud – needs no computer). Same decis
 Targets that run in the cloud (facebook-page, linkedin-company) do not wait for Chrome readiness: if they are the only enabled targets, skip section 2.
 
 ## 3. Updating the state file
-The Drive connector cannot change file content. Write the updated JSON (keep all dates, add today under the target's key) to <working folder>/state/<state file name> (exact same name). In the Chrome tab: https://drive.google.com/drive/my-drive → the file's row → ⋮ → "File information" → "Manage versions". Before "Upload new version", patch the page with javascript the same way (file input .click/dispatchEvent intercepted, aria-label "claude-file-input"), trigger the button with synthetic pointerdown/mousedown/pointerup/mouseup/click, find the input, file_upload the JSON. Verify with download_file_content. If this fails after posts were published: the posts stay; push + failure email ("פורסם, אבל קובץ המצב לא עודכן – מה לעשות?").
+The Drive connector cannot change file content. Write the updated JSON (keep all keys, add the post's key under the target's network) to <working folder>/state/<state file name> (exact same name). In the Chrome tab: https://drive.google.com/drive/my-drive → the file's row → ⋮ → "File information" → "Manage versions". Before "Upload new version", patch the page with javascript the same way (file input .click/dispatchEvent intercepted, aria-label "claude-file-input"), trigger the button with synthetic pointerdown/mousedown/pointerup/mouseup/click, find the input, file_upload the JSON. Verify with download_file_content. If this fails after posts were published: the posts stay; push + failure email ("פורסם, אבל קובץ המצב לא עודכן – מה לעשות?").
 
 ## 4. Finish
-Close your tabs. When you published: push "הפוסט של היום (<title>) פורסם כסרטון ב<targets>" with the links. Final reply: the same line (or one short Hebrew line in every other outcome).
+Close your tabs. Send the attempt email of section 0 (every attempt, every outcome); on success also the push. Final reply: one short Hebrew line with the result.
