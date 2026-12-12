@@ -4,6 +4,7 @@
   "logo": "logo.svg",
   "logo_on_dark": "logo_on_dark.png",
   "font": "Heebo",
+  "series_tag": false,
   "colors": {
     "bg_dark": "#0B3D3A",
     "bg_mid": "#066758",

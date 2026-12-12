@@ -28,7 +28,7 @@ Per the style file. Leave the YouTube links as {{VIDEO}} and {{SHORT}} (filled a
 ## 4. Screens + spec
 Work folder: `<repo>/work/day` (inside the repo so the examples' relative engine path works; `work/` is git-ignored). Copy examples/states_day.py, spec.json, data.json and adapt:
 - states_day.py: 4–6 recreated screens with FICTITIOUS data (engine/apps.py helpers: excel, copilot_app, powerbi, generic_app). Fix its engine path to `<repo>/engine` if needed. Run it.
-- spec.json: per the style file; "program", "series_no" (= posts.json entries + 1), "date"; a "point" for every demo step; "cover" (the question + 3 values) when the style file asks for it; "series_label"; "music"; "course" (the matched course or category page, see "Course link").
+- spec.json: per the style file; "program", "series_no" (= posts.json entries + 1), "date" (both internal only: Carmel shows no series tag – brand.json "series_tag": false, Guy 12.12.2026; never add a series number to the graphic, video, post text or YouTube title); a "point" for every demo step; "cover" (the question + 3 values) when the style file asks for it; "series_label"; "music"; "course" (the matched course or category page, see "Course link").
 
 ## 5. Narration
 Per NARRATION.md: voice/lines.json, record each line, download, transcribe, then `python3 <repo>/engine/narration.py spec.json`. Read every CHECK line; re-record only a mispronounced line. Use the pronunciation dictionary.

@@ -29,6 +29,7 @@ PROG = d.get("program", ""); PT = BRAND.get("programs", {}).get(PROG, {})
 if BRAND.get("program_colors", True): C.update(PT.get("colors", {}))   # off for Carmel: brand colours only
 ICON = PT.get("icon", "💡"); COURSE = d.get("course") or ({"name": PT["course"], "url": PT["url"]} if PT.get("url") else None)
 SLABEL = d.get("series_label", "חידוש יומי")
+TAG = BRAND.get("series_tag", True)   # Carmel: false – no "טיפ יומי #N · ..." tag (Tzafnat 06.12/08.12, Guy 12.12.2026)
 series = (f'{SLABEL} #{d["series_no"]}' if d.get("series_no") else SLABEL) + (f' · {d["date"]}' if d.get("date") else "")
 LOGO = (BRAND_DIR / BRAND.get("logo_png", "logo.png")).as_uri(); CHAR = (BRAND_DIR / BRAND.get("character", "character.png")).as_uri()
 
@@ -92,7 +93,8 @@ def shoot(html, path):
 
 items = d.get("bullets") or [[c["title"], c["line"]] for c in d.get("cards", [])]
 slides = d.get("slides") or []
-head = f'<div class="top"><div class="series">{ICON} {series}</div><div class="tile">{ICON}</div></div>'
+head = (f'<div class="top"><div class="series">{ICON} {series}</div><div class="tile">{ICON}</div></div>' if TAG
+        else f'<div class="top" style="justify-content:flex-end"><div class="tile">{ICON}</div></div>')
 cover = (f'<div class="wrap">{head}<div class="kicker">{d.get("kicker", "")}</div><h1>{d["headline"]}</h1>'
          + (f'<div class="sub">{d["subtitle"]}</div>' if d.get("subtitle") else "")
          + shot(d.get("screenshot"), d.get("focus"), d.get("video"))

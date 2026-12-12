@@ -48,6 +48,7 @@ if BRAND.get("program_colors", True): C.update(PT.get("colors", {}))   # per-pro
 ICON = PT.get("icon", "💡")
 COURSE = SPEC.get("course") or ({"name": PT["course"], "url": PT["url"]} if PT.get("url") else None)
 SLABEL = SPEC.get("series_label", "חידוש יומי")   # changes with the day's content type
+TAG = BRAND.get("series_tag", True)   # Carmel: false – no "טיפ יומי #N · <program>" tag anywhere in the video (Tzafnat 06.12/08.12, Guy 12.12.2026)
 SERIES = f'{SLABEL} #{SPEC["series_no"]}' if SPEC.get("series_no") else SLABEL
 STATES = (BASE / SPEC.get("states_dir", "states"))
 WORK = BASE / "work"; SPR_DIR = WORK / "sprites"; HTML_DIR = WORK / "html"
@@ -145,8 +146,8 @@ for k, scene in enumerate(HOOKS):
     ys = [400, 660] if len(scene) == 2 else [540]
     for j, (cls, html) in enumerate(scene):
         n = f"h{k}{j}"; SP[n] = f'<div class="{cls}">{html}</div>'; items.append((n, b + 2 * j, b + L, 540, ys[j]))
-    if k == 0 and not COVER: items += [("tile", b, b + L, 540, 150), ("series", b + 0.5, b + L, 540, 870)]
-    elif k == 0: items.append(("series", b + 0.5, b + L, 540, 870))
+    if k == 0 and not COVER: items += [("tile", b, b + L, 540, 150)] + ([("series", b + 0.5, b + L, 540, 870)] if TAG else [])
+    elif k == 0 and TAG: items.append(("series", b + 0.5, b + L, 540, 870))
     else: items.append(("char", b + 1, b + L, 165, 870))
     SCENES.append((b, b + L, "text", items)); say(f"h{k}", b); b += L
 SECTIONS.append(("hook", SECTIONS[-1][2] if COVER else 0, b))
@@ -481,8 +482,8 @@ def square_out(sq, now):
 
 def vertical_out(BG, sq, now):
     bg = BG.at(now).resize((VH, VH), Image.BILINEAR).crop(((VH - VW) // 2, 0, (VH - VW) // 2 + VW, VH))
-    put_static(bg, "vhead", 540, 120, max_w=1000)
-    put_static(bg, "in", 540, 250, max_w=1000, scale=0.75)
+    if TAG: put_static(bg, "vhead", 540, 120, max_w=1000)
+    put_static(bg, "in", 540, 250 if TAG else 190, max_w=1000, scale=0.75)
     sh = Image.new("RGBA", bg.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((52, 398, 1052, 1398), 40, fill=(0, 0, 0, 110)); bg.alpha_composite(sh)
     lay = Image.new("RGBA", (1000, 1000), (0, 0, 0, 0)); lay.paste(sq.resize((1000, 1000), Image.BILINEAR), (0, 0), VMASK); bg.alpha_composite(lay, (40, 380))
     c = caption_at(now)
@@ -523,6 +524,7 @@ bdi{{unicode-bidi:isolate;direction:ltr}}
 .lg{{position:absolute;left:56px;bottom:56px}} .lg img{{height:150px}}
 </style></head><body><div class="q">{COVER['q']}</div><div class="vs">{vals}</div><div class="lg"><img src="{logo}"></div></body></html>"""
     else:
+        tag_html = f'<div class="s">{ICON} {SERIES} · <bdi>{PROG or "Microsoft"}</bdi></div>' if TAG else ""
         html = head + f"""body{{width:1280px;height:720px}}
 .t{{position:absolute;right:56px;top:54px;width:640px}}
 .s{{display:inline-block;font-size:34px;font-weight:800;color:{C['bg_dark']};background:{C['accent']};border-radius:40px;padding:8px 28px}}
@@ -531,7 +533,7 @@ h1 em{{color:{C['accent']}}}
 .shot{{position:absolute;left:44px;top:92px;width:560px;border-radius:22px;border:7px solid #fff;transform:rotate(-3deg);box-shadow:0 20px 50px rgba(0,0,0,.5)}}
 .lg{{position:absolute;right:56px;bottom:36px}} .lg img{{height:110px}}
 </style></head><body><img class="shot" src="{shot}">
-<div class="t"><div class="s">{ICON} {SERIES} · <bdi>{PROG or 'Microsoft'}</bdi></div><h1>{it['name']}</h1></div><div class="lg"><img src="{logo}"></div></body></html>"""
+<div class="t">{tag_html}<h1>{it['name']}</h1></div><div class="lg"><img src="{logo}"></div></body></html>"""
     _shot(html, out, 1280, 720, "thumb.html"); print("thumbnail", out)
 
 
