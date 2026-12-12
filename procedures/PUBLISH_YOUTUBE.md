@@ -1,6 +1,6 @@
 # Publish: YouTube, OneDrive copies, posts page (any profile)
 
-Deliverable: today's videos on every enabled YouTube target of `profile.publish.youtube`, the OneDrive copies (if `onedrive_copies`), and today's entry on the posts page. Procedure name for reports: "פרסום פוסט".
+Deliverable: today's videos on every enabled YouTube target of `profile.publish.youtube`, the OneDrive copies (if `onedrive_copies`), today's entry on the posts page, and the daily email to Tzafnat and Eyal (if `carmel_switches.email`). Procedure name for reports: "פרסום פוסט".
 Read first: COMMON.md. If profile "mode" is "test": do nothing; final reply "מצב ניסיון – לא פורסם כלום." and stop.
 
 ## 0. Lock
@@ -28,13 +28,30 @@ Folder `private.profiles.<profile>.onedrive_folder` (onedrive_find_folder). oned
 ## 4. The posts page
 Fresh read of posts.json; add at the TOP: {"date","program","title","image":"posts/<date>.png","images":[...],"video":VIDEO,"short":SHORT,"text": text with {{VIDEO}}/{{SHORT}} replaced,"sources":[...],"series_no"}. publish_files (patch) posts.json + drafts/<date>.json with status "published" and the links. Remove videos/*.mp4 older than 3 days (keep today's: the social procedure needs videos/<date>_social.mp4). Label "Post YYYY-MM-DD".
 
-## 5. Email to Carmel – only if `profile.publish.notify_carmel_by_email` is true (now false).
+## 5. Daily email to Tzafnat and Eyal – only if `profile.carmel_switches.email` is true (Guy, 12.12.2026: true)
+Sent on every day a post is published, also while `carmel_switches.publish` is false (then nothing is published on Carmel's accounts; the email only tells them about the post on Guy's channels).
+Part of this procedure's deliverable. All of these must exist before sending: VIDEO, SHORT, both OneDrive download links (section 3), the post text and posts/<date>.png. If any is missing → do NOT send (no partial email), failed step (push + failure email to Guy: "המייל לצפנת ולאייל לא נשלח כי חסר: <what> – מה לעשות?").
+- Duplicate guard: before sending, search Outlook sent items (outlook_email_search) for today's subject below; if it was already sent, do not send again.
+- Send with Microsoft 365 outlook_send_mail (from guy@guydoron.com), to `private.contacts.tzafnat.email` and `private.contacts.eyal.email`, nobody else.
+- Subject: "הפוסט היומי – <program> – <title> – DD.MM.YYYY".
+- bodyType "html", simple <p> paragraphs and <ul> lists only, no style/dir attributes. Plain Hebrew; every sentence starts with a Hebrew word. Content, in this order:
+  1. <p>היי צפנת ואייל,</p>
+  2. <p>הפוסט היומי של היום פורסם בערוצים של גיא. מצורפים הפרטים והסרטונים להורדה.</p>
+  3. the post graphic: <p><img src="<public URL of posts/<date>.png>" width="540"></p>
+  4. <p>הנושא: <program> – <title></p>
+  5. <p>טקסט הפוסט:</p> then the post text exactly as in posts.json (line breaks as <br>)
+  6. <p>הסרטונים ביוטיוב:</p><ul><li>סרטון ריבועי: VIDEO</li><li>סרטון אנכי (Shorts): SHORT</li></ul>
+  7. <p>להורדת הסרטונים:</p><ul><li>סרטון ריבועי: <OneDrive link of the square video></li><li>סרטון אנכי: <OneDrive link of the vertical video></li></ul>
+  8. <p>יאיר יומכם</p><p>סוכן פוסט יומי</p>
+  Signature is "סוכן פוסט יומי", never Guy's name. No requests or questions to them in this email.
+- Verify in Sent Items that it left. Put "carmel_email": "sent <HH:MM>" in drafts/<date>.json (and in the push to Guy, section 6).
 
 ## 6. Finish
-Push + email to `private.owner.notify_email`, subject "הפוסט היומי פורסם ביוטיוב – DD.MM.YYYY": "פורסם ביוטיוב: <program> – <item>" + VIDEO + SHORT.
+Push + email to `private.owner.notify_email`, subject "הפוסט היומי פורסם ביוטיוב – DD.MM.YYYY": "פורסם ביוטיוב: <program> – <item>" + VIDEO + SHORT, and whether the email to Tzafnat and Eyal was sent.
 
 ## Failure
 A step in 1–4 fails → draft status back to "pending" if nothing was published yet, otherwise "failed" with what was done; push + failure email (what was already published).
+Only step 5 (the email to Tzafnat and Eyal) fails → the draft stays "published" (the social procedure still runs); "carmel_email": "failed" in the draft; push + failure email to Guy: what failed and "מה לעשות?". Never retry the email in a way that could send it twice.
 
 ## 6. Carmel website – only if `profile.publish.website.enabled` (now false)
 After the Carmel YouTube upload. API by Zapier, connection 02b67ff8-f0fb-8a77-aa0a-6c7379fe2f12 (API by Zapier, "אתר כרמל - סוכן פוסט יומי"):
