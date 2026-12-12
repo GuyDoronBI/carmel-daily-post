@@ -1,6 +1,6 @@
 # Manual run – "run now" (any profile)
 
-Started by the scheduled task "פוסט יומי – <profile> – הרצה ידנית", which has NO schedule: it runs only when Guy asks for it in a chat and the chat fires it. It runs the whole routine in ONE session, one stage after the other: PREPARE → PUBLISH_YOUTUBE → PUBLISH_SOCIAL. Procedure name for reports: "הרצה ידנית".
+Started by the scheduled task "פוסט יומי – <profile> – הרצה ידנית", which has NO schedule: it runs only when Guy asks for it in a chat and the chat fires it. It runs in the CLOUD, without Guy's computer (Guy, 12.12.2026). In its own session it runs PREPARE and then PUBLISH_YOUTUBE. The Facebook/LinkedIn stage needs Chrome on Guy's computer, so this session does not run it: it hands it to the existing task "פוסט יומי – <profile> – פרסום ברשתות" (section 3c). Procedure name for reports: "הרצה ידנית".
 Read first: COMMON.md. Then read PREPARE.md, PUBLISH_YOUTUBE.md and PUBLISH_SOCIAL.md: they are followed as written, except for the changes in section 2 below.
 
 ## 0. Input from the firing
@@ -21,13 +21,13 @@ Today = Israel date YYYY-MM-DD. A post exists today if posts.json has an entry w
 - **Topic**: per `content.topic_rotation`, so an extra post gets the next topic, never the topic of today's earlier post.
 - **Duplicate guards** (PUBLISH_SOCIAL.md, the email to Tzafnat and Eyal): an earlier post of the same day is NOT a duplicate. Compare with THIS post only (same opening line / first frame = this post's image; email subject with KEY).
 - **Notices**: the notice of PREPARE 9g starts with "הרצה ידנית –" and says the post is being published now, not at 12:00.
-- **Social readiness**: if Chrome or Guy's computer is not reachable, wait 10 minutes and check again, up to 6 times (one hour) inside this session. Still not ready → that stage failed (section 4).
+- **Social stage (runs in the social task, fired with `MANUAL KEY: <KEY>`)**: uses KEY as above; ignores the weekday and the 12:27–21:27 window; if Chrome or Guy's computer is not reachable, waits 10 minutes and checks again, up to 6 times (one hour), and then reports the failure; and at its end ALWAYS sends Guy a push + email, subject "הרצה ידנית – פייסבוק ולינקדאין – <פורסם / נכשל> – DD.MM.YYYY HH:MM", with the links or what failed and "מה לעשות?".
 - **Unchanged**: mode "test" (nothing is published), the Carmel switches (COMMON.md 7a), the enabled targets, the top-priority rule (no partial deliverable), and every other rule of the three procedures.
 
 ## 3. Order
 a. PREPARE with KEY. If it fails → stop (do not publish), report.
 b. PUBLISH_YOUTUBE with KEY (YouTube, OneDrive, posts page, email to Tzafnat and Eyal when `carmel_switches.email`). If a step in its sections 1–4 fails → stop, report.
-c. PUBLISH_SOCIAL with KEY (Guy's Facebook and LinkedIn, and Carmel's targets only when `carmel_switches.publish`).
+c. Hand the social stage to the computer: with the Claude_Code_Remote tools (load with ToolSearch "list_triggers fire_trigger"), find the task named "פוסט יומי – <profile> – פרסום ברשתות" with list_triggers, and fire_trigger it with text exactly `MANUAL KEY: <KEY>`. Do not run PUBLISH_SOCIAL in this session. If the task cannot be found or fired → that stage failed (section 4). (Guy's Facebook and LinkedIn; Carmel's social targets only when `carmel_switches.publish`.)
 
 ## 4. Always report – never end quietly
-At the end, in EVERY outcome (also when stopping in section 1, and also on success): push + email to `private.owner.notify_email`, subject "הרצה ידנית – <פורסם / נכשל / לא פורסם> – DD.MM.YYYY HH:MM". Body in short Hebrew, every sentence starting with a Hebrew word: the key, what each stage did (with the links: preview page, YouTube, Facebook, LinkedIn), whether the email to Tzafnat and Eyal was sent, and what failed with "מה לעשות?". Failures also follow COMMON.md section 4. The final reply is the same summary in one or two Hebrew lines.
+At the end, in EVERY outcome (also when stopping in section 1, and also on success): push + email to `private.owner.notify_email`, subject "הרצה ידנית – <פורסם / נכשל / לא פורסם> – DD.MM.YYYY HH:MM". Body in short Hebrew, every sentence starting with a Hebrew word: the key, what each stage did (with the links: preview page, YouTube), whether the email to Tzafnat and Eyal was sent, that the Facebook/LinkedIn stage was handed to the task on Guy's computer (which reports separately when it finishes), and what failed with "מה לעשות?". Failures also follow COMMON.md section 4. The final reply is the same summary in one or two Hebrew lines.

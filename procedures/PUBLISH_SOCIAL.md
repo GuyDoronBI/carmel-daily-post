@@ -4,6 +4,9 @@ Deliverable: today's post published as a VIDEO post on EVERY enabled target of `
 Read first: COMMON.md. If profile "mode" is "test": do nothing; final reply "מצב ניסיון – לא פורסם כלום." and stop.
 This procedure never uploads or changes anything on YouTube and never builds a video. It uses no folder on Guy's computer.
 
+## Manual run
+If this run's firing text contains `MANUAL KEY: <KEY>` (sent by the manual run, MANUAL_RUN.md), follow MANUAL_RUN.md section 2 "Social stage" and use KEY: the rules below about the 12:27–21:27 window, finishing quietly and the 15:27 / 21:27 messages do not apply to this run.
+
 ## 0. Schedule and retry (runs every hour, see profile.schedule.publish_social)
 - Today already marked for every enabled target in the state file → finish quietly (no push, no email).
 - Today not yet in posts.json (the 12:00 publish is still running, or the draft is pending / hold / publishing / missing / failed) → publish nothing, finish quietly. Draft "cancelled" or "test" → finish quietly.

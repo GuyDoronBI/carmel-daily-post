@@ -38,7 +38,7 @@ Switching to live is done only after Guy approves it.
 A profile without `carmel_switches` has neither (both false). Change a switch only on Guy's instruction.
 
 ## 7b. Manual run (Guy, 12.12.2026)
-Guy can ask in a chat to run the routine now. The chat fires the task "פוסט יומי – <profile> – הרצה ידנית", which follows MANUAL_RUN.md: all three stages in one session, any weekday, no waiting for the schedule, and a second post on the same day only when Guy confirmed it (EXTRA_POST). The chat steps are in tasks/<profile>/manual-run.md.
+Guy can ask in a chat to run the routine now. The chat fires the task "פוסט יומי – <profile> – הרצה ידנית", which follows MANUAL_RUN.md: PREPARE and PUBLISH_YOUTUBE in the cloud, then the social task is fired with the post key, any weekday, no waiting for the schedule, and a second post on the same day only when Guy confirmed it (EXTRA_POST). The chat steps are in tasks/<profile>/manual-run.md.
 
 ## 8. Artifact tools (posts page, preview pages)
 Two different tool sets exist, depending on where the run happens (checked 11.12.2026):
