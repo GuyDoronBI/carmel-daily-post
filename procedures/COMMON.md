@@ -37,6 +37,9 @@ Switching to live is done only after Guy approves it.
 - `email` – the daily email to Tzafnat and Eyal (PUBLISH_YOUTUBE.md section 5). Independent of `publish`.
 A profile without `carmel_switches` has neither (both false). Change a switch only on Guy's instruction.
 
+## 7b. Manual run (Guy, 12.12.2026)
+Guy can ask in a chat to run the routine now. The chat fires the task "פוסט יומי – <profile> – הרצה ידנית", which follows MANUAL_RUN.md: all three stages in one session, any weekday, no waiting for the schedule, and a second post on the same day only when Guy confirmed it (EXTRA_POST). The chat steps are in tasks/<profile>/manual-run.md.
+
 ## 8. Artifact tools (posts page, preview pages)
 Two different tool sets exist, depending on where the run happens (checked 11.12.2026):
 - **Scheduled run in the cloud**: the built-in tool `Artifact` (plus `ArtifactData`, `ArtifactComments`; load with ToolSearch "artifact" when deferred). There are NO mcp__claude-artifacts__* tools there – do not stop because they are missing. Use Artifact's actions for the same operations: list an artifact's files (action "list" with scope "files"), read a file, publish/patch files, copy a file from another artifact, create a new artifact. Read the Artifact tool's own description for the exact parameters.

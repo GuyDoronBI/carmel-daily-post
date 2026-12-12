@@ -90,7 +90,8 @@
     "days": "Sunday–Thursday only (no Friday/Saturday)",
     "prepare": "03:56 Sun–Thu",
     "publish_youtube": "12:00 Sun–Thu",
-    "publish_social": "every hour at :27 from 12:27 to 21:27 Sun–Thu, until published on all social targets"
+    "publish_social": "every hour at :27 from 12:27 to 21:27 Sun–Thu, until published on all social targets",
+    "manual_run": "on demand from a chat (procedures/MANUAL_RUN.md, tasks/carmel/manual-run.md) – any day, all stages at once"
   },
   "carmel_switches": {
     "_הסבר": "שני מתגים לכרמל (גיא, 12.12.2026). email = מייל יומי לצפנת ולאייל על כל פוסט שמתפרסם, עם קישורי הורדה לשני הסרטונים מ-OneDrive. publish = פרסום בחשבונות של כרמל (יוטיוב, פייסבוק, לינקדאין, אתר). כש-publish=false לא מפרסמים באף חשבון של כרמל, גם אם יעד כלשהו של כרמל למטה מסומן enabled. משנים מתג רק לפי הוראה של גיא.",
