@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדריך Power BI | Power BI Guide – כרמל הדרכה</title>
+<meta name="claude:search" content="A bilingual Hebrew and English user guide to Power BI and Power Query, with a language switch that changes the text and the reading direction. Chapters cover importing Excel files and folders, cleaning data, filtering, loading, Unpivot and Pivot, with annotated screenshots. A step-by-step training manual with a sticky table of contents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#2B2C76;--green:#066758;--lime:#86BF3F;--soft:#F2F4F8;--yellow:#F7B80C;--red:#C0262D;--ink:#1d1f2b;--line:#dfe3ec}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;font-family:'Assistant',Arial,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.65}
+html[dir=rtl] body{direction:rtl;text-align:right}
+html[dir=ltr] body{direction:ltr;text-align:left}
+html[data-lang=he] [lang=en].lg,html[data-lang=he] .toc-l[lang=en]{display:none}
+html[data-lang=en] [lang=he].lg,html[data-lang=en] .toc-l[lang=he]{display:none}
+.lg[dir=rtl],.toc-l[dir=rtl]{text-align:right}
+.lg[dir=ltr],.toc-l[dir=ltr]{text-align:left}
+a{color:var(--green)}
+b{font-weight:700}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;background:#fff;border-bottom:3px solid var(--navy);padding:8px 18px}
+.tlogo img{height:44px;display:block}
+.ttl{flex:1;min-width:0}
+.gname{font-weight:800;color:var(--navy);font-size:18px;line-height:1.2}
+.cname{color:#555;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:20px;padding:2px 10px;cursor:pointer}
+.langsw{display:flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden;flex-shrink:0}
+.langsw button{font-family:inherit;font-size:15px;font-weight:700;border:0;background:#fff;color:var(--navy);padding:5px 16px;cursor:pointer}
+.langsw button.on{background:var(--navy);color:#fff}
+/* layout */
+.wrap{display:flex;align-items:flex-start}
+.toc{position:sticky;top:66px;width:290px;flex-shrink:0;height:calc(100vh - 66px);overflow:auto;background:var(--soft);border-inline-end:1px solid var(--line);padding:14px 10px}
+.toc a{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+.toc a:hover{background:#e6e9f2}
+.toc a.on{background:var(--navy);color:#fff}
+.toc a.on .tn{color:var(--lime)}
+.tn{font-weight:800;color:var(--green);min-width:20px}
+.part{font-weight:800;color:var(--navy);font-size:14px;margin:12px 10px 4px}
+main{flex:1;min-width:0;padding:0 34px 20px;max-width:1100px}
+.ch{display:none}
+.ch.show{display:block}
+/* chapter */
+.chhead{display:flex;gap:18px;align-items:center;margin:26px 0 16px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+.chhead .num{font-size:56px;font-weight:800;color:var(--green);line-height:1}
+.chhead h2{margin:0;color:var(--navy);font-size:30px;line-height:1.25}
+.goal{color:#555}
+.brief{background:var(--soft);border-inline-start:5px solid var(--navy);border-radius:10px;padding:10px 18px;margin-bottom:18px}
+.brief-h{font-weight:800;color:var(--navy)}
+.brief ul{margin:4px 0}
+h3{color:var(--navy);font-size:21px;margin:28px 0 6px}
+ul,ol{padding-inline-start:26px}
+li{margin:4px 0}
+figure{margin:14px 0 26px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+figure img{max-width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in}
+figcaption{font-size:14px;color:#555;margin-top:8px;text-align:center}
+.bd{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;line-height:1;vertical-align:1px;margin:0 2px;border:2px solid #fff;box-shadow:0 0 0 1px var(--red)}
+.nt{border-radius:10px;padding:10px 16px;margin:16px 0;border-inline-start:5px solid}
+.nt-h{font-weight:800}
+.nt.note{background:#eaf2fd;border-color:#2b6cc4}.nt.note .nt-h{color:#2b6cc4}
+.nt.warn{background:#fdeceb;border-color:var(--red)}.nt.warn .nt-h{color:var(--red)}
+.nt.rec{background:#e7f3ef;border-color:var(--green)}.nt.rec .nt-h{color:var(--green)}
+.pn{display:flex;justify-content:space-between;margin:34px 0 10px;gap:10px}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:999px;padding:7px 20px;color:var(--navy);font-weight:700;text-decoration:none}
+.pill.pri{background:var(--navy);color:#fff}
+/* home */
+.hero{background:linear-gradient(135deg,#2B2C76 0%,#2B2C76 55%,#066758 100%);color:#fff;border-radius:16px;padding:34px 36px;margin-top:24px}
+.logo-pad{display:inline-block;background:#fff;border-radius:14px;padding:10px 16px}
+.logo-pad img{height:70px;display:block}
+.slogan{color:var(--lime);font-weight:800;letter-spacing:2px;margin-top:16px}
+.hero h1{font-size:42px;margin:4px 0}
+.sub{font-size:20px;opacity:.95}
+.upd{font-size:14px;opacity:.8;margin-top:6px}
+.start{display:inline-block;margin-top:18px;background:#fff;color:var(--navy);font-weight:800;border-radius:999px;padding:9px 26px;text-decoration:none}
+.about{margin:20px 0}
+.parth{margin-top:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);background:#fff;transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 14px rgba(43,44,118,.15)}
+.cn{font-size:28px;font-weight:800;color:var(--green);line-height:1}
+.ct{font-weight:800;color:var(--navy);margin:6px 0 2px;line-height:1.3}
+.cg{font-size:14px;color:#555;line-height:1.4}
+/* footer */
+footer{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;border-top:3px solid var(--navy);margin-top:30px;padding:16px 0;font-size:15px}
+.flogo{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.flogo img{height:28px;display:block}
+footer .wa{background:#25D366;color:#fff;border-radius:999px;padding:4px 14px;text-decoration:none;font-weight:700}
+/* zoom */
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.zoom[hidden]{display:none}
+.zoom img{max-width:96vw;max-height:94vh;background:#fff}
+@media (max-width:900px){
+ .menu{display:block}
+ .toc{position:fixed;top:63px;inset-inline-start:0;z-index:30;transform:translateX(100%);transition:transform .2s;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+ html[dir=ltr] .toc{transform:translateX(-100%)}
+ .toc.open{transform:none !important}
+ main{padding:0 14px 20px}
+ .hero{padding:24px 20px}.hero h1{font-size:32px}
+ .tlogo img{height:34px}
+ .langsw button{padding:4px 10px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <button class="menu" aria-label="menu">☰</button>
+ <a class="tlogo" href="https://ctraining.co.il" target="_blank" rel="noopener"><img src="fig/carmel-logo.svg" alt="Carmel Hadracha"></a>
+ <div class="ttl"><div class="gname"></div><div class="cname"></div></div>
+ <div class="langsw" role="group" aria-label="Language">
+  <button data-l="he">עברית</button><button data-l="en">English</button>
+ </div>
+</header>
+<div class="wrap">
+<aside class="toc"><nav class="toc-l" lang="he" dir="rtl"><a href="#home" data-t="home">דף הבית</a><div class="part">חלק א – הכנת נתונים ב-Power Query</div><a href="#ch1" data-t="ch1"><span class="tn">1</span><span>מה זה <bdi>Power Query</bdi></span></a><a href="#ch2" data-t="ch2"><span class="tn">2</span><span>כניסה לעורך <bdi>Power Query</bdi> מאקסל</span></a><a href="#ch3" data-t="ch3"><span class="tn">3</span><span>כניסה לעורך <bdi>Power Query</bdi> מ-<bdi>Power BI Desktop</bdi></span></a><a href="#ch4" data-t="ch4"><span class="tn">4</span><span>ייבוא קובץ אקסל</span></a><a href="#ch5" data-t="ch5"><span class="tn">5</span><span>היכרות עם מסך העורך</span></a><a href="#ch6" data-t="ch6"><span class="tn">6</span><span>שאילתה ושלבים</span></a><a href="#ch7" data-t="ch7"><span class="tn">7</span><span>ניקוי נתונים</span></a><a href="#ch8" data-t="ch8"><span class="tn">8</span><span>סינון והסרת כפילויות</span></a><a href="#ch9" data-t="ch9"><span class="tn">9</span><span>מיון</span></a><a href="#ch10" data-t="ch10"><span class="tn">10</span><span>טעינת התוצאה</span></a><a href="#ch11" data-t="ch11"><span class="tn">11</span><span>ייבוא מתיקייה ועבודה עם רשימת הקבצים</span></a><a href="#ch12" data-t="ch12"><span class="tn">12</span><span>ביטול ציר (<bdi>Unpivot</bdi>) – מטבלה רחבה לטבלה ארוכה</span></a><a href="#ch13" data-t="ch13"><span class="tn">13</span><span>ציר (<bdi>Pivot</bdi>) – הפעולה ההפוכה</span></a><a href="#ch14" data-t="ch14"><span class="tn">14</span><span>כללי עבודה</span></a></nav><nav class="toc-l" lang="en" dir="ltr"><a href="#home" data-t="home">Home</a><div class="part">Part A – Data preparation with Power Query</div><a href="#ch1" data-t="ch1"><span class="tn">1</span><span>What is Power Query</span></a><a href="#ch2" data-t="ch2"><span class="tn">2</span><span>Opening the Power Query Editor from Excel</span></a><a href="#ch3" data-t="ch3"><span class="tn">3</span><span>Opening the Power Query Editor from Power BI Desktop</span></a><a href="#ch4" data-t="ch4"><span class="tn">4</span><span>Importing an Excel file</span></a><a href="#ch5" data-t="ch5"><span class="tn">5</span><span>The editor screen</span></a><a href="#ch6" data-t="ch6"><span class="tn">6</span><span>Queries and steps</span></a><a href="#ch7" data-t="ch7"><span class="tn">7</span><span>Cleaning data</span></a><a href="#ch8" data-t="ch8"><span class="tn">8</span><span>Filtering and removing duplicates</span></a><a href="#ch9" data-t="ch9"><span class="tn">9</span><span>Sorting</span></a><a href="#ch10" data-t="ch10"><span class="tn">10</span><span>Loading the result</span></a><a href="#ch11" data-t="ch11"><span class="tn">11</span><span>Importing from a folder and working with the file list</span></a><a href="#ch12" data-t="ch12"><span class="tn">12</span><span>Unpivot – from a wide table to a long table</span></a><a href="#ch13" data-t="ch13"><span class="tn">13</span><span>Pivot – the reverse action</span></a><a href="#ch14" data-t="ch14"><span class="tn">14</span><span>Working rules</span></a></nav></aside>
+<main>
+<section class="ch" id="home">
+<div class="lg" lang="he" dir="rtl">
+<div class="hero">
+ <div class="logo-pad"><img src="fig/carmel-logo.svg" alt="Carmel Hadracha"></div>
+ <div class="slogan"><bdi dir="ltr">LEARN. LEAD. IMPLEMENT.</bdi></div>
+ <h1>מדריך <bdi>Power BI</bdi></h1>
+ <div class="sub">הכנת נתונים, מידול ודוחות – צעד אחר צעד</div>
+ <div class="upd">עדכון אחרון: דצמבר 2026</div>
+ <a class="start" href="#ch1">התחלת הקריאה</a>
+</div>
+<div class="about">
+ <p>המדריך מלווה את העבודה ב-<bdi>Power BI</bdi> ובכלי הנתונים של <bdi>Excel</bdi>, מהכנת הנתונים ועד הדוח. המדריך מתעדכן ומתרחב מעת לעת, ופרקים נוספים יתווספו אליו.</p>
+ <p>קהל היעד: אנשי כספים, כלכלנים ואנליסטים שעובדים עם <bdi>Excel</bdi> ומתחילים לעבוד עם <bdi>Power BI</bdi>.</p>
+ <p>בגרסה הנוכחית: חלק א – הכנת נתונים בעזרת <bdi>Power Query</bdi>.</p>
+ <div class="nt note"><div class="nt-h">ℹ מוסכמות</div><div>בכל צילום מסך מסומנים במסגרת אדומה ובמספר האזורים שעליהם לוחצים, לפי סדר הפעולות. המספרים בטקסט מפנים למספרים שבצילום. שמות התפריטים והכפתורים מופיעים באנגלית, כפי שהם מופיעים בממשק. הדוגמאות במדריך מבוססות על קבצי תרגול עם נתוני מכירות ותקציב בדויים. שמות העמודות בקבצים כתובים בעברית.</div></div>
+</div>
+<h3 class="parth">חלק א – הכנת נתונים ב-Power Query</h3><div class="cards"><a class="card" href="#ch1"><div class="cn">1</div><div class="ct">מה זה <bdi>Power Query</bdi></div><div class="cg">היכרות עם הכלי ועם תהליך <bdi>ETL</bdi></div></a><a class="card" href="#ch2"><div class="cn">2</div><div class="ct">כניסה לעורך <bdi>Power Query</bdi> מאקסל</div><div class="cg">פתיחת העורך באקסל, עם מקור נתונים או בלעדיו</div></a><a class="card" href="#ch3"><div class="cn">3</div><div class="ct">כניסה לעורך <bdi>Power Query</bdi> מ-<bdi>Power BI Desktop</bdi></div><div class="cg">פתיחת העורך ב-<bdi>Power BI Desktop</bdi></div></a><a class="card" href="#ch4"><div class="cn">4</div><div class="ct">ייבוא קובץ אקסל</div><div class="cg">חיבור לקובץ אקסל ופתיחתו בעורך</div></a><a class="card" href="#ch5"><div class="cn">5</div><div class="ct">היכרות עם מסך העורך</div><div class="cg">שבעת האזורים הקבועים של העורך</div></a><a class="card" href="#ch6"><div class="cn">6</div><div class="ct">שאילתה ושלבים</div><div class="cg">הבנת השאילתה כמתכון של שלבים, ועבודה עם השלבים</div></a><a class="card" href="#ch7"><div class="cn">7</div><div class="ct">ניקוי נתונים</div><div class="cg">הפיכת ייצוא גולמי לטבלה נקייה</div></a><a class="card" href="#ch8"><div class="cn">8</div><div class="ct">סינון והסרת כפילויות</div><div class="cg">הסרת שורות סה"כ, שורות ריקות וכפילויות</div></a><a class="card" href="#ch9"><div class="cn">9</div><div class="ct">מיון</div><div class="cg">מיון הטבלה וסקירת שלבי הניקוי</div></a><a class="card" href="#ch10"><div class="cn">10</div><div class="ct">טעינת התוצאה</div><div class="cg">בחירת יעד הטעינה של הטבלה הנקייה</div></a><a class="card" href="#ch11"><div class="cn">11</div><div class="ct">ייבוא מתיקייה ועבודה עם רשימת הקבצים</div><div class="cg">איחוד קבצים חודשיים מתיקייה אחת</div></a><a class="card" href="#ch12"><div class="cn">12</div><div class="ct">ביטול ציר (<bdi>Unpivot</bdi>) – מטבלה רחבה לטבלה ארוכה</div><div class="cg">הפיכת חודשים בעמודות לעמודה אחת של חודש</div></a><a class="card" href="#ch13"><div class="cn">13</div><div class="ct">ציר (<bdi>Pivot</bdi>) – הפעולה ההפוכה</div><div class="cg">הצגת סוגי נתונים שונים זה לצד זה</div></a><a class="card" href="#ch14"><div class="cn">14</div><div class="ct">כללי עבודה</div><div class="cg">עקרונות לעבודה נכונה ב-<bdi>Power Query</bdi></div></a></div>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="hero">
+ <div class="logo-pad"><img src="fig/carmel-logo.svg" alt="Carmel Hadracha"></div>
+ <div class="slogan"><bdi dir="ltr">LEARN. LEAD. IMPLEMENT.</bdi></div>
+ <h1>Power BI Guide</h1>
+ <div class="sub">Data preparation, modeling and reports – step by step</div>
+ <div class="upd">Last updated: December 2026</div>
+ <a class="start" href="#ch1">Start reading</a>
+</div>
+<div class="about">
+ <p>This guide accompanies work in Power BI and the data tools of Excel, from data preparation to the finished report. It is updated and expanded from time to time, and new chapters will be added.</p>
+ <p>Audience: finance professionals, economists and analysts who work with Excel and are starting to work with Power BI.</p>
+ <p>Current version: Part A – data preparation with Power Query.</p>
+ <div class="nt note"><div class="nt-h">ℹ Conventions</div><div>In every screenshot, the areas to click are marked with a red frame and a number, in the order of the actions. The numbers in the text refer to the numbers in the screenshot. Menu and button names appear in English, as they appear in the interface. The examples are based on practice files with fictitious sales and budget data. Column names in the files are in Hebrew; their English meaning is given in the text.</div></div>
+</div>
+<h3 class="parth">Part A – Data preparation with Power Query</h3><div class="cards"><a class="card" href="#ch1"><div class="cn">1</div><div class="ct">What is Power Query</div><div class="cg">Getting to know the tool and the ETL process</div></a><a class="card" href="#ch2"><div class="cn">2</div><div class="ct">Opening the Power Query Editor from Excel</div><div class="cg">Opening the editor in Excel, with or without a data source</div></a><a class="card" href="#ch3"><div class="cn">3</div><div class="ct">Opening the Power Query Editor from Power BI Desktop</div><div class="cg">Opening the editor in Power BI Desktop</div></a><a class="card" href="#ch4"><div class="cn">4</div><div class="ct">Importing an Excel file</div><div class="cg">Connecting to an Excel file and opening it in the editor</div></a><a class="card" href="#ch5"><div class="cn">5</div><div class="ct">The editor screen</div><div class="cg">The seven fixed areas of the editor</div></a><a class="card" href="#ch6"><div class="cn">6</div><div class="ct">Queries and steps</div><div class="cg">Understanding a query as a recipe of steps, and working with steps</div></a><a class="card" href="#ch7"><div class="cn">7</div><div class="ct">Cleaning data</div><div class="cg">Turning a raw export into a clean table</div></a><a class="card" href="#ch8"><div class="cn">8</div><div class="ct">Filtering and removing duplicates</div><div class="cg">Removing total rows, blank rows and duplicates</div></a><a class="card" href="#ch9"><div class="cn">9</div><div class="ct">Sorting</div><div class="cg">Sorting the table and reviewing the cleaning steps</div></a><a class="card" href="#ch10"><div class="cn">10</div><div class="ct">Loading the result</div><div class="cg">Choosing where the clean table is loaded</div></a><a class="card" href="#ch11"><div class="cn">11</div><div class="ct">Importing from a folder and working with the file list</div><div class="cg">Combining monthly files from one folder</div></a><a class="card" href="#ch12"><div class="cn">12</div><div class="ct">Unpivot – from a wide table to a long table</div><div class="cg">Turning months in columns into a single month column</div></a><a class="card" href="#ch13"><div class="cn">13</div><div class="ct">Pivot – the reverse action</div><div class="cg">Showing different kinds of data side by side</div></a><a class="card" href="#ch14"><div class="cn">14</div><div class="ct">Working rules</div><div class="cg">Principles for working well in Power Query</div></a></div>
+</div>
+</section>
+<section class="ch" id="ch1">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">1</div><div><h2>מה זה <bdi>Power Query</bdi></h2><div class="goal">היכרות עם הכלי ועם תהליך <bdi>ETL</bdi></div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>הכלי <bdi>Power Query</bdi> מכין נתונים לניתוח, באקסל וב-<bdi>Power BI Desktop</bdi>.</li><li>כל פעולה נשמרת כשלב, ורענון מריץ מחדש את כל השלבים.</li><li>הקובץ המקורי לא משתנה.</li></ul></div>
+<p>הכלי <bdi>Power Query</bdi> הוא מנוע להכנת נתונים שמובנה באקסל (בכרטיסייה <b><bdi>Data</bdi></b>, בקבוצה <b><bdi>Get &amp; Transform Data</bdi></b>) וב-<bdi>Power BI Desktop</bdi>. הוא מבצע שלושה שלבים שנקראים יחד <bdi>ETL</bdi>:</p>
+<ul><li>חילוץ (<bdi>Extract</bdi>) – קריאת הנתונים מהמקור: קובץ אקסל, קובץ <bdi>CSV</bdi>, תיקייה של קבצים, מסד נתונים או אתר אינטרנט.</li><li>עיבוד (<bdi>Transform</bdi>) – ניקוי הנתונים ושינוי המבנה שלהם: הסרת שורות מיותרות, פיצול עמודות, תיקון סוגי נתונים, סינון, איחוד טבלאות ושינוי מבנה.</li><li>טעינה (<bdi>Load</bdi>) – העברת הטבלה הנקייה לגיליון באקסל, למודל הנתונים או לדוח ב-<bdi>Power BI</bdi>.</li></ul>
+<p>היתרון המרכזי: כל פעולה נשמרת כשלב בשאילתה. כשמגיע קובץ חדש באותו מבנה, לחיצה על <b><bdi>Refresh</bdi></b> (רענון) מריצה מחדש את כל השלבים. עבודת ניקוי שנעשתה פעם אחת חוסכת עבודה ידנית בכל חודש.</p>
+<div class="nt note"><div class="nt-h">ℹ הערה</div><div>הקובץ המקורי לא משתנה. הכלי <bdi>Power Query</bdi> קורא ממנו את הנתונים ומעבד עותק שלהם, ולכן אפשר לנסות ולטעות בלי חשש.</div></div>
+<nav class="pn"><a class="pill" href="#home">→ דף הבית</a><a class="pill pri" href="#ch2">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">1</div><div><h2>What is Power Query</h2><div class="goal">Getting to know the tool and the ETL process</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>Power Query prepares data for analysis, in Excel and in Power BI Desktop.</li><li>Every action is saved as a step, and Refresh runs all the steps again.</li><li>The source file is never changed.</li></ul></div>
+<p>Power Query is a data preparation engine built into Excel (on the <b>Data</b> tab, in the <b>Get &amp; Transform Data</b> group) and into Power BI Desktop. It performs three stages, known together as ETL:</p>
+<ul><li>Extract – reading the data from the source: an Excel file, a CSV file, a folder of files, a database or a website.</li><li>Transform – cleaning the data and changing its structure: removing unnecessary rows, splitting columns, fixing data types, filtering, combining tables and reshaping.</li><li>Load – sending the clean table to an Excel worksheet, to the Data Model or to a Power BI report.</li></ul>
+<p>The key advantage: every action is saved as a step in the query. When a new file arrives in the same structure, clicking <b>Refresh</b> runs all the steps again. Cleaning work done once saves manual work every month.</p>
+<div class="nt note"><div class="nt-h">ℹ Note</div><div>The source file does not change. Power Query reads the data from it and processes a copy, so it is safe to experiment.</div></div>
+<nav class="pn"><a class="pill" href="#home">← Home</a><a class="pill pri" href="#ch2">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch2">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">2</div><div><h2>כניסה לעורך <bdi>Power Query</bdi> מאקסל</h2><div class="goal">פתיחת העורך באקסל, עם מקור נתונים או בלעדיו</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>הכניסה לעורך נעשית מהכרטיסייה <bdi>Data</bdi>.</li><li>האפשרות <bdi>Launch Power Query Editor</bdi> פותחת את העורך גם בלי לבחור מקור.</li></ul></div>
+<p>באקסל נכנסים לעורך בשתי דרכים עיקריות: דרך חיבור למקור נתונים חדש, או דרך פתיחה ישירה של העורך.</p>
+<h3>שלב א – הכרטיסייה <bdi>Data</bdi></h3>
+<p>לחיצה על הכרטיסייה <b><bdi>Data</bdi></b> <span class="bd">1</span>. בצד שמאל של הרצועה נמצאת הקבוצה <b><bdi>Get &amp; Transform Data</bdi></b>, ובה הכפתור <b><bdi>Get Data</bdi></b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f01.jpg" alt="הכרטיסייה Data והכפתור Get Data באקסל" loading="lazy"><figcaption>איור 2.1 – הכרטיסייה <bdi>Data</bdi> והכפתור <bdi>Get Data</bdi> באקסל</figcaption></figure>
+<h3>שלב ב – התפריט <bdi>Get Data</bdi></h3>
+<p>לחיצה על <b><bdi>Get Data</bdi></b> <span class="bd">1</span> פותחת את רשימת מקורות הנתונים: קובץ, מסד נתונים, שירותי ענן ועוד. בתחתית התפריט נמצאת האפשרות <b><bdi>Launch Power Query Editor</bdi></b> <span class="bd">2</span>, שפותחת את העורך ישירות, גם בלי לבחור מקור.</p>
+<figure><img src="fig/f02.jpg" alt="התפריט Get Data והאפשרות Launch Power Query Editor" loading="lazy"><figcaption>איור 2.2 – התפריט <bdi>Get Data</bdi> והאפשרות <bdi>Launch Power Query Editor</bdi></figcaption></figure>
+<h3>שלב ג – עורך ריק</h3>
+<p>כשהעורך נפתח בלי שאילתות, מתקבל מסך ריק. גם מכאן אפשר להוסיף מקור נתונים: <b><bdi>New Source</bdi></b> <span class="bd">1</span> מציג את כל סוגי המקורות, ו-<b><bdi>Recent Sources</bdi></b> <span class="bd">2</span> מציג את המקורות האחרונים שבהם השתמשו.</p>
+<figure><img src="fig/f03.jpg" alt="העורך פתוח בלי שאילתות: New Source ו-Recent Sources" loading="lazy"><figcaption>איור 2.3 – העורך פתוח בלי שאילתות: <bdi>New Source</bdi> ו-<bdi>Recent Sources</bdi></figcaption></figure>
+<div class="nt rec"><div class="nt-h">✔ המלצה</div><div>דרך נוספת לחזור לשאילתה קיימת: בחלונית <b><bdi>Queries &amp; Connections</bdi></b> (בכרטיסייה <b><bdi>Data</bdi></b>) לחיצה כפולה על שם השאילתה פותחת אותה בעורך.</div></div>
+<nav class="pn"><a class="pill" href="#ch1">→ הפרק הקודם</a><a class="pill pri" href="#ch3">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">2</div><div><h2>Opening the Power Query Editor from Excel</h2><div class="goal">Opening the editor in Excel, with or without a data source</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>The editor is opened from the Data tab.</li><li>Launch Power Query Editor opens the editor even without choosing a source.</li></ul></div>
+<p>In Excel there are two main ways into the editor: connecting to a new data source, or opening the editor directly.</p>
+<h3>Step A – the Data tab</h3>
+<p>Click the <b>Data</b> tab <span class="bd">1</span>. On the left side of the ribbon is the <b>Get &amp; Transform Data</b> group, containing the <b>Get Data</b> button <span class="bd">2</span>.</p>
+<figure><img src="fig/f01.jpg" alt="The Data tab and the Get Data button in Excel" loading="lazy"><figcaption>Figure 2.1 – The Data tab and the Get Data button in Excel</figcaption></figure>
+<h3>Step B – the Get Data menu</h3>
+<p>Clicking <b>Get Data</b> <span class="bd">1</span> opens the list of data sources: file, database, cloud services and more. At the bottom of the menu is <b>Launch Power Query Editor</b> <span class="bd">2</span>, which opens the editor directly, even without choosing a source.</p>
+<figure><img src="fig/f02.jpg" alt="The Get Data menu and Launch Power Query Editor" loading="lazy"><figcaption>Figure 2.2 – The Get Data menu and Launch Power Query Editor</figcaption></figure>
+<h3>Step C – an empty editor</h3>
+<p>When the editor opens with no queries, the screen is empty. A data source can be added from here too: <b>New Source</b> <span class="bd">1</span> shows all source types, and <b>Recent Sources</b> <span class="bd">2</span> shows recently used sources.</p>
+<figure><img src="fig/f03.jpg" alt="The editor with no queries: New Source and Recent Sources" loading="lazy"><figcaption>Figure 2.3 – The editor with no queries: New Source and Recent Sources</figcaption></figure>
+<div class="nt rec"><div class="nt-h">✔ Recommendation</div><div>Another way back to an existing query: in the <b>Queries &amp; Connections</b> pane (on the <b>Data</b> tab), double-click the query name to open it in the editor.</div></div>
+<nav class="pn"><a class="pill" href="#ch1">← Previous chapter</a><a class="pill pri" href="#ch3">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch3">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">3</div><div><h2>כניסה לעורך <bdi>Power Query</bdi> מ-<bdi>Power BI Desktop</bdi></h2><div class="goal">פתיחת העורך ב-<bdi>Power BI Desktop</bdi></div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>הכפתורים נמצאים בכרטיסייה <bdi>Home</bdi>.</li><li>הכפתור <bdi>Transform data</bdi> פותח את העורך על השאילתות הקיימות.</li><li>באקסל מסיימים ב-<bdi>Close &amp; Load</bdi>, וב-<bdi>Power BI</bdi> ב-<bdi>Close &amp; Apply</bdi>.</li></ul></div>
+<p>ב-<bdi>Power BI Desktop</bdi> הכפתורים נמצאים בכרטיסייה <b><bdi>Home</bdi></b>:</p>
+<ul><li>הכפתור <b><bdi>Get data</bdi></b> <span class="bd">1</span> – חיבור למקור נתונים מכל סוג.</li><li>הכפתור <b><bdi>Excel workbook</bdi></b> <span class="bd">2</span> – קיצור דרך לחיבור לקובץ אקסל.</li><li>הכפתור <b><bdi>Transform data</bdi></b> <span class="bd">3</span> – פתיחת עורך <bdi>Power Query</bdi> על השאילתות שכבר קיימות בקובץ.</li></ul>
+<figure><img src="fig/f04.jpg" alt="הכרטיסייה Home ב-Power BI Desktop" loading="lazy"><figcaption>איור 3.1 – הכרטיסייה <bdi>Home</bdi> ב-<bdi>Power BI Desktop</bdi></figcaption></figure>
+<p>החץ שמתחת ל-<b><bdi>Transform data</bdi></b> <span class="bd">1</span> פותח תפריט קטן: <b><bdi>Transform data</bdi></b> <span class="bd">2</span> פותח את העורך, ו-<b><bdi>Data source settings</bdi></b> מאפשר לשנות את הנתיב של מקור קיים.</p>
+<figure><img src="fig/f05.jpg" alt="התפריט Transform data ב-Power BI Desktop" loading="lazy"><figcaption>איור 3.2 – התפריט <bdi>Transform data</bdi> ב-<bdi>Power BI Desktop</bdi></figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ הערה</div><div>העורך ב-<bdi>Power BI</bdi> זהה כמעט לגמרי לעורך באקסל. ההבדל העיקרי הוא בכפתור הסיום: באקסל הוא נקרא <b><bdi>Close &amp; Load</bdi></b>, וב-<bdi>Power BI</bdi> הוא נקרא <b><bdi>Close &amp; Apply</bdi></b>.</div></div>
+<nav class="pn"><a class="pill" href="#ch2">→ הפרק הקודם</a><a class="pill pri" href="#ch4">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">3</div><div><h2>Opening the Power Query Editor from Power BI Desktop</h2><div class="goal">Opening the editor in Power BI Desktop</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>The buttons are on the Home tab.</li><li>Transform data opens the editor on the existing queries.</li><li>Excel finishes with Close &amp; Load; Power BI with Close &amp; Apply.</li></ul></div>
+<p>In Power BI Desktop the buttons are on the <b>Home</b> tab:</p>
+<ul><li><b>Get data</b> <span class="bd">1</span> – connect to a data source of any type.</li><li><b>Excel workbook</b> <span class="bd">2</span> – a shortcut for connecting to an Excel file.</li><li><b>Transform data</b> <span class="bd">3</span> – opens the Power Query Editor on the queries already in the file.</li></ul>
+<figure><img src="fig/f04.jpg" alt="The Home tab in Power BI Desktop" loading="lazy"><figcaption>Figure 3.1 – The Home tab in Power BI Desktop</figcaption></figure>
+<p>The arrow under <b>Transform data</b> <span class="bd">1</span> opens a small menu: <b>Transform data</b> <span class="bd">2</span> opens the editor, and <b>Data source settings</b> lets you change the path of an existing source.</p>
+<figure><img src="fig/f05.jpg" alt="The Transform data menu in Power BI Desktop" loading="lazy"><figcaption>Figure 3.2 – The Transform data menu in Power BI Desktop</figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ Note</div><div>The editor in Power BI is almost identical to the one in Excel. The main difference is the finish button: in Excel it is <b>Close &amp; Load</b>, and in Power BI it is <b>Close &amp; Apply</b>.</div></div>
+<nav class="pn"><a class="pill" href="#ch2">← Previous chapter</a><a class="pill pri" href="#ch4">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch4">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">4</div><div><h2>ייבוא קובץ אקסל</h2><div class="goal">חיבור לקובץ אקסל ופתיחתו בעורך</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>ייבוא דרך <bdi>Get Data › From File › From Excel Workbook</bdi>.</li><li>בחלון <bdi>Navigator</bdi> בוחרים גיליון ולוחצים <bdi>Transform Data</bdi>.</li><li>ב-<bdi>Power BI Desktop</bdi> התהליך דומה, בחלון <bdi>Get Data (Power Query)</bdi>.</li></ul></div>
+<p>בפרק הזה מיובא קובץ התרגול <b>01 - ייצוא <bdi>ERP -</bdi> מכירות ספטמבר 2026</b>. זה ייצוא גולמי ממערכת <bdi>ERP</bdi> עם הבעיות המוכרות מהעבודה היומיומית: שורות כותרת מעל הטבלה, מדינה שמופיעה רק בשורה הראשונה של כל קבוצה, מקט ושם מוצר באותה עמודה, רווחים מיותרים, סימן "<bdi>$</bdi>" לפני הסכומים, שורות סה"כ ושורות כפולות.</p>
+<h3>באקסל – שלב א</h3>
+<p>בכרטיסייה <b><bdi>Data</bdi></b> יש ללחוץ <b><bdi>Get Data › From File</bdi></b> <span class="bd">1</span> ← <b><bdi>From Excel Workbook</bdi></b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f06.jpg" alt="הנתיב Get Data › From File › From Excel Workbook" loading="lazy"><figcaption>איור 4.1 – הנתיב <bdi>Get Data › From File › From Excel Workbook</bdi></figcaption></figure>
+<h3>באקסל – שלב ב</h3>
+<p>בחלון הבחירה יש לעבור לתיקיית התרגול <span class="bd">1</span>, לבחור את הקובץ <span class="bd">2</span> וללחוץ <b><bdi>Import</bdi></b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f07.jpg" alt="בחירת הקובץ בחלון Import Data" loading="lazy"><figcaption>איור 4.2 – בחירת הקובץ בחלון <bdi>Import Data</bdi></figcaption></figure>
+<h3>באקסל – שלב ג</h3>
+<p>נפתח החלון <b><bdi>Navigator</bdi></b> (מנווט). בצד אחד רשימת הגיליונות והטבלאות שבקובץ, ובצד השני תצוגה מקדימה. יש לבחור את הגיליון <b><bdi>Export</bdi></b> <span class="bd">1</span> ולבדוק בתצוגה המקדימה <span class="bd">2</span> שזה הגיליון הנכון. לאחר מכן בוחרים בין שני כפתורים:</p>
+<ul><li>הכפתור <b><bdi>Load</bdi></b> <span class="bd">3</span> – טוען את הנתונים כמו שהם, בלי עיבוד. מתאים רק לנתונים נקיים.</li><li>הכפתור <b><bdi>Transform Data</bdi></b> <span class="bd">4</span> – פותח את עורך <bdi>Power Query</bdi> לניקוי הנתונים לפני הטעינה. זו הבחירה הנכונה כמעט תמיד.</li></ul>
+<figure><img src="fig/f08.jpg" alt="חלון Navigator: בחירת הגיליון, תצוגה מקדימה, Load או Transform Data" loading="lazy"><figcaption>איור 4.3 – חלון <bdi>Navigator</bdi>: בחירת הגיליון, תצוגה מקדימה, <bdi>Load</bdi> או <bdi>Transform Data</bdi></figcaption></figure>
+<div class="nt rec"><div class="nt-h">✔ המלצה</div><div>מומלץ לבחור תמיד ב-<b><bdi>Transform Data</bdi></b>, גם כשהנתונים נראים תקינים. כך רואים את סוגי הנתונים שזוהו ואפשר לתקן אותם לפני הטעינה.</div></div>
+<h3>ב-<bdi>Power BI Desktop</bdi> – שלב א</h3>
+<p>בגרסאות החדשות של <bdi>Power BI Desktop</bdi> הייבוא נעשה בחלון <b><bdi>Get Data (Power Query)</bdi></b>. בגרסאות ישנות יותר מופיע חלון <bdi>Navigator</bdi> זהה לזה של אקסל. יש ללחוץ <b><bdi>Excel workbook</bdi></b>. בשדה <b><bdi>File path</bdi></b> <span class="bd">1</span> מדביקים את הנתיב המלא של הקובץ, או לוחצים <b><bdi>Browse</bdi></b> <span class="bd">2</span> ובוחרים אותו. לאחר מכן לוחצים <b><bdi>Next</bdi></b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f09.jpg" alt="חיבור לקובץ אקסל ב-Power BI Desktop" loading="lazy"><figcaption>איור 4.4 – חיבור לקובץ אקסל ב-<bdi>Power BI Desktop</bdi></figcaption></figure>
+<h3>ב-<bdi>Power BI Desktop</bdi> – שלב ב</h3>
+<p>במסך <b><bdi>Choose data</bdi></b> יש לסמן את הגיליון <b><bdi>Export</bdi></b> <span class="bd">1</span>, לפתוח את החץ שליד <b><bdi>Load</bdi></b> <span class="bd">2</span> ולבחור <b><bdi>Transform data</bdi></b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f10.jpg" alt="בחירת הגיליון ופתיחת העורך ב-Power BI Desktop" loading="lazy"><figcaption>איור 4.5 – בחירת הגיליון ופתיחת העורך ב-<bdi>Power BI Desktop</bdi></figcaption></figure>
+<h3>ב-<bdi>Power BI Desktop</bdi> – שלב ג</h3>
+<p>העורך נפתח עם השאילתה <b><bdi>Export</bdi></b>. ב-<bdi>Power BI</bdi> הכפתור <b><bdi>Close &amp; Apply</bdi></b> <span class="bd">1</span> מחליף את <b><bdi>Close &amp; Load</bdi></b> של אקסל. גם כאן מופיעים השלבים <span class="bd">2</span> ורשימת השאילתות <span class="bd">3</span>.</p>
+<figure><img src="fig/f11.jpg" alt="עורך Power Query ב-Power BI Desktop" loading="lazy"><figcaption>איור 4.6 – עורך <bdi>Power Query</bdi> ב-<bdi>Power BI Desktop</bdi></figcaption></figure>
+<nav class="pn"><a class="pill" href="#ch3">→ הפרק הקודם</a><a class="pill pri" href="#ch5">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">4</div><div><h2>Importing an Excel file</h2><div class="goal">Connecting to an Excel file and opening it in the editor</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>Import via Get Data › From File › From Excel Workbook.</li><li>In the Navigator, select a sheet and click Transform Data.</li><li>In Power BI Desktop the process is similar, in the Get Data (Power Query) window.</li></ul></div>
+<p>This chapter imports the practice file <b>01 - ERP export - September 2026 sales</b>. It is a raw export from an ERP system with the familiar everyday problems: title rows above the table, a country that appears only in the first row of each group, item code and product name in the same column, extra spaces, a "$" sign before amounts, total rows and duplicate rows.</p>
+<h3>In Excel – Step A</h3>
+<p>On the <b>Data</b> tab, click <b>Get Data › From File</b> <span class="bd">1</span> › <b>From Excel Workbook</b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f06.jpg" alt="Get Data › From File › From Excel Workbook" loading="lazy"><figcaption>Figure 4.1 – Get Data › From File › From Excel Workbook</figcaption></figure>
+<h3>In Excel – Step B</h3>
+<p>In the file dialog, go to the practice folder <span class="bd">1</span>, select the file <span class="bd">2</span> and click <b>Import</b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f07.jpg" alt="Selecting the file in the Import Data dialog" loading="lazy"><figcaption>Figure 4.2 – Selecting the file in the Import Data dialog</figcaption></figure>
+<h3>In Excel – Step C</h3>
+<p>The <b>Navigator</b> window opens. One side lists the sheets and tables in the file, the other shows a preview. Select the <b>Export</b> sheet <span class="bd">1</span> and check in the preview <span class="bd">2</span> that it is the right sheet. Then choose one of two buttons:</p>
+<ul><li><b>Load</b> <span class="bd">3</span> – loads the data as is, without processing. Suitable only for clean data.</li><li><b>Transform Data</b> <span class="bd">4</span> – opens the Power Query Editor to clean the data before loading. This is almost always the right choice.</li></ul>
+<figure><img src="fig/f08.jpg" alt="Navigator: sheet selection, preview, Load or Transform Data" loading="lazy"><figcaption>Figure 4.3 – Navigator: sheet selection, preview, Load or Transform Data</figcaption></figure>
+<div class="nt rec"><div class="nt-h">✔ Recommendation</div><div>Always choose <b>Transform Data</b>, even when the data looks fine. This shows the detected data types and lets you fix them before loading.</div></div>
+<h3>In Power BI Desktop – Step A</h3>
+<p>In recent versions of Power BI Desktop, import is done in the <b>Get Data (Power Query)</b> window. Older versions show a Navigator identical to Excel's. Click <b>Excel workbook</b>. In the <b>File path</b> field <span class="bd">1</span>, paste the full file path, or click <b>Browse</b> <span class="bd">2</span> and select the file. Then click <b>Next</b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f09.jpg" alt="Connecting to an Excel file in Power BI Desktop" loading="lazy"><figcaption>Figure 4.4 – Connecting to an Excel file in Power BI Desktop</figcaption></figure>
+<h3>In Power BI Desktop – Step B</h3>
+<p>On the <b>Choose data</b> screen, check the <b>Export</b> sheet <span class="bd">1</span>, open the arrow next to <b>Load</b> <span class="bd">2</span> and choose <b>Transform data</b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f10.jpg" alt="Selecting the sheet and opening the editor in Power BI Desktop" loading="lazy"><figcaption>Figure 4.5 – Selecting the sheet and opening the editor in Power BI Desktop</figcaption></figure>
+<h3>In Power BI Desktop – Step C</h3>
+<p>The editor opens with the <b>Export</b> query. In Power BI, <b>Close &amp; Apply</b> <span class="bd">1</span> replaces Excel's <b>Close &amp; Load</b>. Here too are the steps <span class="bd">2</span> and the query list <span class="bd">3</span>.</p>
+<figure><img src="fig/f11.jpg" alt="The Power Query Editor in Power BI Desktop" loading="lazy"><figcaption>Figure 4.6 – The Power Query Editor in Power BI Desktop</figcaption></figure>
+<nav class="pn"><a class="pill" href="#ch3">← Previous chapter</a><a class="pill pri" href="#ch5">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch5">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">5</div><div><h2>היכרות עם מסך העורך</h2><div class="goal">שבעת האזורים הקבועים של העורך</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>המסך בנוי משבעה אזורים קבועים.</li><li>התצוגה המקדימה מציגה עד 1,000 שורות, והפעולות חלות על כל השורות.</li></ul></div>
+<p>המסך של עורך <bdi>Power Query</bdi> בנוי משבעה אזורים קבועים:</p>
+<ol><li>אזור הכרטיסיות <span class="bd">1</span> – <bdi>File, Home, Transform, Add Column</bdi> ו-<bdi>View</bdi>. הכרטיסייה <b><bdi>Transform</bdi></b> משנה עמודות קיימות, והכרטיסייה <b><bdi>Add Column</bdi></b> יוצרת עמודה חדשה ומשאירה את המקור.</li><li>רצועת הכלים <span class="bd">2</span> – הפקודות של הכרטיסייה הפעילה.</li><li>רשימת השאילתות (<bdi>Queries</bdi>) <span class="bd">3</span> – כל השאילתות בקובץ. לחיצה על שאילתה מציגה אותה.</li><li>שורת הנוסחאות <span class="bd">4</span> – הקוד בשפת <bdi>M</bdi> של השלב הנבחר. אם היא לא מוצגת, יש לסמן <b><bdi>Formula Bar</bdi></b> בכרטיסייה <b><bdi>View</bdi></b>.</li><li>התצוגה המקדימה <span class="bd">5</span> – הנתונים כפי שהם אחרי השלב הנבחר. ליד שם כל עמודה מופיע סמל של סוג הנתונים, ובצד השני חץ לסינון ולמיון.</li><li>הגדרות השאילתה (<bdi>Query Settings</bdi>) <span class="bd">6</span> – שם השאילתה ורשימת השלבים (<bdi>Applied Steps</bdi>).</li><li>שורת המצב <span class="bd">7</span> – מספר העמודות והשורות בתצוגה.</li></ol>
+<figure><img src="fig/f12.jpg" alt="אזורי המסך של עורך Power Query" loading="lazy"><figcaption>איור 5.1 – אזורי המסך של עורך <bdi>Power Query</bdi></figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ הערה</div><div>התצוגה המקדימה מציגה עד 1,000 שורות ראשונות. הפעולות עצמן חלות על כל השורות בקובץ.</div></div>
+<nav class="pn"><a class="pill" href="#ch4">→ הפרק הקודם</a><a class="pill pri" href="#ch6">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">5</div><div><h2>The editor screen</h2><div class="goal">The seven fixed areas of the editor</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>The screen has seven fixed areas.</li><li>The preview shows up to 1,000 rows; actions apply to all rows.</li></ul></div>
+<p>The Power Query Editor screen has seven fixed areas:</p>
+<ol><li>Tabs <span class="bd">1</span> – File, Home, Transform, Add Column and View. <b>Transform</b> changes existing columns; <b>Add Column</b> creates a new column and keeps the original.</li><li>Ribbon <span class="bd">2</span> – the commands of the active tab.</li><li>Queries list <span class="bd">3</span> – all queries in the file. Click a query to display it.</li><li>Formula bar <span class="bd">4</span> – the M code of the selected step. If hidden, check <b>Formula Bar</b> on the <b>View</b> tab.</li><li>Preview <span class="bd">5</span> – the data as it is after the selected step. Each column header shows a data-type icon and an arrow for filtering and sorting.</li><li>Query Settings <span class="bd">6</span> – the query name and the list of steps (Applied Steps).</li><li>Status bar <span class="bd">7</span> – the number of columns and rows in the preview.</li></ol>
+<figure><img src="fig/f12.jpg" alt="The areas of the Power Query Editor" loading="lazy"><figcaption>Figure 5.1 – The areas of the Power Query Editor</figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ Note</div><div>The preview shows up to the first 1,000 rows. The actions themselves apply to all rows in the file.</div></div>
+<nav class="pn"><a class="pill" href="#ch4">← Previous chapter</a><a class="pill pri" href="#ch6">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch6">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">6</div><div><h2>שאילתה ושלבים</h2><div class="goal">הבנת השאילתה כמתכון של שלבים, ועבודה עם השלבים</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>שאילתה היא מקור נתונים ואחריו רשימת פעולות לפי הסדר.</li><li>לחיצה על שלב מציגה את הנתונים כפי שהיו אחריו.</li><li>שינוי שלב באמצע הרשימה עלול לשבור את השלבים שאחריו.</li></ul></div>
+<p>שאילתה (<bdi>Query</bdi>) היא מתכון: מקור נתונים ואחריו רשימה של פעולות לפי הסדר. כל פעולה שמבצעים בעורך נרשמת כשלב ברשימה <b><bdi>Applied Steps</bdi></b> <span class="bd">1</span>. ברענון, <bdi>Power Query</bdi> קורא את המקור מחדש ומריץ את השלבים בדיוק באותו סדר.</p>
+<figure><img src="fig/f13.jpg" alt="הרשימה Applied Steps" loading="lazy"><figcaption>איור 6.1 – הרשימה <bdi>Applied Steps</bdi></figcaption></figure>
+<h3>שלבים שנוצרים אוטומטית</h3>
+<p>בייבוא קובץ אקסל, <bdi>Power Query</bdi> מוסיף בעצמו שלבים:</p>
+<ul><li>השלב <b><bdi>Source</bdi></b> – החיבור לקובץ.</li><li>השלב <b><bdi>Navigation</bdi></b> – בחירת הגיליון.</li><li>השלב <b><bdi>Promoted Headers</bdi></b> – הפיכת השורה הראשונה לכותרות.</li><li>השלב <b><bdi>Changed Type</bdi></b> – זיהוי סוגי הנתונים.</li></ul>
+<p>בקובץ 01 השלבים האוטומטיים שגויים: השורה הראשונה היא שם הדוח, ולא כותרות העמודות. לכן מוחקים את <b><bdi>Promoted Headers</bdi></b> ואת <b><bdi>Changed Type</bdi></b>, ומתחילים לנקות מהשלב <b><bdi>Navigation</bdi></b>.</p>
+<h3>פעולות על שלבים</h3>
+<ul><li>צפייה במצב קודם – לחיצה על שלב מציגה את הנתונים כפי שהיו אחריו. כך בודקים מה כל שלב עשה.</li><li>עריכת הגדרות – לחיצה על גלגל השיניים שליד השלב פותחת מחדש את חלון ההגדרות שלו.</li><li>מחיקה – לחיצה על ה-<bdi>X</bdi> שליד השלב. קליק ימני מציע גם <b><bdi>Delete Until End</bdi></b>, שמוחק את השלב ואת כל מה שאחריו.</li><li>שינוי שם – קליק ימני ← <b><bdi>Rename</bdi></b>. שם ברור, למשל "הסרת שורות סה"כ", מקל על הבנת השאילתה גם אחרי חודשים.</li><li>הוספת שלב באמצע – בוחרים שלב ומבצעים פעולה. הכלי <bdi>Power Query</bdi> שואל אם להוסיף שלב אחריו.</li><li>העורך המתקדם (<bdi>Advanced Editor</bdi>) – בכרטיסייה <b><bdi>Home</bdi></b>. מציג את כל השלבים כקוד בשפת <bdi>M</bdi>.</li></ul>
+<div class="nt warn"><div class="nt-h">⚠ אזהרה</div><div>מחיקה או שינוי של שלב באמצע הרשימה עלולים לשבור את השלבים שאחריו, למשל כשהם מתייחסים לעמודה שכבר לא קיימת. אחרי שינוי כזה יש לעבור על השלבים הבאים ולבדוק שאין שגיאה.</div></div>
+<nav class="pn"><a class="pill" href="#ch5">→ הפרק הקודם</a><a class="pill pri" href="#ch7">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">6</div><div><h2>Queries and steps</h2><div class="goal">Understanding a query as a recipe of steps, and working with steps</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>A query is a data source followed by an ordered list of actions.</li><li>Clicking a step shows the data as it was after that step.</li><li>Changing a step in the middle may break the steps after it.</li></ul></div>
+<p>A query is a recipe: a data source followed by an ordered list of actions. Every action in the editor is recorded as a step in the <b>Applied Steps</b> list <span class="bd">1</span>. On refresh, Power Query reads the source again and runs the steps in exactly the same order.</p>
+<figure><img src="fig/f13.jpg" alt="The Applied Steps list" loading="lazy"><figcaption>Figure 6.1 – The Applied Steps list</figcaption></figure>
+<h3>Steps created automatically</h3>
+<p>When an Excel file is imported, Power Query adds steps by itself:</p>
+<ul><li><b>Source</b> – the connection to the file.</li><li><b>Navigation</b> – selecting the sheet.</li><li><b>Promoted Headers</b> – turning the first row into headers.</li><li><b>Changed Type</b> – detecting data types.</li></ul>
+<p>In file 01 the automatic steps are wrong: the first row is the report name, not the column headers. So <b>Promoted Headers</b> and <b>Changed Type</b> are deleted, and cleaning starts from the <b>Navigation</b> step.</p>
+<h3>Working with steps</h3>
+<ul><li>View an earlier state – clicking a step shows the data as it was after it. This is how to check what each step did.</li><li>Edit settings – clicking the gear next to a step reopens its settings dialog.</li><li>Delete – click the X next to the step. Right-click also offers <b>Delete Until End</b>, which deletes the step and everything after it.</li><li>Rename – right-click › <b>Rename</b>. A clear name, such as "Remove total rows", keeps the query understandable months later.</li><li>Insert a step in the middle – select a step and perform an action. Power Query asks whether to insert a step after it.</li><li>Advanced Editor – on the <b>Home</b> tab. Shows all steps as M code.</li></ul>
+<div class="nt warn"><div class="nt-h">⚠ Warning</div><div>Deleting or changing a step in the middle of the list may break the steps after it, for example when they refer to a column that no longer exists. After such a change, go through the following steps and check for errors.</div></div>
+<nav class="pn"><a class="pill" href="#ch5">← Previous chapter</a><a class="pill pri" href="#ch7">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch7">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">7</div><div><h2>ניקוי נתונים</h2><div class="goal">הפיכת ייצוא גולמי לטבלה נקייה</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>כל פעולת ניקוי נרשמת כשלב בשאילתה.</li><li>הפעולות העיקריות: הסרת שורות, כותרות, מילוי, פיצול, ניקוי טקסט, החלפה וסוג נתונים.</li></ul></div>
+<p>בפרק הזה הופך קובץ 01 מייצוא גולמי לטבלה נקייה. כל סעיף הוא שלב בשאילתה.</p>
+<h3>7.1 הסרת שורות עליונות</h3>
+<p>מעל הטבלה יש ארבע שורות מיותרות <span class="bd">3</span>: שם החברה, שם הדוח, תאריך ההפקה ושורה ריקה. בכרטיסייה <b><bdi>Home</bdi></b> יש ללחוץ <b><bdi>Remove Rows</bdi></b> <span class="bd">1</span> ← <b><bdi>Remove Top Rows</bdi></b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f14.jpg" alt="הנתיב Remove Rows › Remove Top Rows" loading="lazy"><figcaption>איור 7.1 – הנתיב <bdi>Remove Rows › Remove Top Rows</bdi></figcaption></figure>
+<p>בחלון שנפתח מקלידים את מספר השורות להסרה, 4 <span class="bd">1</span>, ולוחצים <b><bdi>OK</bdi></b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f15.jpg" alt="החלון Remove Top Rows" loading="lazy"><figcaption>איור 7.2 – החלון <bdi>Remove Top Rows</bdi></figcaption></figure>
+<h3>7.2 שורה ראשונה ככותרות</h3>
+<p>עכשיו השורה הראשונה מכילה את שמות העמודות. בכרטיסייה <b><bdi>Home</bdi></b> יש ללחוץ <b><bdi>Use First Row as Headers</bdi></b> <span class="bd">1</span>. שמות העמודות מופיעים בכותרות <span class="bd">2</span>, ובשלבים <span class="bd">3</span> נוספו <b><bdi>Promoted Headers</bdi></b> ו-<b><bdi>Changed Type</bdi></b>. הפעם הם נכונים: התאריך זוהה כתאריך ומספר החשבונית כמספר שלם.</p>
+<figure><img src="fig/f16.jpg" alt="הכפתור Use First Row as Headers" loading="lazy"><figcaption>איור 7.3 – הכפתור <bdi>Use First Row as Headers</bdi></figcaption></figure>
+<h3>7.3 מילוי כלפי מטה (<bdi>Fill Down</bdi>)</h3>
+<p>שם המדינה מופיע רק בשורה הראשונה של כל מדינה, ובשאר השורות מופיע <bdi>null</bdi> <span class="bd">4</span>. המילה <bdi>null</bdi> פירושה תא ריק. יש לבחור את העמודה <b>מדינה</b> <span class="bd">1</span>, ובכרטיסייה <b><bdi>Transform</bdi></b> ללחוץ <b><bdi>Fill</bdi></b> <span class="bd">2</span> ← <b><bdi>Down</bdi></b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f17.jpg" alt="הנתיב Transform › Fill › Down" loading="lazy"><figcaption>איור 7.4 – הנתיב <bdi>Transform › Fill › Down</bdi></figcaption></figure>
+<h3>7.4 פיצול עמודה (<bdi>Split Column</bdi>)</h3>
+<p>באיור הבא נראית גם תוצאת המילוי: כל שורה קיבלה את שם המדינה שלה <span class="bd">1</span>, ובשלבים נוסף <b><bdi>Filled Down</bdi></b> <span class="bd">5</span>.</p>
+<p>בעמודה <b>פריט</b> מופיעים המקט ושם המוצר יחד, עם " | " ביניהם. יש לבחור את העמודה <span class="bd">2</span>, ובכרטיסייה <b><bdi>Transform</bdi></b> ללחוץ <b><bdi>Split Column</bdi></b> <span class="bd">3</span> ← <b><bdi>By Delimiter</bdi></b> <span class="bd">4</span>.</p>
+<figure><img src="fig/f18.jpg" alt="מדינה אחרי Fill Down, ופתיחת Split Column › By Delimiter" loading="lazy"><figcaption>איור 7.5 – מדינה אחרי <bdi>Fill Down</bdi>, ופתיחת <bdi>Split Column › By Delimiter</bdi></figcaption></figure>
+<p>בחלון שנפתח:</p>
+<ul><li>שלב 1: בתיבת התו המפריד <span class="bd">1</span> בוחרים <b>--<bdi>Custom--</bdi></b> ומקלידים רווח, קו אנכי ורווח: " | ". הכלי <bdi>Power Query</bdi> הציע את התו "-", וזו הצעה שגויה כאן: המקט עצמו מכיל מקפים, למשל <bdi>MD-CRD-1017</bdi>.</li><li>שלב 2: בוחרים <b><bdi>Left-most delimiter</bdi></b> <span class="bd">2</span>, כלומר פיצול במפריד הראשון בלבד.</li><li>שלב 3: לוחצים <b><bdi>OK</bdi></b> <span class="bd">3</span>.</li></ul>
+<figure><img src="fig/f19.jpg" alt="החלון Split Column by Delimiter" loading="lazy"><figcaption>איור 7.6 – החלון <bdi>Split Column by Delimiter</bdi></figcaption></figure>
+<p>נוצרו שתי עמודות: פריט.1 ופריט.2. לחיצה כפולה על כותרת העמודה מאפשרת לשנות את שמה: <b>מקט</b> ו<b>שם מוצר</b> <span class="bd">1</span>. כל שינוי שם נרשם כשלב <b><bdi>Renamed Columns</bdi></b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f20.jpg" alt="שתי העמודות אחרי הפיצול ושינוי השמות" loading="lazy"><figcaption>איור 7.7 – שתי העמודות אחרי הפיצול ושינוי השמות</figcaption></figure>
+<h3>7.5 ניקוי טקסט (<bdi>Format</bdi>)</h3>
+<p>בעמודה <b>לקוח</b> יש רווחים מיותרים בתחילת השם ובסופו, וחלק מהשמות כתובים באותיות גדולות. יש לבחור את העמודה <span class="bd">1</span>, ובכרטיסייה <b><bdi>Transform</bdi></b> ללחוץ <b><bdi>Format</bdi></b> <span class="bd">2</span>:</p>
+<ul><li>הפקודה <b><bdi>Trim</bdi></b> <span class="bd">3</span> – מסירה רווחים בתחילת הטקסט ובסופו.</li><li>הפקודה <b><bdi>Capitalize Each Word</bdi></b> <span class="bd">4</span> – אות גדולה בתחילת כל מילה, כך ש-<bdi>HARBOR MEDICAL</bdi> הופך ל-<bdi>Harbor Medical</bdi>.</li><li>הפקודה <b><bdi>Clean</bdi></b> – מסירה תווים בלתי נראים, למשל ירידת שורה בתוך תא.</li></ul>
+<figure><img src="fig/f21.jpg" alt="הנתיב Transform › Format: Trim ו-Capitalize Each Word" loading="lazy"><figcaption>איור 7.8 – הנתיב <bdi>Transform › Format: Trim</bdi> ו-<bdi>Capitalize Each Word</bdi></figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ הערה</div><div>הרווחים המיותרים הם בעיה סמויה: "<bdi>Mercy Health</bdi>" ו-" <bdi>Mercy Health</bdi>" נראים אותו דבר, אבל <bdi>Power BI</bdi> יציג אותם כשני לקוחות שונים.</div></div>
+<h3>7.6 החלפת ערכים (<bdi>Replace Values</bdi>)</h3>
+<p>בעמודה <b>סכום</b> <span class="bd">1</span> הערכים כתובים כמו "<bdi>$ 3,468.06</bdi>", ולכן הם נקראים כטקסט. בכרטיסייה <b><bdi>Transform</bdi></b> יש ללחוץ <b><bdi>Replace Values</bdi></b> <span class="bd">2</span>. בשדה <b><bdi>Value To Find</bdi></b> <span class="bd">3</span> מקלידים את הסימן <bdi>$</bdi> ואחריו רווח, ואת <b><bdi>Replace With</bdi></b> <span class="bd">4</span> משאירים ריק. לאחר מכן לוחצים <b><bdi>OK</bdi></b>.</p>
+<figure><img src="fig/f22.jpg" alt="החלון Replace Values" loading="lazy"><figcaption>איור 7.9 – החלון <bdi>Replace Values</bdi></figcaption></figure>
+<p>חוזרים על הפעולה כדי להסיר גם את הפסיקים: ב-<b><bdi>Value To Find</bdi></b> מקלידים "," ו-<b><bdi>Replace With</bdi></b> נשאר ריק.</p>
+<h3>7.7 סוג נתונים</h3>
+<p>אחרי ההחלפה העמודה מכילה רק ספרות ונקודה עשרונית, אבל עדיין מוגדרת כטקסט. יש ללחוץ על סמל הסוג שבכותרת העמודה <span class="bd">1</span> ולבחור <b><bdi>Decimal Number</bdi></b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f23.jpg" alt="תפריט סוגי הנתונים בכותרת העמודה" loading="lazy"><figcaption>איור 7.10 – תפריט סוגי הנתונים בכותרת העמודה</figcaption></figure>
+<p>הסוגים העיקריים:</p>
+<ul><li>הסוג <b><bdi>Decimal Number</bdi></b> – מספר עשרוני: סכומים ומחירים.</li><li>הסוג <b><bdi>Whole Number</bdi></b> – מספר שלם: כמויות ומזהים.</li><li>הסוג <b><bdi>Date</bdi></b> – תאריך.</li><li>הסוג <b><bdi>Text</bdi></b> – טקסט: שמות, קודים ומקטים.</li><li>האפשרות <b><bdi>Using Locale</bdi></b> <span class="bd">3</span> – המרה לפי הגדרות אזור של מדינה אחרת. משתמשים בה כשמקור הנתונים מחו"ל, למשל קובץ מגרמניה שבו 07/04/2026 הוא 7 באפריל והפסיק הוא נקודה עשרונית.</li></ul>
+<nav class="pn"><a class="pill" href="#ch6">→ הפרק הקודם</a><a class="pill pri" href="#ch8">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">7</div><div><h2>Cleaning data</h2><div class="goal">Turning a raw export into a clean table</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>Every cleaning action is recorded as a step.</li><li>Main actions: removing rows, headers, fill, split, text cleanup, replace and data type.</li></ul></div>
+<p>In this chapter file 01 is turned from a raw export into a clean table. Each section is one step in the query.</p>
+<h3>7.1 Removing top rows</h3>
+<p>Above the table are four unnecessary rows <span class="bd">3</span>: company name, report name, production date and a blank row. On the <b>Home</b> tab, click <b>Remove Rows</b> <span class="bd">1</span> › <b>Remove Top Rows</b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f14.jpg" alt="Remove Rows › Remove Top Rows" loading="lazy"><figcaption>Figure 7.1 – Remove Rows › Remove Top Rows</figcaption></figure>
+<p>In the dialog, type the number of rows to remove, 4 <span class="bd">1</span>, and click <b>OK</b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f15.jpg" alt="The Remove Top Rows dialog" loading="lazy"><figcaption>Figure 7.2 – The Remove Top Rows dialog</figcaption></figure>
+<h3>7.2 First row as headers</h3>
+<p>The first row now contains the column names. On the <b>Home</b> tab, click <b>Use First Row as Headers</b> <span class="bd">1</span>. The column names appear in the headers <span class="bd">2</span>, and <b>Promoted Headers</b> and <b>Changed Type</b> were added to the steps <span class="bd">3</span>. This time they are correct: the date was detected as a date and the invoice number as a whole number.</p>
+<figure><img src="fig/f16.jpg" alt="Use First Row as Headers" loading="lazy"><figcaption>Figure 7.3 – Use First Row as Headers</figcaption></figure>
+<h3>7.3 Fill Down</h3>
+<p>The country name appears only in the first row of each country, and the other rows show null <span class="bd">4</span>. null means an empty cell. Select the <b>מדינה</b> (Country) column <span class="bd">1</span>, and on the <b>Transform</b> tab click <b>Fill</b> <span class="bd">2</span> › <b>Down</b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f17.jpg" alt="Transform › Fill › Down" loading="lazy"><figcaption>Figure 7.4 – Transform › Fill › Down</figcaption></figure>
+<h3>7.4 Split Column</h3>
+<p>The next figure also shows the result of the fill: every row received its country name <span class="bd">1</span>, and <b>Filled Down</b> was added to the steps <span class="bd">5</span>.</p>
+<p>The <b>פריט</b> (Item) column holds the item code and the product name together, separated by " | ". Select the column <span class="bd">2</span>, and on the <b>Transform</b> tab click <b>Split Column</b> <span class="bd">3</span> › <b>By Delimiter</b> <span class="bd">4</span>.</p>
+<figure><img src="fig/f18.jpg" alt="Country after Fill Down, and opening Split Column › By Delimiter" loading="lazy"><figcaption>Figure 7.5 – Country after Fill Down, and opening Split Column › By Delimiter</figcaption></figure>
+<p>In the dialog:</p>
+<ul><li>Step 1: in the delimiter box <span class="bd">1</span>, choose <b>--Custom--</b> and type space, vertical bar, space: " | ". Power Query suggested "-", which is wrong here: the item code itself contains hyphens, for example MD-CRD-1017.</li><li>Step 2: choose <b>Left-most delimiter</b> <span class="bd">2</span>, i.e. split at the first delimiter only.</li><li>Step 3: click <b>OK</b> <span class="bd">3</span>.</li></ul>
+<figure><img src="fig/f19.jpg" alt="The Split Column by Delimiter dialog" loading="lazy"><figcaption>Figure 7.6 – The Split Column by Delimiter dialog</figcaption></figure>
+<p>Two columns were created: פריט.1 and פריט.2. Double-clicking a column header lets you rename it: <b>מקט</b> (Item code) and <b>שם מוצר</b> (Product name) <span class="bd">1</span>. Each rename is recorded as a <b>Renamed Columns</b> step <span class="bd">2</span>.</p>
+<figure><img src="fig/f20.jpg" alt="The two columns after splitting and renaming" loading="lazy"><figcaption>Figure 7.7 – The two columns after splitting and renaming</figcaption></figure>
+<h3>7.5 Cleaning text (Format)</h3>
+<p>The <b>לקוח</b> (Customer) column has extra spaces at the start and end of names, and some names are in capitals. Select the column <span class="bd">1</span>, and on the <b>Transform</b> tab click <b>Format</b> <span class="bd">2</span>:</p>
+<ul><li><b>Trim</b> <span class="bd">3</span> – removes spaces at the start and end of the text.</li><li><b>Capitalize Each Word</b> <span class="bd">4</span> – a capital letter at the start of each word, so HARBOR MEDICAL becomes Harbor Medical.</li><li><b>Clean</b> – removes invisible characters, such as a line break inside a cell.</li></ul>
+<figure><img src="fig/f21.jpg" alt="Transform › Format: Trim and Capitalize Each Word" loading="lazy"><figcaption>Figure 7.8 – Transform › Format: Trim and Capitalize Each Word</figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ Note</div><div>Extra spaces are a hidden problem: "Mercy Health" and " Mercy Health" look the same, but Power BI will show them as two different customers.</div></div>
+<h3>7.6 Replace Values</h3>
+<p>In the <b>סכום</b> (Amount) column <span class="bd">1</span>, values look like "$ 3,468.06", so they are read as text. On the <b>Transform</b> tab, click <b>Replace Values</b> <span class="bd">2</span>. In <b>Value To Find</b> <span class="bd">3</span> type "$ " (dollar and space), and leave <b>Replace With</b> <span class="bd">4</span> empty. Then click <b>OK</b>.</p>
+<figure><img src="fig/f22.jpg" alt="The Replace Values dialog" loading="lazy"><figcaption>Figure 7.9 – The Replace Values dialog</figcaption></figure>
+<p>Repeat the action to remove the commas as well: in <b>Value To Find</b> type "," and leave <b>Replace With</b> empty.</p>
+<h3>7.7 Data type</h3>
+<p>After the replacement the column holds only digits and a decimal point, but is still defined as text. Click the type icon in the column header <span class="bd">1</span> and choose <b>Decimal Number</b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f23.jpg" alt="The data type menu in the column header" loading="lazy"><figcaption>Figure 7.10 – The data type menu in the column header</figcaption></figure>
+<p>The main types:</p>
+<ul><li><b>Decimal Number</b> – amounts and prices.</li><li><b>Whole Number</b> – quantities and IDs.</li><li><b>Date</b> – dates.</li><li><b>Text</b> – names, codes and item codes.</li><li><b>Using Locale</b> <span class="bd">3</span> – conversion according to another country's regional settings. Use it when the data comes from abroad, for example a German file in which 07/04/2026 is 7 April and the comma is the decimal separator.</li></ul>
+<nav class="pn"><a class="pill" href="#ch6">← Previous chapter</a><a class="pill pri" href="#ch8">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch8">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">8</div><div><h2>סינון והסרת כפילויות</h2><div class="goal">הסרת שורות סה"כ, שורות ריקות וכפילויות</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>סינון לפי ערכים או לפי תנאי, מהחץ שבכותרת העמודה.</li><li>עדיף לבטל ערכים להסרה מאשר לסמן ערכים להשארה.</li><li>הסרת כפילויות בודקת רק את העמודות שנבחרו.</li></ul></div>
+<h3>8.1 סינון שורות</h3>
+<p>בקובץ יש שורות סה"כ לכל מדינה ושורות ריקות ביניהן. בשורות האלה אין תאריך, ולכן קל לזהות אותן לפי עמודת התאריך.</p>
+<p>יש ללחוץ על החץ בכותרת <b>תאריך</b> <span class="bd">1</span>, לבטל בתפריט את הסימון של <b>(<bdi>null</bdi>)</b> <span class="bd">2</span> וללחוץ <b><bdi>OK</bdi></b> <span class="bd">3</span>. האפשרות <b><bdi>Remove Empty</bdi></b> <span class="bd">4</span> עושה פעולה דומה: מסירה שורות שבהן העמודה ריקה.</p>
+<figure><img src="fig/f24.jpg" alt="סינון: ביטול הסימון של (null) בעמודת התאריך" loading="lazy"><figcaption>איור 8.1 – סינון: ביטול הסימון של (<bdi>null</bdi>) בעמודת התאריך</figcaption></figure>
+<p>מעבר לסימון ערכים ברשימה, התפריט מציע סינון לפי תנאי. בעמודת תאריך מופיע <b><bdi>Date Filters</bdi></b> <span class="bd">1</span>, ובו תנאים כמו <bdi>Before, After, Between, In the Previous</bdi>, ולפי שנה, רבעון וחודש <span class="bd">2</span>. בעמודת טקסט מופיע <b><bdi>Text Filters</bdi></b> (למשל <bdi>Contains, Begins With</bdi>), ובעמודת מספר מופיע <b><bdi>Number Filters</bdi></b> (למשל <bdi>Greater Than, Between</bdi>). מאותו תפריט אפשר גם למיין <span class="bd">3</span>.</p>
+<figure><img src="fig/f25.jpg" alt="האפשרות Date Filters בתפריט הסינון" loading="lazy"><figcaption>איור 8.2 – האפשרות <bdi>Date Filters</bdi> בתפריט הסינון</figcaption></figure>
+<div class="nt rec"><div class="nt-h">✔ המלצה</div><div>סינון לפי רשימה שומר את הערכים שסומנו. אם בחודש הבא יופיע ערך חדש, הוא לא ייכלל. לכן עדיף לבטל את הסימון של הערכים שרוצים להסיר, כמו שנעשה עם (<bdi>null</bdi>), במקום לסמן את הערכים שרוצים להשאיר.</div></div>
+<h3>8.2 הסרת כפילויות</h3>
+<p>בקובץ יש חשבוניות שמופיעות פעמיים. יש לבחור את העמודה <b>מס. חשבונית</b>, ובכרטיסייה <b><bdi>Home</bdi></b> ללחוץ <b><bdi>Remove Rows</bdi></b> <span class="bd">1</span> ← <b><bdi>Remove Duplicates</bdi></b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f26.jpg" alt="הנתיב Remove Rows › Remove Duplicates" loading="lazy"><figcaption>איור 8.3 – הנתיב <bdi>Remove Rows › Remove Duplicates</bdi></figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ הערה</div><div>הסרת הכפילויות בודקת רק את העמודות שנבחרו. כשבוחרים רק את מס. חשבונית, נשארת שורה אחת לכל חשבונית. כשבוחרים את כל העמודות, נמחקות רק שורות זהות לגמרי.</div></div>
+<nav class="pn"><a class="pill" href="#ch7">→ הפרק הקודם</a><a class="pill pri" href="#ch9">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">8</div><div><h2>Filtering and removing duplicates</h2><div class="goal">Removing total rows, blank rows and duplicates</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>Filter by values or by condition, from the arrow in the column header.</li><li>Better to clear the values to remove than to check the values to keep.</li><li>Remove Duplicates checks only the selected columns.</li></ul></div>
+<h3>8.1 Filtering rows</h3>
+<p>The file has total rows for each country and blank rows between them. These rows have no date, so they are easy to identify by the date column.</p>
+<p>Click the arrow in the <b>תאריך</b> (Date) header <span class="bd">1</span>, clear <b>(null)</b> in the menu <span class="bd">2</span> and click <b>OK</b> <span class="bd">3</span>. <b>Remove Empty</b> <span class="bd">4</span> does something similar: removes rows in which the column is empty.</p>
+<figure><img src="fig/f24.jpg" alt="Filtering: clearing (null) in the date column" loading="lazy"><figcaption>Figure 8.1 – Filtering: clearing (null) in the date column</figcaption></figure>
+<p>Besides checking values in the list, the menu offers filtering by condition. A date column shows <b>Date Filters</b> <span class="bd">1</span>, with conditions such as Before, After, Between, In the Previous, and by year, quarter and month <span class="bd">2</span>. A text column shows <b>Text Filters</b> (e.g. Contains, Begins With), and a number column shows <b>Number Filters</b> (e.g. Greater Than, Between). The same menu also sorts <span class="bd">3</span>.</p>
+<figure><img src="fig/f25.jpg" alt="Date Filters in the filter menu" loading="lazy"><figcaption>Figure 8.2 – Date Filters in the filter menu</figcaption></figure>
+<div class="nt rec"><div class="nt-h">✔ Recommendation</div><div>A list filter keeps the checked values. If a new value appears next month, it will not be included. So it is better to clear the values to remove, as was done with (null), rather than check the values to keep.</div></div>
+<h3>8.2 Removing duplicates</h3>
+<p>Some invoices appear twice in the file. Select the <b>מס. חשבונית</b> (Invoice no.) column, and on the <b>Home</b> tab click <b>Remove Rows</b> <span class="bd">1</span> › <b>Remove Duplicates</b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f26.jpg" alt="Remove Rows › Remove Duplicates" loading="lazy"><figcaption>Figure 8.3 – Remove Rows › Remove Duplicates</figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ Note</div><div>Remove Duplicates checks only the selected columns. With only the invoice number selected, one row remains per invoice. With all columns selected, only completely identical rows are removed.</div></div>
+<nav class="pn"><a class="pill" href="#ch7">← Previous chapter</a><a class="pill pri" href="#ch9">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch9">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">9</div><div><h2>מיון</h2><div class="goal">מיון הטבלה וסקירת שלבי הניקוי</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>מיון מהכרטיסייה <bdi>Home</bdi> או מהחץ שבכותרת.</li><li>מיון לפי כמה עמודות נשמר באותו שלב.</li></ul></div>
+<p>יש לבחור את העמודה <b>תאריך</b>, ובכרטיסייה <b><bdi>Home</bdi></b> ללחוץ על כפתור המיון העולה <span class="bd">1</span>. אותה פעולה זמינה גם מהחץ שבכותרת העמודה, ואחרי המיון מופיע שם חץ קטן <span class="bd">2</span>. רשימת השלבים <span class="bd">3</span> מציגה עכשיו את כל תהליך הניקוי, ובשורת המצב מופיע שנשארו 420 שורות נקיות.</p>
+<figure><img src="fig/f27.jpg" alt="מיון לפי תאריך, ורשימת השלבים המלאה" loading="lazy"><figcaption>איור 9.1 – מיון לפי תאריך, ורשימת השלבים המלאה</figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ הערה</div><div>למיון לפי כמה עמודות, ממיינים קודם לפי העמודה הראשית ואחר כך לפי המשנית. הכלי <bdi>Power Query</bdi> שומר את שני המיונים באותו שלב.</div></div>
+<nav class="pn"><a class="pill" href="#ch8">→ הפרק הקודם</a><a class="pill pri" href="#ch10">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">9</div><div><h2>Sorting</h2><div class="goal">Sorting the table and reviewing the cleaning steps</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>Sort from the Home tab or from the header arrow.</li><li>Sorting by several columns is saved in one step.</li></ul></div>
+<p>Select the <b>תאריך</b> (Date) column, and on the <b>Home</b> tab click the ascending sort button <span class="bd">1</span>. The same action is available from the column header arrow, where a small arrow appears after sorting <span class="bd">2</span>. The steps list <span class="bd">3</span> now shows the entire cleaning process, and the status bar shows 420 clean rows.</p>
+<figure><img src="fig/f27.jpg" alt="Sorting by date, and the full list of steps" loading="lazy"><figcaption>Figure 9.1 – Sorting by date, and the full list of steps</figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ Note</div><div>To sort by several columns, sort first by the main column and then by the secondary one. Power Query saves both sorts in the same step.</div></div>
+<nav class="pn"><a class="pill" href="#ch8">← Previous chapter</a><a class="pill pri" href="#ch10">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch10">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">10</div><div><h2>טעינת התוצאה</h2><div class="goal">בחירת יעד הטעינה של הטבלה הנקייה</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>באקסל: <bdi>Close &amp; Load To</bdi>, ובחירה בין טבלה, חיבור בלבד ומודל הנתונים.</li><li>ב-<bdi>Power BI: Close &amp; Apply</bdi> טוען למודל הנתונים.</li></ul></div>
+<p>באקסל יש ללחוץ על החץ שמתחת ל-<b><bdi>Close &amp; Load</bdi></b> ולבחור <b><bdi>Close &amp; Load To</bdi></b>. בחלון שנפתח בוחרים איך להציג את הנתונים:</p>
+<ul><li>האפשרות <b><bdi>Table</bdi></b> <span class="bd">1</span> – טבלה בגיליון.</li><li>האפשרות <b><bdi>Only Create Connection</bdi></b> <span class="bd">2</span> – שאילתה בלי טעינה. מתאימה לשאילתות ביניים, כמו טבלת שערים שמשמשת רק למיזוג.</li><li>האפשרות <b><bdi>New worksheet</bdi></b> <span class="bd">3</span> – טעינה לגיליון חדש.</li><li>האפשרות <b><bdi>Add this data to the Data Model</bdi></b> <span class="bd">4</span> – טעינה למודל הנתונים של אקסל, לשימוש ב-<bdi>Power Pivot</bdi>.</li></ul>
+<figure><img src="fig/f28.jpg" alt="החלון Import Data של Close &amp; Load To" loading="lazy"><figcaption>איור 10.1 – החלון <bdi>Import Data</bdi> של <bdi>Close &amp; Load To</bdi></figcaption></figure>
+<p>הנתונים נטענו לגיליון חדש כטבלה <span class="bd">1</span>. בחלונית <b><bdi>Queries &amp; Connections</bdi></b> <span class="bd">2</span> מופיעה השאילתה עם מספר השורות שנטענו. הכרטיסייה <b><bdi>Query</bdi></b> <span class="bd">3</span> מופיעה כשעומדים בטבלה, ו-<b><bdi>Refresh</bdi></b> <span class="bd">4</span> מריץ את השאילתה מחדש.</p>
+<figure><img src="fig/f29.jpg" alt="הטבלה הנקייה בגיליון, והחלונית Queries &amp; Connections" loading="lazy"><figcaption>איור 10.2 – הטבלה הנקייה בגיליון, והחלונית <bdi>Queries &amp; Connections</bdi></figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ הערה</div><div>ב-<bdi>Power BI Desktop</bdi> לוחצים <b><bdi>Close &amp; Apply</bdi></b>, והטבלה נטענת למודל הנתונים.</div></div>
+<nav class="pn"><a class="pill" href="#ch9">→ הפרק הקודם</a><a class="pill pri" href="#ch11">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">10</div><div><h2>Loading the result</h2><div class="goal">Choosing where the clean table is loaded</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>In Excel: Close &amp; Load To, choosing between a table, connection only and the Data Model.</li><li>In Power BI: Close &amp; Apply loads to the data model.</li></ul></div>
+<p>In Excel, click the arrow under <b>Close &amp; Load</b> and choose <b>Close &amp; Load To</b>. In the dialog, choose how to show the data:</p>
+<ul><li><b>Table</b> <span class="bd">1</span> – a table in a worksheet.</li><li><b>Only Create Connection</b> <span class="bd">2</span> – a query without loading. Suitable for intermediate queries, such as an exchange-rate table used only for merging.</li><li><b>New worksheet</b> <span class="bd">3</span> – load to a new sheet.</li><li><b>Add this data to the Data Model</b> <span class="bd">4</span> – load to Excel's Data Model, for use in Power Pivot.</li></ul>
+<figure><img src="fig/f28.jpg" alt="The Import Data dialog of Close &amp; Load To" loading="lazy"><figcaption>Figure 10.1 – The Import Data dialog of Close &amp; Load To</figcaption></figure>
+<p>The data was loaded to a new sheet as a table <span class="bd">1</span>. The <b>Queries &amp; Connections</b> pane <span class="bd">2</span> shows the query with the number of rows loaded. The <b>Query</b> tab <span class="bd">3</span> appears when the table is selected, and <b>Refresh</b> <span class="bd">4</span> runs the query again.</p>
+<figure><img src="fig/f29.jpg" alt="The clean table in the sheet, and the Queries &amp; Connections pane" loading="lazy"><figcaption>Figure 10.2 – The clean table in the sheet, and the Queries &amp; Connections pane</figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ Note</div><div>In Power BI Desktop, click <b>Close &amp; Apply</b> and the table is loaded to the data model.</div></div>
+<nav class="pn"><a class="pill" href="#ch9">← Previous chapter</a><a class="pill pri" href="#ch11">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch11">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">11</div><div><h2>ייבוא מתיקייה ועבודה עם רשימת הקבצים</h2><div class="goal">איחוד קבצים חודשיים מתיקייה אחת</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>קבצים באותו מבנה נשמרים בתיקייה אחת ומיובאים יחד.</li><li>מסננים את רשימת הקבצים לפני האיחוד.</li><li>ניקוי מבני נעשה ב-<bdi>Transform Sample File</bdi>, וניקוי נתונים בשאילתה הראשית.</li></ul></div>
+<p>כשמקבלים כל חודש קובץ באותו מבנה, לא מייבאים כל קובץ לחוד. שומרים את כל הקבצים בתיקייה אחת ומייבאים את התיקייה כולה. בחודש הבא מוסיפים את הקובץ החדש לתיקייה ולוחצים <b><bdi>Refresh</bdi></b>.</p>
+<p>בתרגול משמשת התיקייה <b>07 - מכירות חודשיות</b>: קובץ לכל חודש, מנובמבר 2025 עד אוקטובר 2026.</p>
+<h3>11.1 חיבור לתיקייה – שלב א</h3>
+<p>בכרטיסייה <b><bdi>Data</bdi></b> יש ללחוץ <b><bdi>Get Data › From File</bdi></b> <span class="bd">1</span> ← <b><bdi>From Folder</bdi></b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f30.jpg" alt="הנתיב Get Data › From File › From Folder" loading="lazy"><figcaption>איור 11.1 – הנתיב <bdi>Get Data › From File › From Folder</bdi></figcaption></figure>
+<h3>11.1 חיבור לתיקייה – שלב ב</h3>
+<p>יש לבחור את התיקייה <span class="bd">1</span> וללחוץ <b><bdi>Open</bdi></b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f31.jpg" alt="בחירת התיקייה" loading="lazy"><figcaption>איור 11.2 – בחירת התיקייה</figcaption></figure>
+<h3>11.1 חיבור לתיקייה – שלב ג</h3>
+<p>נפתח חלון עם רשימת הקבצים שבתיקייה: שם, סיומת, תאריכים ונתיב. ברשימה מופיעים גם שני קבצים שלא שייכים לנתוני המכירות <span class="bd">1</span>: מסמך <bdi>Word</bdi> ועותק של קובץ אוקטובר. זה מצב נפוץ בתיקיות עבודה.</p>
+<p>הכפתור <b><bdi>Combine</bdi></b> <span class="bd">2</span> מאחד את כל הקבצים מיד, כולל הקבצים המיותרים. לכן לוחצים <b><bdi>Transform Data</bdi></b> <span class="bd">3</span>, מסננים קודם את רשימת הקבצים, ורק אחר כך מאחדים.</p>
+<figure><img src="fig/f32.jpg" alt="רשימת הקבצים בתיקייה, כולל קבצים מיותרים" loading="lazy"><figcaption>איור 11.3 – רשימת הקבצים בתיקייה, כולל קבצים מיותרים</figcaption></figure>
+<h3>11.2 סינון רשימת הקבצים</h3>
+<p>בעורך, כל שורה היא קובץ. העמודה <b><bdi>Content</bdi></b> מכילה את הקובץ עצמו (<bdi>Binary</bdi>), ושאר העמודות הן תכונות הקובץ. את הרשימה מסננים כמו כל טבלה.</p>
+<p>סינון לפי סיומת: פותחים את החץ בעמודה <b><bdi>Extension</bdi></b> <span class="bd">1</span>, מבטלים את הסימון של <b>.<bdi>docx</bdi></b> <span class="bd">2</span> ולוחצים <b><bdi>OK</bdi></b> <span class="bd">3</span>. שתי השורות התחתונות <span class="bd">4</span> הן הקבצים המיותרים.</p>
+<figure><img src="fig/f33.jpg" alt="סינון רשימת הקבצים לפי סיומת" loading="lazy"><figcaption>איור 11.4 – סינון רשימת הקבצים לפי סיומת</figcaption></figure>
+<p>סינון לפי שם: פותחים את החץ בעמודה <b><bdi>Name</bdi></b> ובוחרים <b><bdi>Text Filters</bdi></b> <span class="bd">1</span> ← <b><bdi>Does Not Contain</bdi></b> <span class="bd">2</span>. כך מוציאים את העותק <span class="bd">3</span>, וגם כל עותק שיישמר בעתיד.</p>
+<figure><img src="fig/f34.jpg" alt="הנתיב Text Filters › Does Not Contain" loading="lazy"><figcaption>איור 11.5 – הנתיב <bdi>Text Filters › Does Not Contain</bdi></figcaption></figure>
+<p>בחלון <b><bdi>Filter Rows</bdi></b> התנאי הוא <b><bdi>does not contain</bdi></b> <span class="bd">1</span>, ובשדה הערך <span class="bd">2</span> מקלידים "עותק". לאחר מכן לוחצים <b><bdi>OK</bdi></b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f35.jpg" alt="החלון Filter Rows" loading="lazy"><figcaption>איור 11.6 – החלון <bdi>Filter Rows</bdi></figcaption></figure>
+<p>נשארו 12 קבצים, אחד לכל חודש <span class="bd">1</span>. שני הסינונים נרשמו כשלבים <span class="bd">2</span>.</p>
+<figure><img src="fig/f36.jpg" alt="רשימת הקבצים אחרי הסינון" loading="lazy"><figcaption>איור 11.7 – רשימת הקבצים אחרי הסינון</figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ הערה</div><div>מניפולציות נוספות שאפשר לעשות על רשימת הקבצים לפני האיחוד: סינון לפי תאריך שינוי (רק קבצים מהשנה האחרונה), סינון לפי תת-תיקייה בעמודה <b><bdi>Folder Path</bdi></b>, או מיון לפי שם. כל סינון נשמר ויחול גם על קבצים שיתווספו בעתיד.</div></div>
+<h3>11.3 איחוד הקבצים (<bdi>Combine Files</bdi>)</h3>
+<p>לחיצה על הכפתור עם שני החצים שבכותרת העמודה <b><bdi>Content</bdi></b> פותחת את החלון <b><bdi>Combine Files</bdi></b>:</p>
+<ul><li>השדה <b><bdi>Sample File</bdi></b> <span class="bd">1</span> – הקובץ לדוגמה. הכלי <bdi>Power Query</bdi> בונה את שלבי הניקוי על הקובץ הזה ומחיל אותם על כל הקבצים.</li><li>בחירת האובייקט <span class="bd">2</span> – הגיליון או הטבלה שלוקחים מכל קובץ. כאן בוחרים את הגיליון <b>מכירות</b>.</li><li>לחיצה על <b><bdi>OK</bdi></b> <span class="bd">3</span>.</li></ul>
+<figure><img src="fig/f37.jpg" alt="החלון Combine Files" loading="lazy"><figcaption>איור 11.8 – החלון <bdi>Combine Files</bdi></figcaption></figure>
+<div class="nt warn"><div class="nt-h">⚠ אזהרה</div><div>כל הקבצים צריכים להיות באותו מבנה: אותו שם גיליון ואותן עמודות. קובץ במבנה אחר יגרום לשגיאה או לעמודות ריקות.</div></div>
+<p>התוצאה היא טבלה אחת עם הנתונים של כל 12 הקבצים. בתוצאה בולטים שלושה דברים:</p>
+<ul><li>שאילתות עזר <span class="bd">1</span> – בתיקייה <b><bdi>Helper Queries</bdi></b> נוצרו <bdi>Parameter1, Sample File, Transform File</bdi> ו-<bdi>Transform Sample File</bdi>. אין למחוק אותן: השאילתה הראשית משתמשת בהן.</li><li>העמודה <b><bdi>Source.Name</bdi></b> <span class="bd">2</span> – שם הקובץ שממנו הגיעה כל שורה.</li><li>השלבים <span class="bd">3</span> – כל שלבי האיחוד נרשמו בשאילתה הראשית.</li></ul>
+<figure><img src="fig/f38.jpg" alt="התוצאה המאוחדת ושאילתות העזר" loading="lazy"><figcaption>איור 11.9 – התוצאה המאוחדת ושאילתות העזר</figcaption></figure>
+<h3>11.4 חילוץ החודש משם הקובץ</h3>
+<p>שם הקובץ, למשל "מכירות 2025-11.<bdi>xlsx</bdi>", מכיל את החודש. יש לבחור את העמודה <b><bdi>Source.Name</bdi></b> <span class="bd">1</span>, ובכרטיסייה <b><bdi>Transform</bdi></b> ללחוץ <b><bdi>Extract</bdi></b> <span class="bd">2</span> ← <b><bdi>Text Between Delimiters</bdi></b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f39.jpg" alt="הנתיב Transform › Extract › Text Between Delimiters" loading="lazy"><figcaption>איור 11.10 – הנתיב <bdi>Transform › Extract › Text Between Delimiters</bdi></figcaption></figure>
+<p>בשדה <b><bdi>Start delimiter</bdi></b> <span class="bd">1</span> מקלידים רווח, ובשדה <b><bdi>End delimiter</bdi></b> <span class="bd">2</span> מקלידים נקודה. לאחר מכן לוחצים <b><bdi>OK</bdi></b> <span class="bd">3</span>. הכלי לוקח את הטקסט שבין הרווח לנקודה.</p>
+<figure><img src="fig/f40.jpg" alt="החלון Text Between Delimiters" loading="lazy"><figcaption>איור 11.11 – החלון <bdi>Text Between Delimiters</bdi></figcaption></figure>
+<p>העמודה מכילה עכשיו רק את החודש <span class="bd">1</span>. משנים את שמה ל<b>חודש דוח</b>, והשלבים נרשמים בסוף הרשימה <span class="bd">2</span>.</p>
+<figure><img src="fig/f41.jpg" alt="עמודת החודש שחולצה משם הקובץ" loading="lazy"><figcaption>איור 11.12 – עמודת החודש שחולצה משם הקובץ</figcaption></figure>
+<h3>11.5 ניקוי שחל על כל קובץ</h3>
+<p>השאילתה <b><bdi>Transform Sample File</bdi></b> <span class="bd">1</span> מציגה את הקובץ לדוגמה. שלב שמוסיפים כאן, למשל הסרת שורות כותרת, חל על כל קובץ לפני האיחוד. שלב שמוסיפים בשאילתה הראשית חל על הטבלה המאוחדת.</p>
+<figure><img src="fig/f42.jpg" alt="השאילתה Transform Sample File" loading="lazy"><figcaption>איור 11.13 – השאילתה <bdi>Transform Sample File</bdi></figcaption></figure>
+<div class="nt rec"><div class="nt-h">✔ המלצה</div><div>כלל אצבע: ניקוי שקשור למבנה של כל קובץ (שורות כותרת, עמודות מיותרות) נעשה ב-<b><bdi>Transform Sample File</bdi></b>. ניקוי של הנתונים עצמם (סינון, סוגי נתונים, עמודות מחושבות) נעשה בשאילתה הראשית.</div></div>
+<nav class="pn"><a class="pill" href="#ch10">→ הפרק הקודם</a><a class="pill pri" href="#ch12">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">11</div><div><h2>Importing from a folder and working with the file list</h2><div class="goal">Combining monthly files from one folder</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>Files with the same structure are kept in one folder and imported together.</li><li>Filter the file list before combining.</li><li>Structural cleanup goes in Transform Sample File; data cleanup in the main query.</li></ul></div>
+<p>When a file with the same structure arrives every month, the files are not imported one by one. All files are kept in one folder and the whole folder is imported. Next month, add the new file to the folder and click <b>Refresh</b>.</p>
+<p>The exercise uses the folder <b>07 - monthly sales</b>: one file per month, from November 2025 to October 2026.</p>
+<h3>11.1 Connecting to a folder – Step A</h3>
+<p>On the <b>Data</b> tab, click <b>Get Data › From File</b> <span class="bd">1</span> › <b>From Folder</b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f30.jpg" alt="Get Data › From File › From Folder" loading="lazy"><figcaption>Figure 11.1 – Get Data › From File › From Folder</figcaption></figure>
+<h3>11.1 Connecting to a folder – Step B</h3>
+<p>Select the folder <span class="bd">1</span> and click <b>Open</b> <span class="bd">2</span>.</p>
+<figure><img src="fig/f31.jpg" alt="Selecting the folder" loading="lazy"><figcaption>Figure 11.2 – Selecting the folder</figcaption></figure>
+<h3>11.1 Connecting to a folder – Step C</h3>
+<p>A window opens with the list of files in the folder: name, extension, dates and path. The list also includes two files that do not belong to the sales data <span class="bd">1</span>: a Word document and a copy of the October file. This is common in working folders.</p>
+<p><b>Combine</b> <span class="bd">2</span> combines all files immediately, including the unwanted ones. So click <b>Transform Data</b> <span class="bd">3</span>, filter the file list first, and only then combine.</p>
+<figure><img src="fig/f32.jpg" alt="The files in the folder, including unwanted files" loading="lazy"><figcaption>Figure 11.3 – The files in the folder, including unwanted files</figcaption></figure>
+<h3>11.2 Filtering the file list</h3>
+<p>In the editor, each row is a file. The <b>Content</b> column holds the file itself (Binary), and the other columns are file properties. The list is filtered like any table.</p>
+<p>Filter by extension: open the arrow in the <b>Extension</b> column <span class="bd">1</span>, clear <b>.docx</b> <span class="bd">2</span> and click <b>OK</b> <span class="bd">3</span>. The two bottom rows <span class="bd">4</span> are the unwanted files.</p>
+<figure><img src="fig/f33.jpg" alt="Filtering the file list by extension" loading="lazy"><figcaption>Figure 11.4 – Filtering the file list by extension</figcaption></figure>
+<p>Filter by name: open the arrow in the <b>Name</b> column and choose <b>Text Filters</b> <span class="bd">1</span> › <b>Does Not Contain</b> <span class="bd">2</span>. This excludes the copy <span class="bd">3</span>, and any copy saved in the future.</p>
+<figure><img src="fig/f34.jpg" alt="Text Filters › Does Not Contain" loading="lazy"><figcaption>Figure 11.5 – Text Filters › Does Not Contain</figcaption></figure>
+<p>In the <b>Filter Rows</b> dialog the condition is <b>does not contain</b> <span class="bd">1</span>, and in the value field <span class="bd">2</span> type "עותק" (the Hebrew word for "copy"). Then click <b>OK</b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f35.jpg" alt="The Filter Rows dialog" loading="lazy"><figcaption>Figure 11.6 – The Filter Rows dialog</figcaption></figure>
+<p>12 files remain, one per month <span class="bd">1</span>. Both filters were recorded as steps <span class="bd">2</span>.</p>
+<figure><img src="fig/f36.jpg" alt="The file list after filtering" loading="lazy"><figcaption>Figure 11.7 – The file list after filtering</figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ Note</div><div>More things that can be done to the file list before combining: filtering by modified date (only files from the last year), filtering by subfolder in the <b>Folder Path</b> column, or sorting by name. Every filter is saved and will also apply to files added in the future.</div></div>
+<h3>11.3 Combine Files</h3>
+<p>Clicking the double-arrow button in the <b>Content</b> column header opens the <b>Combine Files</b> dialog:</p>
+<ul><li><b>Sample File</b> <span class="bd">1</span> – the example file. Power Query builds the cleaning steps on this file and applies them to all files.</li><li>Object selection <span class="bd">2</span> – the sheet or table taken from each file. Here, choose the <b>מכירות</b> (Sales) sheet.</li><li>Click <b>OK</b> <span class="bd">3</span>.</li></ul>
+<figure><img src="fig/f37.jpg" alt="The Combine Files dialog" loading="lazy"><figcaption>Figure 11.8 – The Combine Files dialog</figcaption></figure>
+<div class="nt warn"><div class="nt-h">⚠ Warning</div><div>All files must have the same structure: the same sheet name and the same columns. A file with a different structure will cause an error or empty columns.</div></div>
+<p>The result is one table with the data of all 12 files. Three things stand out in the result:</p>
+<ul><li>Helper queries <span class="bd">1</span> – the <b>Helper Queries</b> folder now contains Parameter1, Sample File, Transform File and Transform Sample File. Do not delete them: the main query uses them.</li><li><b>Source.Name</b> <span class="bd">2</span> – the name of the file each row came from.</li><li>Steps <span class="bd">3</span> – all the combine steps were recorded in the main query.</li></ul>
+<figure><img src="fig/f38.jpg" alt="The combined result and the helper queries" loading="lazy"><figcaption>Figure 11.9 – The combined result and the helper queries</figcaption></figure>
+<h3>11.4 Extracting the month from the file name</h3>
+<p>The file name, for example "מכירות 2025-11.xlsx", contains the month. Select the <b>Source.Name</b> column <span class="bd">1</span>, and on the <b>Transform</b> tab click <b>Extract</b> <span class="bd">2</span> › <b>Text Between Delimiters</b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f39.jpg" alt="Transform › Extract › Text Between Delimiters" loading="lazy"><figcaption>Figure 11.10 – Transform › Extract › Text Between Delimiters</figcaption></figure>
+<p>In <b>Start delimiter</b> <span class="bd">1</span> type a space, and in <b>End delimiter</b> <span class="bd">2</span> type a period. Then click <b>OK</b> <span class="bd">3</span>. The tool takes the text between the space and the period.</p>
+<figure><img src="fig/f40.jpg" alt="The Text Between Delimiters dialog" loading="lazy"><figcaption>Figure 11.11 – The Text Between Delimiters dialog</figcaption></figure>
+<p>The column now contains only the month <span class="bd">1</span>. Rename it to <b>חודש דוח</b> (Report month); the steps are recorded at the end of the list <span class="bd">2</span>.</p>
+<figure><img src="fig/f41.jpg" alt="The month column extracted from the file name" loading="lazy"><figcaption>Figure 11.12 – The month column extracted from the file name</figcaption></figure>
+<h3>11.5 Cleanup applied to each file</h3>
+<p>The <b>Transform Sample File</b> query <span class="bd">1</span> shows the sample file. A step added here, such as removing title rows, applies to each file before combining. A step added in the main query applies to the combined table.</p>
+<figure><img src="fig/f42.jpg" alt="The Transform Sample File query" loading="lazy"><figcaption>Figure 11.13 – The Transform Sample File query</figcaption></figure>
+<div class="nt rec"><div class="nt-h">✔ Recommendation</div><div>Rule of thumb: cleanup related to the structure of each file (title rows, unnecessary columns) is done in <b>Transform Sample File</b>. Cleanup of the data itself (filtering, data types, calculated columns) is done in the main query.</div></div>
+<nav class="pn"><a class="pill" href="#ch10">← Previous chapter</a><a class="pill pri" href="#ch12">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch12">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">12</div><div><h2>ביטול ציר (<bdi>Unpivot</bdi>) – מטבלה רחבה לטבלה ארוכה</h2><div class="goal">הפיכת חודשים בעמודות לעמודה אחת של חודש</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>הכלי <bdi>Power BI</bdi> מסנן ומסכם לפי עמודות, ולכן נדרשת טבלה ארוכה.</li><li>בוחרים את עמודות הזיהוי ומפעילים <bdi>Unpivot Other Columns</bdi>.</li></ul></div>
+<p>ברוב הדוחות הכספיים החודשים מופיעים בעמודות: ינואר, פברואר, מרץ וכן הלאה. זה מבנה נוח לקריאה, אבל לא לניתוח. הכלי <bdi>Power BI</bdi> מסנן ומסכם לפי עמודות, ולכן נדרשות עמודה אחת של חודש ועמודה אחת של סכום. הפעולה שהופכת טבלה רחבה לטבלה ארוכה נקראת <bdi>Unpivot (</bdi>ביטול ציר).</p>
+<p>בתרגול משמש הקובץ <b>04 - הצעת תקציב 2027 - פורמט רחב</b>. לפני ה-<bdi>Unpivot</bdi> מכינים את הטבלה בשלבים שכבר הוצגו: הסרת שלוש השורות העליונות, שורה ראשונה ככותרות, סינון שורת הסה"כ בעמודה <b>מדינה</b> והסרת העמודה <b>סה"כ שנתי</b>.</p>
+<p>זו הטבלה לפני ה-<bdi>Unpivot</bdi>: עמודות הזיהוי <b>מדינה</b> ו<b>חטיבה</b> <span class="bd">1</span>, ו-12 עמודות של חודשים <span class="bd">2</span>. שורת המצב מציגה 14 עמודות ו-60 שורות <span class="bd">3</span>.</p>
+<figure><img src="fig/f43.jpg" alt="הטבלה הרחבה: חודש בכל עמודה" loading="lazy"><figcaption>איור 12.1 – הטבלה הרחבה: חודש בכל עמודה</figcaption></figure>
+<h3>ביצוע ה-<bdi>Unpivot</bdi></h3>
+<p>שלב 1: יש לבחור את עמודות הזיהוי, <b>מדינה</b> ו<b>חטיבה</b> <span class="bd">1</span>: לחיצה ראשונה על כותרת, ו-<bdi>Ctrl +</bdi> לחיצה על הכותרת השנייה.</p>
+<p>שלב 2: בכרטיסייה <b><bdi>Transform</bdi></b> יש לפתוח את החץ שליד <b><bdi>Unpivot Columns</bdi></b> <span class="bd">2</span> ולבחור <b><bdi>Unpivot Other Columns</bdi></b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f44.jpg" alt="הנתיב Transform › Unpivot Columns › Unpivot Other Columns" loading="lazy"><figcaption>איור 12.2 – הנתיב <bdi>Transform › Unpivot Columns › Unpivot Other Columns</bdi></figcaption></figure>
+<p>בתפריט שלוש אפשרויות:</p>
+<ul><li>האפשרות <b><bdi>Unpivot Other Columns</bdi></b> – מבטלת את הציר של כל העמודות שלא נבחרו. זו האפשרות המומלצת: חודש חדש שיתווסף לקובץ ייכלל אוטומטית.</li><li>האפשרות <b><bdi>Unpivot Columns</bdi></b> – מבטלת את הציר של העמודות שנבחרו. מאחורי הקלעים <bdi>Power Query</bdi> רושם דווקא את העמודות שלא נבחרו, ולכן גם כאן חודש חדש ייכלל.</li><li>האפשרות <b><bdi>Unpivot Only Selected Columns</bdi></b> – מבטלת את הציר רק של העמודות שנבחרו, לפי השמות שלהן. חודש חדש לא ייכלל.</li></ul>
+<p>שלב 3: העמודות שנוצרו נקראות <b><bdi>Attribute</bdi></b> ו-<b><bdi>Value</bdi></b>. משנים את שמותיהן ל<b>חודש</b> ול<b>סכום</b> <span class="bd">1</span>.</p>
+<figure><img src="fig/f45.jpg" alt="התוצאה: טבלה ארוכה של מדינה, חטיבה, חודש וסכום" loading="lazy"><figcaption>איור 12.3 – התוצאה: טבלה ארוכה של מדינה, חטיבה, חודש וסכום</figcaption></figure>
+<p>התוצאה: 720 שורות <span class="bd">3</span>, כלומר 60 שילובים של מדינה וחטיבה כפול 12 חודשים. כל שורה היא שילוב אחד של מדינה, חטיבה וחודש. השלבים נרשמו ברשימה <span class="bd">2</span>.</p>
+<nav class="pn"><a class="pill" href="#ch11">→ הפרק הקודם</a><a class="pill pri" href="#ch13">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">12</div><div><h2>Unpivot – from a wide table to a long table</h2><div class="goal">Turning months in columns into a single month column</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>Power BI filters and summarizes by columns, so a long table is needed.</li><li>Select the identifier columns and run Unpivot Other Columns.</li></ul></div>
+<p>In most financial reports the months appear as columns: January, February, March and so on. This layout is easy to read but not to analyze. Power BI filters and summarizes by columns, so one month column and one amount column are needed. The action that turns a wide table into a long one is called Unpivot.</p>
+<p>The exercise uses the file <b>04 - 2027 budget proposal - wide format</b>. Before the Unpivot, the table is prepared with steps already shown: removing the top three rows, first row as headers, filtering out the total row in the <b>מדינה</b> (Country) column and removing the <b>סה"כ שנתי</b> (Annual total) column.</p>
+<p>This is the table before the Unpivot: the identifier columns <b>מדינה</b> (Country) and <b>חטיבה</b> (Division) <span class="bd">1</span>, and 12 month columns <span class="bd">2</span>. The status bar shows 14 columns and 60 rows <span class="bd">3</span>.</p>
+<figure><img src="fig/f43.jpg" alt="The wide table: one month per column" loading="lazy"><figcaption>Figure 12.1 – The wide table: one month per column</figcaption></figure>
+<h3>Performing the Unpivot</h3>
+<p>Step 1: select the identifier columns, <b>מדינה</b> and <b>חטיבה</b> <span class="bd">1</span>: click the first header, then Ctrl + click the second header.</p>
+<p>Step 2: on the <b>Transform</b> tab, open the arrow next to <b>Unpivot Columns</b> <span class="bd">2</span> and choose <b>Unpivot Other Columns</b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f44.jpg" alt="Transform › Unpivot Columns › Unpivot Other Columns" loading="lazy"><figcaption>Figure 12.2 – Transform › Unpivot Columns › Unpivot Other Columns</figcaption></figure>
+<p>The menu has three options:</p>
+<ul><li><b>Unpivot Other Columns</b> – unpivots all columns that were not selected. This is the recommended option: a new month added to the file is included automatically.</li><li><b>Unpivot Columns</b> – unpivots the selected columns. Behind the scenes Power Query records the columns that were not selected, so here too a new month is included.</li><li><b>Unpivot Only Selected Columns</b> – unpivots only the selected columns, by name. A new month is not included.</li></ul>
+<p>Step 3: the new columns are named <b>Attribute</b> and <b>Value</b>. Rename them to <b>חודש</b> (Month) and <b>סכום</b> (Amount) <span class="bd">1</span>.</p>
+<figure><img src="fig/f45.jpg" alt="The result: a long table of country, division, month and amount" loading="lazy"><figcaption>Figure 12.3 – The result: a long table of country, division, month and amount</figcaption></figure>
+<p>The result: 720 rows <span class="bd">3</span>, i.e. 60 country–division combinations times 12 months. Each row is one combination of country, division and month. The steps were recorded in the list <span class="bd">2</span>.</p>
+<nav class="pn"><a class="pill" href="#ch11">← Previous chapter</a><a class="pill pri" href="#ch13">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch13">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">13</div><div><h2>ציר (<bdi>Pivot</bdi>) – הפעולה ההפוכה</h2><div class="goal">הצגת סוגי נתונים שונים זה לצד זה</div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>הפעולה <bdi>Pivot</bdi> הופכת ערכים מעמודה אחת לכותרות של עמודות חדשות.</li><li>האפשרות <bdi>Don’t Aggregate</bdi> מתאימה כשלכל שילוב יש ערך אחד בלבד.</li></ul></div>
+<p>הפעולה <bdi>Pivot (</bdi>ציר) הופכת ערכים מעמודה אחת לכותרות של עמודות חדשות. משתמשים בה כשסוגים שונים של נתונים מופיעים זה מתחת לזה, וצריך להציג אותם זה לצד זה.</p>
+<p>בתרגול משמש הקובץ <b>09 - <bdi>Pivot</bdi> ו-<bdi>Unpivot</bdi></b>, בגיליון <b><bdi>pivot</bdi></b>. בגיליון, התקציב והביצוע של כל מדינה מופיעים בשורות נפרדות, והעמודה <b>סוג נתון</b> מציינת אם השורה היא תקציב או ביצוע. המטרה היא עמודת תקציב ועמודת ביצוע זו לצד זו.</p>
+<h3>הכנה: מילוי החודש</h3>
+<p>בגיליון, החודש מופיע רק בשורה הראשונה של כל חודש <span class="bd">1</span>. בלי החודש, <bdi>Power Query</bdi> לא ידע לשייך כל ערך לחודש הנכון. יש לבחור את העמודה <b>חודש</b>, ובכרטיסייה <b><bdi>Transform</bdi></b> ללחוץ <b><bdi>Fill</bdi></b> <span class="bd">2</span> ← <b><bdi>Down</bdi></b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f46.jpg" alt="מילוי החודש כלפי מטה לפני ה-Pivot" loading="lazy"><figcaption>איור 13.1 – מילוי החודש כלפי מטה לפני ה-<bdi>Pivot</bdi></figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ הערה</div><div>בגיליון יש גם עמודות ריקות ואזור שמראה את מבנה היעד. לכן לפני המילוי בוחרים את ארבע עמודות הנתונים (מדינה עד מכירות), ובכרטיסייה <b><bdi>Home</bdi></b> לוחצים <b><bdi>Remove Columns › Remove Other Columns</bdi></b>.</div></div>
+<h3>ביצוע ה-<bdi>Pivot</bdi></h3>
+<ul><li>שלב 1: יש לבחור את העמודה שהערכים שלה יהפכו לכותרות: <b>סוג נתון</b> <span class="bd">1</span>.</li><li>שלב 2: בכרטיסייה <b><bdi>Transform</bdi></b> יש ללחוץ <b><bdi>Pivot Column</bdi></b>. נפתח החלון <b><bdi>Pivot Column</bdi></b>.</li><li>שלב 3: בשדה <b><bdi>Values Column</bdi></b> <span class="bd">2</span> בוחרים את העמודה שהערכים שלה ימלאו את העמודות החדשות: <b>מכירות</b>.</li><li>שלב 4: פותחים את <b><bdi>Advanced options</bdi></b>. בשדה <b><bdi>Aggregate Value Function</bdi></b> <span class="bd">3</span> בוחרים <b><bdi>Don’t Aggregate</bdi></b> <span class="bd">4</span> ולוחצים <b><bdi>OK</bdi></b>.</li></ul>
+<figure><img src="fig/f47.jpg" alt="החלון Pivot Column עם Don’t Aggregate" loading="lazy"><figcaption>איור 13.2 – החלון <bdi>Pivot Column</bdi> עם <bdi>Don’t Aggregate</bdi></figcaption></figure>
+<p>הבחירה בפונקציה:</p>
+<ul><li>האפשרות <b><bdi>Don’t Aggregate</bdi></b> – כשלכל שילוב של מדינה, חודש וסוג נתון יש ערך אחד בלבד, כמו בקובץ הזה.</li><li>הפונקציות <b><bdi>Sum</bdi></b>, <b><bdi>Count</bdi></b>, <b><bdi>Average</bdi></b> – כשלאותו שילוב יש כמה שורות, למשל כמה עסקאות של אותה מדינה באותו חודש. הכלי <bdi>Power Query</bdi> מסכם, סופר או ממצע אותן.</li></ul>
+<p>התוצאה: לכל מדינה וחודש יש שורה אחת, ובה עמודת תקציב ועמודת ביצוע <span class="bd">1</span>. שורת המצב מציגה 36 שורות <span class="bd">4</span>: 6 מדינות כפול 6 חודשים. בשורת הנוסחאות <span class="bd">2</span> מופיעה הפונקציה <bdi>Table.Pivot</bdi>, והשלב <b><bdi>Pivoted Column</bdi></b> נרשם ברשימה <span class="bd">3</span>.</p>
+<figure><img src="fig/f48.jpg" alt="התוצאה: תקציב וביצוע זה לצד זה" loading="lazy"><figcaption>איור 13.3 – התוצאה: תקציב וביצוע זה לצד זה</figcaption></figure>
+<div class="nt warn"><div class="nt-h">⚠ אזהרה</div><div>אם לאותו שילוב יש יותר משורה אחת ונבחרה האפשרות <b><bdi>Don’t Aggregate</bdi></b>, יופיעו שגיאות בתאים. במצב כזה עוברים ל-<b><bdi>Sum</bdi></b>, או בודקים קודם אם יש בנתונים שורות כפולות.</div></div>
+<nav class="pn"><a class="pill" href="#ch12">→ הפרק הקודם</a><a class="pill pri" href="#ch14">הפרק הבא ←</a></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">13</div><div><h2>Pivot – the reverse action</h2><div class="goal">Showing different kinds of data side by side</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>Pivot turns values from one column into new column headers.</li><li>Don’t Aggregate fits when each combination has a single value.</li></ul></div>
+<p>Pivot turns values from one column into the headers of new columns. It is used when different kinds of data appear one below the other and need to be shown side by side.</p>
+<p>The exercise uses the file <b>09 - Pivot and Unpivot</b>, sheet <b>pivot</b>. In the sheet, each country's budget and actuals appear in separate rows, and the <b>סוג נתון</b> (Data type) column states whether the row is budget (תקציב) or actual (ביצוע). The goal is a budget column and an actual column side by side.</p>
+<h3>Preparation: filling the month</h3>
+<p>In the sheet, the month appears only in the first row of each month <span class="bd">1</span>. Without it, Power Query cannot assign each value to the right month. Select the <b>חודש</b> (Month) column, and on the <b>Transform</b> tab click <b>Fill</b> <span class="bd">2</span> › <b>Down</b> <span class="bd">3</span>.</p>
+<figure><img src="fig/f46.jpg" alt="Filling the month down before the Pivot" loading="lazy"><figcaption>Figure 13.1 – Filling the month down before the Pivot</figcaption></figure>
+<div class="nt note"><div class="nt-h">ℹ Note</div><div>The sheet also contains empty columns and an area showing the target structure. So before filling, select the four data columns (מדינה to מכירות), and on the <b>Home</b> tab click <b>Remove Columns › Remove Other Columns</b>.</div></div>
+<h3>Performing the Pivot</h3>
+<ul><li>Step 1: select the column whose values become headers: <b>סוג נתון</b> <span class="bd">1</span>.</li><li>Step 2: on the <b>Transform</b> tab, click <b>Pivot Column</b>. The <b>Pivot Column</b> dialog opens.</li><li>Step 3: in <b>Values Column</b> <span class="bd">2</span>, choose the column whose values fill the new columns: <b>מכירות</b> (Sales).</li><li>Step 4: open <b>Advanced options</b>. In <b>Aggregate Value Function</b> <span class="bd">3</span>, choose <b>Don’t Aggregate</b> <span class="bd">4</span> and click <b>OK</b>.</li></ul>
+<figure><img src="fig/f47.jpg" alt="The Pivot Column dialog with Don’t Aggregate" loading="lazy"><figcaption>Figure 13.2 – The Pivot Column dialog with Don’t Aggregate</figcaption></figure>
+<p>Choosing the function:</p>
+<ul><li><b>Don’t Aggregate</b> – when each combination of country, month and data type has a single value, as in this file.</li><li><b>Sum</b>, <b>Count</b>, <b>Average</b> – when the same combination has several rows, for example several transactions of the same country in the same month. Power Query sums, counts or averages them.</li></ul>
+<p>The result: each country and month has one row, with a budget column and an actual column <span class="bd">1</span>. The status bar shows 36 rows <span class="bd">4</span>: 6 countries times 6 months. The formula bar <span class="bd">2</span> shows the Table.Pivot function, and the <b>Pivoted Column</b> step was recorded in the list <span class="bd">3</span>.</p>
+<figure><img src="fig/f48.jpg" alt="The result: budget and actual side by side" loading="lazy"><figcaption>Figure 13.3 – The result: budget and actual side by side</figcaption></figure>
+<div class="nt warn"><div class="nt-h">⚠ Warning</div><div>If the same combination has more than one row and <b>Don’t Aggregate</b> was chosen, errors appear in the cells. In that case switch to <b>Sum</b>, or first check the data for duplicate rows.</div></div>
+<nav class="pn"><a class="pill" href="#ch12">← Previous chapter</a><a class="pill pri" href="#ch14">Next chapter →</a></nav>
+</div>
+</section><section class="ch" id="ch14">
+<div class="lg" lang="he" dir="rtl">
+<div class="chhead"><div class="num">14</div><div><h2>כללי עבודה</h2><div class="goal">עקרונות לעבודה נכונה ב-<bdi>Power Query</bdi></div></div></div>
+<div class="brief"><div class="brief-h">בקצרה</div><ul><li>שבעה כללים שחוזרים בכל שאילתה.</li></ul></div>
+<ul><li>תמיד <bdi>Transform Data</bdi> – מנקים לפני שטוענים.</li><li>שמות ברורים – לשאילתות, לעמודות ולשלבים.</li><li>סוגי נתונים בסוף – מגדירים אחרי הניקוי, ו-<bdi>Using Locale</bdi> כשהמקור מחו"ל.</li><li>שאילתות ביניים בלי טעינה – <bdi>Only Create Connection</bdi> לכל שאילתה שמשמשת רק כשלב בדרך.</li><li>תיקייה במקום העתק-הדבק – קבצים חודשיים נשמרים בתיקייה אחת, ורשימת הקבצים מסוננת לפני האיחוד.</li><li>טבלה ארוכה – <bdi>Unpivot</bdi> לכל טבלה שהחודשים בה מופיעים בעמודות.</li><li>בדיקה בכל שלב – לחיצה על השלבים לפי הסדר ובדיקה של מספר השורות בשורת המצב.</li></ul>
+<nav class="pn"><a class="pill" href="#ch13">→ הפרק הקודם</a><span></span></nav>
+</div>
+<div class="lg" lang="en" dir="ltr">
+<div class="chhead"><div class="num">14</div><div><h2>Working rules</h2><div class="goal">Principles for working well in Power Query</div></div></div>
+<div class="brief"><div class="brief-h">In brief</div><ul><li>Seven rules that apply to every query.</li></ul></div>
+<ul><li>Always Transform Data – clean before loading.</li><li>Clear names – for queries, columns and steps.</li><li>Data types at the end – set them after cleaning, and use Using Locale when the source is from abroad.</li><li>Intermediate queries without loading – Only Create Connection for any query used only as a step along the way.</li><li>A folder instead of copy-paste – monthly files are kept in one folder, and the file list is filtered before combining.</li><li>A long table – Unpivot any table in which months appear as columns.</li><li>Check every step – click through the steps in order and check the row count in the status bar.</li></ul>
+<nav class="pn"><a class="pill" href="#ch13">← Previous chapter</a><span></span></nav>
+</div>
+</section>
+<footer class="lg" lang="he" dir="rtl">
+<span class="flogo"><img src="fig/carmel-logo.svg" alt="Carmel Hadracha"></span>
+<span>מדריך מבית כרמל הדרכה</span>
+<a href="https://ctraining.co.il" target="_blank" rel="noopener">לאתר כרמל הדרכה: <bdi>ctraining.co.il</bdi></a>
+<a class="wa" href="https://wa.me/972526139911" target="_blank" rel="noopener">וואטסאפ: <bdi>052-6139911</bdi></a>
+<a href="tel:+972723926124">טלפון: <bdi>072-3926124</bdi></a>
+<span>© כרמל הדרכה</span>
+</footer><footer class="lg" lang="en" dir="ltr">
+<span class="flogo"><img src="fig/carmel-logo.svg" alt="Carmel Hadracha"></span>
+<span>A Carmel Hadracha guide</span>
+<a href="https://ctraining.co.il" target="_blank" rel="noopener">Carmel Hadracha website: <bdi>ctraining.co.il</bdi></a>
+<a class="wa" href="https://wa.me/972526139911" target="_blank" rel="noopener">WhatsApp: <bdi>052-6139911</bdi></a>
+<a href="tel:+972723926124">Phone: <bdi>072-3926124</bdi></a>
+<span>© Carmel Hadracha</span>
+</footer>
+</main>
+</div>
+<div class="zoom" hidden><img alt=""></div>
+<script>const TITLES={"home": ["מדריך Power BI", "Power BI Guide"], "ch1": ["מה זה Power Query", "What is Power Query"], "ch2": ["כניסה לעורך Power Query מאקסל", "Opening the Power Query Editor from Excel"], "ch3": ["כניסה לעורך Power Query מ-Power BI Desktop", "Opening the Power Query Editor from Power BI Desktop"], "ch4": ["ייבוא קובץ אקסל", "Importing an Excel file"], "ch5": ["היכרות עם מסך העורך", "The editor screen"], "ch6": ["שאילתה ושלבים", "Queries and steps"], "ch7": ["ניקוי נתונים", "Cleaning data"], "ch8": ["סינון והסרת כפילויות", "Filtering and removing duplicates"], "ch9": ["מיון", "Sorting"], "ch10": ["טעינת התוצאה", "Loading the result"], "ch11": ["ייבוא מתיקייה ועבודה עם רשימת הקבצים", "Importing from a folder and working with the file list"], "ch12": ["ביטול ציר (Unpivot) – מטבלה רחבה לטבלה ארוכה", "Unpivot – from a wide table to a long table"], "ch13": ["ציר (Pivot) – הפעולה ההפוכה", "Pivot – the reverse action"], "ch14": ["כללי עבודה", "Working rules"]};
+(function(){
+  var root=document.documentElement, KEY='pbiGuideLang';
+  function getLang(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function saveLang(l){try{localStorage.setItem(KEY,l)}catch(e){}}
+  function setLang(l){
+    if(l!=='en')l='he';
+    root.setAttribute('data-lang',l);root.lang=l;root.dir=(l==='he'?'rtl':'ltr');
+    document.querySelectorAll('.langsw button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+    document.title=(l==='he'?'מדריך Power BI – כרמל הדרכה':'Power BI Guide – Carmel Hadracha');
+    route();
+  }
+  function cur(){return root.getAttribute('data-lang')==='en'?1:0}
+  function route(){
+    var id=(location.hash||'#home').slice(1);
+    if(!document.getElementById(id)||!document.getElementById(id).classList.contains('ch'))id='home';
+    document.querySelectorAll('.ch').forEach(function(s){s.classList.toggle('show',s.id===id)});
+    document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('on',a.dataset.t===id)});
+    var li=cur();
+    document.querySelector('.gname').textContent=TITLES.home[li];
+    document.querySelector('.cname').textContent=id==='home'?'':TITLES[id][li];
+    document.querySelector('.toc').classList.remove('open');
+  }
+  document.querySelectorAll('.langsw button').forEach(function(b){
+    b.addEventListener('click',function(){saveLang(b.dataset.l);setLang(b.dataset.l)});
+  });
+  window.addEventListener('hashchange',function(){route();window.scrollTo(0,0)});
+  document.querySelector('.menu').addEventListener('click',function(){document.querySelector('.toc').classList.toggle('open')});
+  var z=document.querySelector('.zoom'),zi=z.querySelector('img');
+  document.addEventListener('click',function(e){
+    if(e.target.matches('figure img')){zi.src=e.target.src;z.hidden=false}
+  });
+  z.addEventListener('click',function(){z.hidden=true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')z.hidden=true});
+  setLang(getLang()||'he');
+})();
+</script>
+</body>
+</html>
