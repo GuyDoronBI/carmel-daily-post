@@ -22,6 +22,24 @@ bdi{unicode-bidi:isolate}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="cg-top-fix">
+/* כותרת עליונה: הלוגו לא נדחס ולא עולה על שם המדריך, גם בנייד (תיקון 14.12.2026) */
+.top .logo-link,.top>a:has(>img){flex:none;display:block;line-height:0}
+.top img{max-width:none}
+.top .brand,.top .top-t,.top .ttl{min-width:0;overflow-wrap:break-word}
+@media(max-width:600px){
+.top{gap:10px;padding-inline:12px}
+.top img.logo,.top .logo-link img{height:38px;padding:2px 6px}
+.top .brand,.top .top-t{font-size:14px;line-height:1.3}
+.top .gname{font-size:15px}
+.top .cur,.top #cur,.top .top-cur{display:none}
+}
+@media(max-width:480px){
+.top:has(.langsw){flex-wrap:wrap}
+.top .langsw{margin-inline-start:auto}
+.top:has(.langsw) .ttl{order:9;flex-basis:100%}
+}
+</style>
 </head>
 <body>
 <div class="wrap" dir="rtl" lang="he">
@@ -41,7 +59,7 @@ a{color:inherit}
 main{padding:clamp(20px,3vw,48px) clamp(16px,4vw,56px) 80px}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.menu{display:block}.toc{display:none;position:fixed;top:86px;inset-inline:0;bottom:0;z-index:4;background:var(--bg);max-height:none;border:0}.toc.open{display:block}}
 </style>
-<header class="top"><a href="https://ctraining.co.il" aria-label="כרמל הדרכה"><img class="logo" src="fig/carmel-logo.svg" alt="כרמל הדרכה"></a><a class="brand" href="#home">ניסוח קוד <bdi>M</bdi> ל-<bdi>Power Query</bdi> בעזרת <bdi>Copilot</bdi></a><span class="cur" id="cur"></span><button class="menu" id="menu" aria-label="תוכן העניינים">☰</button></header>
+<header class="top"><a class="logo-link" href="https://ctraining.co.il" aria-label="כרמל הדרכה"><img class="logo" src="fig/carmel-logo.svg" alt="כרמל הדרכה"></a><a class="brand" href="#home">ניסוח קוד <bdi>M</bdi> ל-<bdi>Power Query</bdi> בעזרת <bdi>Copilot</bdi></a><span class="cur" id="cur"></span><button class="menu" id="menu" aria-label="תוכן העניינים">☰</button></header>
 <div class="layout">
 <nav class="toc" id="toc"><a class="home" href="#home" data-id="home"><span>⌂</span>דף הבית</a><a href="#ch1" data-id="ch1"><span>1</span>מבוא</a><a href="#ch2" data-id="ch2"><span>2</span>רמות רישוי</a><a href="#ch3" data-id="ch3"><span>3</span>מפת המסך</a><a href="#ch4" data-id="ch4"><span>4</span>הדוגמה</a><a href="#ch5" data-id="ch5"><span>5</span>סבב 1: בקשה כללית</a><a href="#ch6" data-id="ch6"><span>6</span>סבב 2: תיקון לפי התוצאה</a><a href="#ch7" data-id="ch7"><span>7</span>סבב 3 וטעינה לאקסל</a><a href="#ch8" data-id="ch8"><span>8</span>עקרונות העבודה</a><a href="#ch9" data-id="ch9"><span>9</span>מילון מונחים ומקורות</a></nav>
 <main>
