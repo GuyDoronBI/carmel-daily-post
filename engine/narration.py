@@ -9,8 +9,8 @@ Does:
   1. prints, per line, what was said vs what the transcript heard, with a similarity score. Lines below 0.85 are marked
      CHECK – the agent must read them and decide (a real mispronunciation = record that line again; a brand name
      written in English by the transcript is fine). Missing files exit with code 2.
-  2. writes spec["voice"] and spec["captions"] (the "show" words with the transcript's timings when the word count
-     matches, otherwise the transcript's own words) back into spec.json.
+  2. writes spec["voice"] and spec["captions"] (always the "show" words: with the transcript's timings when the word count
+     matches, otherwise spread over the line's spoken time – never the transcript's own words) back into spec.json.
 """
 import json, re, sys, unicodedata
 from pathlib import Path
@@ -49,8 +49,11 @@ for key, val in lines.items():
     sw = script_words(show)
     if len(sw) == len(words):
         caps[key] = [[s_, round(w["start"], 2), round(w["end"], 2)] for s_, w in zip(sw, words)]
-    else:
-        caps[key] = [[w["text"], round(w["start"], 2), round(w["end"], 2)] for w in words]
+    elif words:   # counts differ: keep the SCRIPT's words (never the transcript's guesses – Tzafnat 14.12: captions invented words)
+        t0, t1 = words[0]["start"], words[-1]["end"]; tot = sum(len(x) + 1 for x in sw); acc = 0; caps[key] = []
+        for s_ in sw:
+            a0 = t0 + (t1 - t0) * acc / tot; acc += len(s_) + 1; a1 = t0 + (t1 - t0) * acc / tot
+            caps[key].append([s_, round(a0, 2), round(a1, 2)])
 
 if bad:
     print("NARRATION FILES MISSING:"); [print(" -", x) for x in bad]; sys.exit(2)

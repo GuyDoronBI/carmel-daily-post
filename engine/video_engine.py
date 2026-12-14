@@ -19,7 +19,8 @@ spec.json (all text Hebrew, HTML allowed: <b> = yellow, <em> = green, <bdi> for 
   "thumb_state": "s2"                            # optional – screen for the YouTube thumbnail (default: middle demo step)
 }
 demo step "point": [x, y] (0..1 of the screen) = where the cursor goes, clicks and the spotlight shines (default: the cam centre when zoomed in).
-Outputs: video.mp4 (square, captions in the frame), video_vertical.mp4 (9:16), thumb.png (1280x720).
+Outputs: video.mp4 (square), video_vertical.mp4 (9:16), thumb.png (1280x720), chapters.json, captions.srt (YouTube CC track).
+Captions are burned into the picture only when brand "burned_captions" is true (Carmel: false since 14.12.2026).
 cam: cx, cy = 0..1 point of the screen to center on, zoom 1.0 = whole screen (1.3-1.7 = zoom in).
 """
 import json, math, re, subprocess, sys, wave
@@ -46,6 +47,15 @@ BRAND = json.loads((BRAND_DIR / "brand.json").read_text(encoding="utf-8")); C = 
 PROG = SPEC.get("program", ""); PT = BRAND.get("programs", {}).get(PROG, {})
 if BRAND.get("program_colors", True): C.update(PT.get("colors", {}))   # per-program colours (off for Carmel: always the brand colours)
 ICON = PT.get("icon", "💡")
+LIGHT = BRAND.get("theme") == "light"; LT = BRAND.get("light", {})   # Carmel 14.12: light background, navy text, colour logo (Tzafnat 14.12 items 1, 2, 11)
+LOGO_FILE = BRAND.get("logo_top", BRAND.get("logo_png", BRAND["logo"])) if LIGHT else BRAND.get("logo_on_dark", BRAND["logo"])
+BURN = BRAND.get("burned_captions", True)   # Carmel: false – no captions inside the picture; a captions.srt file goes to YouTube (CC, off by default)
+def _character():
+    """The character rotates by date through brand "characters" (Tzafnat 14.12 item 12)."""
+    chars = BRAND.get("characters") or [BRAND.get("character", "character.png")]
+    m = re.match(r"(\d+)\.(\d+)\.(\d+)", SPEC.get("date", ""))
+    k = (int(m.group(1)) + 31 * int(m.group(2))) if m else 0
+    return BRAND_DIR / chars[k % len(chars)]
 COURSE = SPEC.get("course") or ({"name": PT["course"], "url": PT["url"]} if PT.get("url") else None)
 SLABEL = SPEC.get("series_label", "חידוש יומי")   # changes with the day's content type
 TAG = BRAND.get("series_tag", True)   # Carmel: false – no "טיפ יומי #N · <program>" tag anywhere in the video (Tzafnat 06.12/08.12, Guy 12.12.2026)
@@ -98,6 +108,22 @@ bdi{{unicode-bidi:isolate;direction:ltr}}
 .val{{width:300px;background:rgba(255,255,255,.96);border-radius:30px;padding:26px 18px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.35);border-top:12px solid {C['accent']}}}
 .val .i{{font-size:76px;line-height:1}} .val p{{font-size:40px;font-weight:800;color:{C['card_title']};margin-top:12px;line-height:1.2}}
 """
+if LIGHT:   # light theme: navy text on a light background; <em> = Carmel teal, <b> = navy on a yellow marker
+    INK, SOFT, EM, MK = LT.get("ink", "#2B2C76"), LT.get("ink_soft", "#3A4A5A"), LT.get("em", "#066758"), LT.get("marker", "#FFDE17")
+    CSS += f"""
+.big,.mid,.cq,.vhead,.contact,.slogan{{color:{INK};text-shadow:none}}
+.sub{{color:{SOFT}}}
+.big em,.mid em,.sub em,.vhead em{{color:{EM}}}
+.big b,.mid b,.sub b,.cq em,.cq b{{color:{INK};background:linear-gradient(transparent 58%,{MK} 58%,{MK} 92%,transparent 92%);padding:0 6px}}
+.slogan i{{color:{EM}}}
+.plate{{filter:none;padding:10px}}
+.card{{box-shadow:0 14px 40px rgba(43,44,118,.16);border:3px solid #E4E9DD}}
+.val{{box-shadow:0 12px 32px rgba(43,44,118,.16);border:3px solid #E4E9DD;border-top:12px solid {C['accent']}}}
+.qr{{box-shadow:0 12px 32px rgba(43,44,118,.16);border:3px solid #E4E9DD}}
+.char img{{filter:drop-shadow(0 12px 22px rgba(43,44,118,.22))}}
+.course{{color:#fff;background:{INK}}}
+.tile{{border:6px solid #fff;box-shadow:0 12px 30px rgba(43,44,118,.2)}}
+"""
 
 
 def card(ic, h, p, sm=False):
@@ -126,7 +152,7 @@ def say(key, beat, extra=0.0):
 S = SPEC; SP = {}; SCENES = []; SECTIONS = []
 SP["tile"] = f'<div class="tile">{ICON}</div>'
 SP["series"] = f'<div class="series">{SERIES} · <bdi>{PROG or "Microsoft"}</bdi></div>'
-SP["char"] = f'<div class="char"><img src="{(BRAND_DIR / BRAND.get("character", "character.png")).as_uri()}"></div>'
+SP["char"] = f'<div class="char"><img src="{_character().as_uri()}"></div>'
 SP["vhead"] = f'<div class="vhead">{ICON} <em>{SERIES}</em> · <bdi>{PROG or "Microsoft"}</bdi></div>'
 if COURSE:
     import qrcode
@@ -139,7 +165,7 @@ if COVER:
     L = need("cover", 10)
     SP["cq"] = f'<div class="cq">{COVER["q"]}</div>'
     SP["vals"] = '<div class="vals">' + "".join(f'<div class="val"><div class="i">{ic}</div><p>{t}</p></div>' for ic, t in COVER["value"][:3]) + '</div>'
-    SCENES.append((b, b + L, "text", [("cq", b, b + L, 540, 330), ("vals", b + 2, b + L, 540, 780)])); SECTIONS.append(("cover", b, b + L)); say("cover", b); b += L
+    SCENES.append((b, b + L, "text", [("cq", b, b + L, 540, 370 if LIGHT else 330), ("vals", b + 2, b + L, 540, 800 if LIGHT else 780)])); SECTIONS.append(("cover", b, b + L)); say("cover", b); b += L
 HOOKS = S["hook"][:1] if COVER else S["hook"][:2]   # with a cover the opening keeps one pain scene (length stays 60–100 s)
 for k, scene in enumerate(HOOKS):
     items = []; L = need(f"h{k}", 8)
@@ -169,21 +195,21 @@ SP["ex0"] = f'<div class="mid">{ex["q"]}</div>'
 SCENES.append((b, b + L, "text", [("ex0", b, b + L, 540, 540)])); SECTIONS.append(("question", b, b + L)); say("q", b); b += L
 items = []; L = need("ex", 18, 1); step = max(5, (L - 4) // 3)
 for j, (ic, h, p) in enumerate(ex["cards"][:3]):
-    SP[f"e{j}"] = card(ic, h, p); items.append((f"e{j}", b + 1 + step * j, b + L, 540, [280, 540, 800][j], "right"))
+    SP[f"e{j}"] = card(ic, h, p); items.append((f"e{j}", b + 1 + step * j, b + L, 540, ([320, 575, 830] if LIGHT else [280, 540, 800])[j], "right"))
 SCENES.append((b, b + L, "text", items)); SECTIONS.append(("example", b, b + L, [it_[1] for it_ in items])); say("ex", b + 1); b += L
 wa = S["warn"]; SP["w0"] = '<div class="mid">⚠️ חשוב לדעת</div>'; L = need("warn", 22)
-items = [("w0", b, b + L, 540, 130)]
-wc = wa["cards"][:3]; ys = {1: [450], 2: [370, 640], 3: [320, 530, 740]}[len(wc)]
+items = [("w0", b, b + L, 540, 185 if LIGHT else 130)]
+wc = wa["cards"][:3]; ys = ({1: [480], 2: [400, 670], 3: [360, 565, 770]} if LIGHT else {1: [450], 2: [370, 640], 3: [320, 530, 740]})[len(wc)]
 wstep = max(4, (L - 10) // 3)
 for j, (ic, h, p) in enumerate(wc):
     SP[f"w{j + 1}"] = card(ic, h, p, True); items.append((f"w{j + 1}", b + 3 + wstep * j, b + L, 540, ys[j], "right"))
-SP["wt"] = f'<div class="pill">{wa["tip"]}</div>'; items.append(("wt", max(b + 15, b + L - 7), b + L, 540, 905))
+SP["wt"] = f'<div class="pill">{wa["tip"]}</div>'; items.append(("wt", max(b + 15, b + L - 7), b + L, 540, 950 if LIGHT else 905))
 SCENES.append((b, b + L, "text", items)); SECTIONS.append(("warn", b, b + L, [it_[1] for it_ in items])); say("warn", b); b += L
 t1, t2 = S["takeaway"][:2]; L = need("take", 16)
 SP["m1"] = f'<div class="mid">{t1}</div>'; SP["m2"] = f'<div class="mid">{t2}</div>'
 SCENES.append((b, b + L, "text", [("m1", b, b + L, 540, 390), ("m2", b + 4, b + L, 540, 660)])); SECTIONS.append(("takeaway", b, b + L)); say("take", b); b += L
 ec = BRAND["end_card"]
-SP["logo"] = f'<div class="plate"><img src="{(BRAND_DIR / BRAND.get("logo_on_dark", BRAND["logo"])).as_uri()}"></div>'
+SP["logo"] = f'<div class="plate"><img src="{(BRAND_DIR / LOGO_FILE).as_uri()}"></div>'
 SLOGAN = BRAND.get("slogan")   # fixed closing line, part of the logo on the last slide
 if SLOGAN: SP["slogan"] = '<div class="slogan">' + SLOGAN + '</div>'
 SP["title"] = f'<div class="big" style="font-size:120px">{BRAND["name"]}</div>'
@@ -196,22 +222,72 @@ TOTAL_BEATS = b; DUR = TOTAL_BEATS * B
 
 
 def write_chapters(path):
-    """YouTube / website table of contents: chapters.json [{"t": seconds, "mmss": "0:00", "title": ...}] – first at 0:00, each ≥ 10 s."""
+    """YouTube / website table of contents: chapters.json [{"t": seconds, "mmss": "00:00", "title": ...}] – first at 0:00, each ≥ 10 s.
+    Titles come from spec "chapter_titles" {section: title} – content-specific titles in the style of Carmel's example
+    (Tzafnat 14.12 item 8, https://www.youtube.com/watch?v=dXXG8X2cxtI): the question of the video, then what each part shows
+    with the feature's name, e.g. "00:00 - כיצד משתמשים באאוטלוק ב-Meeting Insights?", "00:32 - הצגת מסמכים בפגישה בעזרת Meeting Insights".
+    Sections: cover, hook, intro, demo, question, example, warn, takeaway, end. With brand "chapter_titles_required" a generic
+    or missing title stops the build."""
+    given = SPEC.get("chapter_titles", {})
+    generic = {"השאלה של הסרטון", "הבעיה", "הדגמה שלב אחר שלב", "ומה עוד אפשר לעשות?", "חשוב לדעת", "השורה התחתונה", "לסיום"}
     names = {"cover": "השאלה של הסרטון", "hook": "הבעיה", "intro": re.sub("<[^>]+>", "", S["intro"]["name"]).strip(),
              "demo": "הדגמה שלב אחר שלב", "question": "ומה עוד אפשר לעשות?", "example": "ומה עוד אפשר לעשות?",
              "warn": "חשוב לדעת", "takeaway": "השורה התחתונה", "end": "לסיום"}
+    names.update({k: re.sub("<[^>]+>", "", v).strip() for k, v in given.items()})
+    if "example" not in given and "question" in given: names["example"] = names["question"]
     out = []
     for sec in SECTIONS:
         t = round(sec[1] * B); title = names.get(sec[0], sec[0])
         if out and title == out[-1]["title"]: continue
         if out and t - out[-1]["t"] < 10:
-            if sec[0] == "demo": out[-1]["title"] = title   # the demo chapter always shows (it absorbs a short intro before it)
+            if sec[0] == "demo": out[-1]["title"] = title; out[-1]["sec"] = "demo"   # the demo chapter always shows (it absorbs a short intro before it)
             continue
-        out.append({"t": t, "title": title})
+        out.append({"t": t, "title": title, "sec": sec[0]})
     out[0]["t"] = 0
     while len(out) > 1 and DUR - out[-1]["t"] < 10: out.pop()
-    for c in out: c["mmss"] = f'{c["t"] // 60}:{c["t"] % 60:02d}'
+    if BRAND.get("chapter_titles_required"):
+        bad = [c["sec"] for c in out if c["title"] in generic or (c["sec"] not in given and not (c["sec"] == "example" and "question" in given))]
+        if bad: raise SystemExit(f"chapter_titles missing or generic for {bad} – write a content-specific title for each (STYLE.md, YouTube)")
+    for c in out: c["mmss"] = f'{c["t"] // 60:02d}:{c["t"] % 60:02d}'; c.pop("sec", None)
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8"); print("chapters", path, len(out))
+
+
+def write_srt(path):
+    """captions.srt for YouTube (CC, off by default): the narration's "show" words with their timings, ≤ 2 lines per cue,
+    and a run of English words always on its own line so it does not mix with the Hebrew (Tzafnat 14.12 items 3–7)."""
+    def ts(x):
+        ms = int(round(x * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    def latin(w): return any("a" <= c.lower() <= "z" for c in w)   # "ב-SharePoint" counts as English too: it goes on the English line
+    cues = []
+    for key, t0 in VPLACE:
+        ws = [w for w in CAPS.get(key, []) if str(w[0]).strip()]
+        cur = []
+        def nlines(ws_):
+            n, prev = 0, None
+            for x in ws_:
+                l = latin(str(x[0]))
+                if l != prev: n += 1; prev = l
+            return n
+        for w in ws:
+            if cur and (nlines(cur + [w]) > 2 or len(cur) >= 7 or len(" ".join(str(x[0]) for x in cur + [w])) > 40):
+                cues.append((t0, cur)); cur = []
+            cur.append(w)
+            if str(w[0]).strip()[-1:] in ".?!": cues.append((t0, cur)); cur = []
+        if cur: cues.append((t0, cur))
+    out = []
+    for i, (t0, ws) in enumerate(cues):
+        a = t0 + ws[0][1]; z = t0 + ws[-1][2] + 0.4
+        if i + 1 < len(cues): z = min(z, cues[i + 1][0] + cues[i + 1][1][0][1])
+        lines, run = [], []
+        for w in ws:
+            wt = str(w[0]).strip()
+            if run and latin(wt) != latin(run[-1]): lines.append(run); run = []
+            run.append(wt)
+        if run: lines.append(run)
+        txt = "\n".join(("\u200f" if any("\u0590" <= c <= "\u05ff" for c in " ".join(r)) else "") + " ".join(r) for r in lines)
+        out.append(f"{i + 1}\n{ts(a)} --> {ts(max(z, a + 0.5))}\n{txt}\n")
+    if VPLACE and not out: raise SystemExit("captions.srt is empty although the video has narration – check spec captions (narration.py)")
+    path.write_text("\n".join(out), encoding="utf-8"); print("captions", path, len(out), "cues")
 
 # ---------------------------------------------------------------- synced captions (word by word)
 CAPS = SPEC.get("captions", {}); CHUNKS = []        # (t0, t1, [(word, ws, we)], chunk id)
@@ -333,15 +409,25 @@ def put_sprite(canvas, name, cx, cy, t_in, t_out, now, max_w=980, slide=None, ma
 
 class Background:
     def __init__(self):
+        if LIGHT: return self._light()
         y, x = np.mgrid[0:H * 2, 0:W * 2]; g = np.zeros((H * 2, W * 2, 3))
         for cx, cy, col, r in [(700, 700, hexrgb(C["bg_mid"]), 900), (1500, H * 2 - 500, hexrgb(C["bg_deep"]), 900)]:
             d = np.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r ** 2)); g += d[..., None] * np.array(col) * 0.85
         g += np.array(hexrgb(C["bg_dark"])) * 0.55; g += (((x + y) // 40 % 2 == 0) * 5)[..., None]
         self.img = Image.fromarray(np.clip(g, 0, 255).astype("uint8")); self.acc = Image.new("RGB", (W, H), hexrgb(C["accent"]))
+    def _light(self):
+        """Light Carmel background: off-white with soft green and navy glows and faint diagonal lines (Tzafnat 14.12 items 2, 11)."""
+        y, x = np.mgrid[0:H * 2, 0:W * 2].astype(np.float32); g = np.zeros((H * 2, W * 2, 3), np.float32) + np.array(hexrgb(LT.get("bg_base", "#F7F9F4")), np.float32)
+        for cx, cy, col, r, k in [(650, 650, LT.get("tint_green", "#8DC63F"), 700, 0.22), (1550, H * 2 - 450, LT.get("tint_navy", "#2B2C76"), 800, 0.10),
+                                  (1700, 500, "#066758", 600, 0.08)]:
+            d = np.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r ** 2))[..., None] * k
+            g = g * (1 - d) + np.array(hexrgb(col), np.float32) * d
+        g -= (((x + y) // 46 % 2 == 0) * 3)[..., None]
+        self.img = Image.fromarray(np.clip(g, 0, 255).astype("uint8")); self.acc = Image.new("RGB", (W, H), hexrgb(C["accent"]))
     def at(self, now):
         ox = int(W * 0.3 + 250 * math.sin(now * 0.6)); oy = int(H * 0.3 + 250 * math.cos(now * 0.45))
         im = self.img.crop((ox, oy, ox + W, oy + H)); pulse = math.exp(-((now % B) / B) * 6) * 0.18
-        if pulse > 0.01: im = Image.blend(im, self.acc, pulse * 0.25)
+        if pulse > 0.01: im = Image.blend(im, self.acc, pulse * (0.08 if LIGHT else 0.25))
         return im.convert("RGBA")
 
 
@@ -366,7 +452,7 @@ def view(src, cx, cy, zoom, w, h):
     return src.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((w, h), Image.LANCZOS if vw > w else Image.BICUBIC)
 
 
-CARD = (40, 36, 1040, 820); CAP_Y = 900; SUB_Y = 1030
+CARD = (40, 150, 1040, 860) if LIGHT else (40, 36, 1040, 820); CAP_Y = 945 if LIGHT else 900; SUB_Y = 1030   # light: room for the logo at the top
 CARD_MASK = Image.new("L", (W, H), 0); ImageDraw.Draw(CARD_MASK).rounded_rectangle(CARD, 30, fill=255)
 
 
@@ -406,7 +492,7 @@ def caption_at(now):
 def screen_card(canvas, im):
     x0, y0, x1, y1 = CARD
     sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle((x0 + 10, y0 + 16, x1 + 10, y1 + 16), 30, fill=(0, 0, 0, 90)); canvas.alpha_composite(sh)
+    ImageDraw.Draw(sh).rounded_rectangle((x0 + 10, y0 + 16, x1 + 10, y1 + 16), 30, fill=(43, 44, 118, 45) if LIGHT else (0, 0, 0, 90)); canvas.alpha_composite(sh)
     mask = Image.new("L", im.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 30, fill=255)
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); lay.paste(im, (0, 0), mask); canvas.alpha_composite(lay, (x0, y0))
 
@@ -417,7 +503,8 @@ def frame(BG, now):
     if kind == "text":
         for sp in data:
             name, a, b_, cx, cy = sp[:5]; slide = sp[5] if len(sp) > 5 else None
-            mh = {"w1": 220, "w2": 220, "w3": 220, "e0": 330, "e1": 330, "e2": 330, "tile": 210, "char": 400, "series": 150}.get(name)
+            eh = 290 if LIGHT else 330
+            mh = {"w1": 220, "w2": 220, "w3": 220, "e0": eh, "e1": eh, "e2": eh, "tile": 210, "char": 400, "series": 150}.get(name)
             put_sprite(canvas, name, cx, cy, bt(a), bt(b_), now, max_w=980, slide=slide, max_h=mh)
     elif kind == "screen":
         x0, y0, x1, y1 = CARD; w, h = x1 - x0, y1 - y0
@@ -443,10 +530,10 @@ def frame(BG, now):
             press = 0.88 if 0.8 <= since < 0.95 else 1.0
             cur_im = CURSOR if press == 1 else CURSOR.resize((int(CURSOR.width * press), int(CURSOR.height * press)))
             canvas.alpha_composite(cur_im, (int(px - 6), int(py - 6)))
-        put_static(canvas, f"st{cur}", 880, 86, max_w=320)
+        put_static(canvas, f"st{cur}", 880, 80 if LIGHT else 86, max_w=320)
         prog = (now - bt(st[0][0])) / (bt(s1) - bt(st[0][0]))
         bar = ImageDraw.Draw(canvas)
-        bar.rounded_rectangle((x0 + 20, y1 + 12, x1 - 20, y1 + 22), 5, fill=(255, 255, 255, 70))
+        bar.rounded_rectangle((x0 + 20, y1 + 12, x1 - 20, y1 + 22), 5, fill=(43, 44, 118, 40) if LIGHT else (255, 255, 255, 70))
         bar.rounded_rectangle((x1 - 20 - (x1 - x0 - 40) * min(1, prog), y1 + 12, x1 - 20, y1 + 22), 5, fill=hexrgb(C["accent"]) + (255,))
         for name, a, b_ in data["caps"]: put_sprite(canvas, name, 540, CAP_Y, bt(a), bt(b_), now, max_w=1020)
     elif kind == "end":
@@ -473,24 +560,41 @@ VW, VH = 1080, 1920
 VMASK = Image.new("L", (1000, 1000), 0); ImageDraw.Draw(VMASK).rounded_rectangle((0, 0, 999, 999), 40, fill=255)
 
 
+def stripe(im, y, h):
+    """The four Carmel colours as a thin line (as in Carmel's email signature)."""
+    cols = LT.get("stripe") or [C["bg_deep"], C["accent"], C["bg_mid"], C["highlight"]]; d = ImageDraw.Draw(im); w = im.width / (2 * len(cols))
+    for i in range(2 * len(cols)): d.rectangle((int(i * w), y, int((i + 1) * w), y + h), fill=hexrgb(cols[i % len(cols)]) + (255,))
+
+
 def square_out(sq, now):
-    out = sq.copy(); c = caption_at(now)
-    if now < bt(END0): put_static(out, "logo", 100, 62, max_w=170)   # brand logo in the corner all the way (the end card has the big one)
+    out = sq.copy(); c = caption_at(now) if BURN else None
+    if now < bt(END0):   # brand logo at the top all the way (the end card has the big one); light theme: big and in colour (Tzafnat 14.12 item 10)
+        if LIGHT: put_static(out, "logo", 170, 88, max_w=290)
+        else: put_static(out, "logo", 100, 62, max_w=170)
+    if LIGHT: stripe(out, H - 10, 10)
     if c: put_static(out, c[0], 540, SUB_Y, max_w=1050, alpha=c[1])
     return out
 
 
 def vertical_out(BG, sq, now):
     bg = BG.at(now).resize((VH, VH), Image.BILINEAR).crop(((VH - VW) // 2, 0, (VH - VW) // 2 + VW, VH))
-    if TAG: put_static(bg, "vhead", 540, 120, max_w=1000)
-    put_static(bg, "in", 540, 250 if TAG else 190, max_w=1000, scale=0.75)
-    sh = Image.new("RGBA", bg.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((52, 398, 1052, 1398), 40, fill=(0, 0, 0, 110)); bg.alpha_composite(sh)
-    lay = Image.new("RGBA", (1000, 1000), (0, 0, 0, 0)); lay.paste(sq.resize((1000, 1000), Image.BILINEAR), (0, 0), VMASK); bg.alpha_composite(lay, (40, 380))
-    c = caption_at(now)
+    if LIGHT:   # logo at the top, big and in colour (Tzafnat 14.12 item 10); no captions in the picture (items 3–7)
+        put_static(bg, "logo", 540, 165, max_w=380)
+        put_static(bg, "in", 540, 345, max_w=1000, scale=0.7)
+        top = 470
+    else:
+        if TAG: put_static(bg, "vhead", 540, 120, max_w=1000)
+        put_static(bg, "in", 540, 250 if TAG else 190, max_w=1000, scale=0.75)
+        top = 380
+    sh = Image.new("RGBA", bg.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((52, top + 18, 1052, top + 1018), 40, fill=(43, 44, 118, 50) if LIGHT else (0, 0, 0, 110)); bg.alpha_composite(sh)
+    lay = Image.new("RGBA", (1000, 1000), (0, 0, 0, 0)); lay.paste(sq.resize((1000, 1000), Image.BILINEAR), (0, 0), VMASK); bg.alpha_composite(lay, (40, top))
+    c = caption_at(now) if BURN else None
     if c: put_static(bg, c[0], 540, 1540, max_w=1050, scale=1.25, alpha=c[1])
-    d = ImageDraw.Draw(bg); d.rounded_rectangle((80, 1840, 1000, 1852), 6, fill=(255, 255, 255, 60))
+    if LIGHT and "course" in SP and now < bt(END0): put_static(bg, "course", 540, 1640, max_w=960, scale=0.85)
+    d = ImageDraw.Draw(bg); d.rounded_rectangle((80, 1840, 1000, 1852), 6, fill=(43, 44, 118, 40) if LIGHT else (255, 255, 255, 60))
     d.rounded_rectangle((1000 - 920 * min(1, now / DUR), 1840, 1000, 1852), 6, fill=hexrgb(C["accent"]) + (255,))
-    put_static(bg, "logo", 540, 1730, max_w=300)
+    if LIGHT: stripe(bg, VH - 12, 12)
+    else: put_static(bg, "logo", 540, 1730, max_w=300)
     return bg
 
 
@@ -504,7 +608,7 @@ def _shot(html, out, w, h, name):
 def thumbnail(out):
     """YouTube thumbnail 1280x720. With a "cover" in the spec: the question + a 3-item value infographic (Carmel, 06.12/08.12)."""
     st = SPEC.get("thumb_state") or S["demo"][len(S["demo"]) // 2]["state"]
-    it = S["intro"]; logo = (BRAND_DIR / BRAND.get("logo_on_dark", BRAND["logo"])).as_uri()
+    it = S["intro"]; logo = (BRAND_DIR / LOGO_FILE).as_uri()
     shot = (STATES / (st + '.png')).as_uri()
     head = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -514,7 +618,25 @@ em{{font-style:normal;color:{C['highlight']}}} b{{color:{C['accent']}}}
 bdi{{unicode-bidi:isolate;direction:ltr}}
 .lg img{{display:block;filter:drop-shadow(0 8px 20px rgba(0,0,0,.35))}}
 """
-    if COVER:
+    if COVER and LIGHT:   # light Carmel thumbnail: colour logo at the top, the question, the 3 values (Tzafnat 14.12)
+        INK, EM, MK = LT.get("ink", "#2B2C76"), LT.get("em", "#066758"), LT.get("marker", "#FFDE17")
+        cols = LT.get("stripe") or [INK, C["accent"], EM, MK]
+        vals = "".join(f'<div class="v"><div class="i">{ic}</div><p>{t}</p></div>' for ic, t in COVER["value"][:3])
+        html = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;
+background:radial-gradient(circle at 15% 85%,rgba(141,198,63,.28),transparent 45%),radial-gradient(circle at 90% 10%,rgba(43,44,118,.10),transparent 45%),{LT.get('bg_base', '#F7F9F4')}}}
+bdi{{unicode-bidi:isolate;direction:ltr}}
+.lg{{position:absolute;right:56px;top:36px}} .lg img{{height:120px;display:block}}
+.q{{position:absolute;right:60px;top:180px;width:1160px;font-size:76px;font-weight:900;color:{INK};line-height:1.1}}
+.q em,.q b{{color:{INK};background:linear-gradient(transparent 58%,{MK} 58%,{MK} 92%,transparent 92%);padding:0 6px;font-style:normal}}
+.vs{{position:absolute;right:60px;bottom:58px;display:flex;gap:22px}}
+.v{{width:250px;background:#fff;border-radius:24px;padding:16px 14px;text-align:center;border:3px solid #E4E9DD;border-top:10px solid {C['accent']};box-shadow:0 12px 30px rgba(43,44,118,.16)}}
+.v .i{{font-size:54px;line-height:1}} .v p{{font-size:29px;font-weight:800;color:{INK};margin-top:8px;line-height:1.15}}
+.st{{position:absolute;left:0;right:0;bottom:0;height:14px;display:flex}} .st i{{flex:1}}
+</style></head><body><div class="lg"><img src="{logo}"></div><div class="q">{COVER['q']}</div><div class="vs">{vals}</div>
+<div class="st">{"".join(f'<i style="background:{cols[k % len(cols)]}"></i>' for k in range(8))}</div></body></html>"""
+    elif COVER:
         vals = "".join(f'<div class="v"><div class="i">{ic}</div><p>{t}</p></div>' for ic, t in COVER["value"][:3])
         html = head + f"""body{{width:1280px;height:720px}}
 .q{{position:absolute;right:60px;top:60px;width:1160px;font-size:78px;font-weight:900;color:#fff;line-height:1.08;text-shadow:0 8px 26px rgba(0,0,0,.45)}}
@@ -543,6 +665,18 @@ def site_cover(out):
     if not waves: return
     st = SPEC.get("thumb_state") or S["demo"][len(S["demo"]) // 2]["state"]
     title = SPEC.get("site_title") or re.sub("<[^>]+>", "", S["intro"]["name"])
+    if LIGHT:   # light: the screen faded into the light background, navy title (Tzafnat 14.12: lighter background)
+        INK = LT.get("ink", "#2B2C76"); BGL = LT.get("bg_base", "#F7F9F4")
+        html = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1024px;height:1024px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;background:{BGL}}}
+.bg{{position:absolute;inset:0;background:url('{(STATES / (st + '.png')).as_uri()}') center/cover;filter:blur(3px);opacity:.35}}
+.tint{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,249,244,.35),{BGL} 72%)}}
+.w{{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:520px}}
+h1{{position:absolute;right:70px;left:70px;bottom:110px;font-size:92px;font-weight:900;color:{INK};line-height:1.1;text-align:center}}
+bdi{{unicode-bidi:isolate;direction:ltr}}
+</style></head><body><div class="bg"></div><div class="tint"></div><img class="w" src="{(BRAND_DIR / waves).as_uri()}"><h1>{title}</h1></body></html>"""
+        _shot(html, out, 1024, 1024, "site_cover.html"); print("site cover", out); return
     html = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1024px;height:1024px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;background:{C['bg_dark']}}}
@@ -571,6 +705,7 @@ def build():
     thumbnail(BASE / SPEC.get("thumb", "thumb.png"))
     site_cover(BASE / SPEC.get("site_cover", "site_cover.png"))
     write_chapters(BASE / SPEC.get("chapters", "chapters.json"))
+    write_srt(BASE / SPEC.get("captions_file", "captions.srt"))
     wav = WORK / "music.wav"; music(wav, DUR + 0.5)
     out = BASE / SPEC.get("out", "video.mp4"); vout = BASE / SPEC.get("out_vertical", "video_vertical.mp4")
     enc, venc = encoder(out, W, H, wav), encoder(vout, VW, VH, wav)

@@ -19,7 +19,7 @@ Follow `profile.content`. For type "microsoft-news":
 For type "weekly-mix" (Carmel): today's entry in `content.days` (sun..thu) gives the kind, the series label (spec/data "series_label") and the music style (spec "music": {"style": ...}).
 - Topic: per `content.topic_rotation` from `content.topics` (the CHANNELS.md category check applies only while a Carmel target is enabled).
 - kind "news": as in microsoft-news above, for the topic. kinds "tip", "mistake", "adoption", "prompt": a practical item from the official docs/support pages of the topic (`content.sources`), something an end user can do tomorrow; "mistake" = a common mistake + the fix, shown as before/after; "prompt" = a ready prompt/automation/skill idea shown working. Never invent features, shortcuts or field stories (`content.field_story`). Use the English UI names.
-- Record "kind" and "topic" in the draft and in posts.json.
+- Record "kind", "topic" and "domain" (the business area of the example, style file – never one of the last 3 posts' domains) in the draft and in posts.json.
 Other content types are defined in their profile's own files.
 
 ## 3. Post text
@@ -28,15 +28,15 @@ Per the style file. Leave the YouTube links as {{VIDEO}} and {{SHORT}} (filled a
 ## 4. Screens + spec
 Work folder: `<repo>/work/day` (inside the repo so the examples' relative engine path works; `work/` is git-ignored). Copy examples/states_day.py, spec.json, data.json and adapt:
 - states_day.py: 4–6 recreated screens with FICTITIOUS data (engine/apps.py helpers: excel, copilot_app, powerbi, generic_app). Fix its engine path to `<repo>/engine` if needed. Run it.
-- spec.json: per the style file; "program", "series_no" (= posts.json entries + 1), "date" (both internal only: Carmel shows no series tag – brand.json "series_tag": false, Guy 12.12.2026; never add a series number to the graphic, video, post text or YouTube title); a "point" for every demo step; "cover" (the question + 3 values) when the style file asks for it; "series_label"; "music"; "course" (the matched course or category page, see "Course link").
+- spec.json: per the style file; "chapter_titles" with a content-specific title for every section (style file, "תוכן עניינים" – the engine stops on a missing or generic title); "program", "series_no" (= posts.json entries + 1), "date" (both internal only: Carmel shows no series tag – brand.json "series_tag": false, Guy 12.12.2026; never add a series number to the graphic, video, post text or YouTube title); a "point" for every demo step; "cover" (the question + 3 values) when the style file asks for it; "series_label"; "music"; "course" (the matched course or category page, see "Course link").
 
 ## 5. Narration
 Per NARRATION.md: voice/lines.json, record each line, download, transcribe, then `python3 <repo>/engine/narration.py spec.json`. Read every CHECK line; re-record only a mispronounced line. Use the pronunciation dictionary.
 
 ## 6. Video, thumbnail, graphic
-- Stills first: `python3 <repo>/engine/video_engine.py spec.json --still T` for T = 3, 20, 35, 50, 65, 78 – open each still_*.png and still_v_*.png with Read; fix cut / overlapping / wrong-direction text and any WARNING.
-- Full render: `python3 <repo>/engine/video_engine.py spec.json` (long timeout) → video.mp4, video_vertical.mp4, thumb.png, site_cover.png (when the brand has logo_waves), chapters.json. Open thumb.png and site_cover.png with Read. Both durations 60–100 s (ffprobe); look at a contact sheet of each.
-- Graphic: data.json per the style file, `python3 <repo>/post/render.py data.json post.png` (+ post_2.png … for a carousel). Open with Read and fix until clean.
+- Stills first: `python3 <repo>/engine/video_engine.py spec.json --still T` for T = 3, 20, 35, 50, 65, 78 – open each still_*.png and still_v_*.png with Read; fix cut / overlapping / wrong-direction text and any WARNING. Check also: light background, the colour logo at the top and nothing covering it, no captions inside the picture.
+- Full render: `python3 <repo>/engine/video_engine.py spec.json` (long timeout) → video.mp4, video_vertical.mp4, thumb.png, site_cover.png (when the brand has logo_waves), chapters.json, captions.srt. Open captions.srt and check: every product name spelled exactly (Power Apps, SharePoint ...), no invented words, English words on their own line, nothing like "[מוזיקה]". Open thumb.png and site_cover.png with Read. Both durations 60–100 s (ffprobe); look at a contact sheet of each.
+- Graphic: data.json per the style file (the headline is the video's question and ends with "?"), `python3 <repo>/post/render.py data.json post.png` (+ post_2.png … for a carousel). Open with Read and fix until clean.
 
 ## 7. Social video (for Facebook / LinkedIn)
 `bash <repo>/tools/social_video.sh post.png video.mp4 social.mp4` – 2.5 s of the graphic, then the square video, 720x900, ≤ 3,700,000 bytes (the artifact read tool returns ≤ 4 MB and Chrome file_upload takes ≤ 3.8 MB). The script checks size and duration and exits non-zero on failure = failed step.
@@ -44,8 +44,8 @@ Per NARRATION.md: voice/lines.json, record each line, download, transcribe, then
 ## 8. Save the draft on the posts page
 publish_files (patch), label "draft YYYY-MM-DD" (videos in a second call if one call is too large):
 - posts/YYYY-MM-DD.png (+ _2.png … for a carousel)
-- videos/YYYY-MM-DD.mp4, videos/YYYY-MM-DD_v.mp4, videos/YYYY-MM-DD_thumb.png, videos/YYYY-MM-DD_social.mp4, videos/YYYY-MM-DD_site.png (site_cover.png, when made)
-- drafts/YYYY-MM-DD.json: {"date","profile","program","series_no","title","item","text" (with {{VIDEO}}/{{SHORT}}),"images":[...],"sources":[{"title","url"}],"course":{"name","url","matched"},"kind","topic","chapters":[...from chapters.json],"yt_title","yt_desc" (per the style file's YouTube description format, TOC from chapters),"status": "pending" (live) or "test" (test),"created":"<ISO time>","history":[]}
+- videos/YYYY-MM-DD.mp4, videos/YYYY-MM-DD_v.mp4, videos/YYYY-MM-DD_thumb.png, videos/YYYY-MM-DD_social.mp4, videos/YYYY-MM-DD_site.png (site_cover.png, when made), videos/YYYY-MM-DD_captions.srt (captions.srt – required)
+- drafts/YYYY-MM-DD.json: {"date","profile","program","series_no","title","item","text" (with {{VIDEO}}/{{SHORT}}),"images":[...],"sources":[{"title","url"}],"course":{"name","url","matched"},"kind","topic","domain","chapters":[...from chapters.json],"yt_title","yt_desc" (per the style file's YouTube description format, TOC from chapters),"status": "pending" (live) or "test" (test),"created":"<ISO time>","history":[]}
 Then list_files and check every file is there with the right size.
 
 ## 9. Preview page (private artifact) + notice

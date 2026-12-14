@@ -31,7 +31,16 @@ ICON = PT.get("icon", "💡"); COURSE = d.get("course") or ({"name": PT["course"
 SLABEL = d.get("series_label", "חידוש יומי")
 TAG = BRAND.get("series_tag", True)   # Carmel: false – no "טיפ יומי #N · ..." tag (Tzafnat 06.12/08.12, Guy 12.12.2026)
 series = (f'{SLABEL} #{d["series_no"]}' if d.get("series_no") else SLABEL) + (f' · {d["date"]}' if d.get("date") else "")
-LOGO = (BRAND_DIR / BRAND.get("logo_png", "logo.png")).as_uri(); CHAR = (BRAND_DIR / BRAND.get("character", "character.png")).as_uri()
+LIGHT = BRAND.get("theme") == "light"; LT = BRAND.get("light", {})   # Carmel 14.12: light background, colour logo at the top (Tzafnat 14.12 items 10, 11)
+LOGO = (BRAND_DIR / (BRAND.get("logo_top") if LIGHT and BRAND.get("logo_top") else BRAND.get("logo_png", "logo.png"))).as_uri()
+import re as _re
+def _character():
+    chars = BRAND.get("characters") or [BRAND.get("character", "character.png")]
+    m = _re.match(r"(\d+)\.(\d+)\.(\d+)", d.get("date", "")); k = (int(m.group(1)) + 31 * int(m.group(2))) if m else 0
+    return BRAND_DIR / chars[k % len(chars)]
+CHAR = _character().as_uri()
+if BRAND.get("headline_question") and not _re.sub("<[^>]+>", "", d["headline"]).strip().endswith("?"):
+    raise SystemExit("headline must be the question of the post, ending with '?' (Tzafnat 14.12 item 9) – use the video's cover question")
 
 CSS = f"""{FONT_FACE}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -61,6 +70,29 @@ h1 em,.b em{{font-style:normal;color:{C['accent']}}} h1 b{{color:{C['highlight']
 .num{{position:absolute;left:60px;top:52px;font-size:30px;font-weight:800;background:rgba(255,255,255,.14);border-radius:30px;padding:6px 20px}}
 bdi{{unicode-bidi:isolate;direction:ltr}}
 """
+if LIGHT:
+    INK, SOFT, EM, MK = LT.get("ink", "#2B2C76"), LT.get("ink_soft", "#3A4A5A"), LT.get("em", "#066758"), LT.get("marker", "#FFDE17")
+    STRIPE = LT.get("stripe") or [INK, C["accent"], EM, MK]
+    CSS += f"""
+body{{color:{INK};background:radial-gradient(circle at 10% 75%,rgba(141,198,63,.26) 0,transparent 50%),radial-gradient(circle at 95% 30%,rgba(43,44,118,.09) 0,transparent 50%),{LT.get('bg_base', '#F7F9F4')}}}
+.wrap{{padding:36px 60px 0}}
+.top{{display:flex;align-items:center;justify-content:space-between}}
+.top img.lg{{height:140px;display:block}}
+.tile{{width:84px;height:84px;font-size:48px;border:4px solid #fff;box-shadow:0 10px 24px rgba(43,44,118,.18)}}
+.kicker{{color:{EM};margin-top:14px}}
+h1{{font-size:68px;color:{INK}}}
+h1 em,.b em{{color:{EM}}} h1 b{{color:{INK};background:linear-gradient(transparent 58%,{MK} 58%,{MK} 92%,transparent 92%);padding:0 6px}}
+.sub{{color:{SOFT};font-size:32px}}
+.shot{{margin-top:22px;height:420px;border:5px solid #fff;box-shadow:0 18px 40px rgba(43,44,118,.22)}}
+.b span{{color:{SOFT}}}
+.b .ck{{color:#fff;background:{EM}}}
+.cav{{background:#fff;color:{INK};border:2px solid #E4E9DD;border-right:8px solid {MK}}}
+.foot{{background:{INK};color:#fff;height:104px;bottom:12px}}
+.foot .cta span{{color:{C['accent']}}}
+.stripe{{position:absolute;left:0;right:0;bottom:0;height:12px;display:flex}} .stripe i{{flex:1}}
+.char{{bottom:80px;filter:drop-shadow(0 10px 20px rgba(43,44,118,.25))}}
+.num{{background:rgba(43,44,118,.10);color:{INK}}}
+"""
 
 
 def shot(src, focus, play):
@@ -72,6 +104,9 @@ def shot(src, focus, play):
 
 def foot():
     cta = f'🎓 {COURSE["name"]}<span>{COURSE["url"].replace("https://", "").rstrip("/")}</span>' if COURSE else BRAND.get("post_cta_fallback", "")
+    if LIGHT:   # the logo is at the top; the footer carries the course, then the four Carmel colours
+        st = "".join(f'<i style="background:{STRIPE[k % len(STRIPE)]}"></i>' for k in range(8))
+        return f'<div class="foot" style="padding-left:330px"><div class="cta">{cta}</div></div><div class="stripe">{st}</div><img class="char" src="{CHAR}">'
     return f'<div class="foot"><img class="lg" src="{LOGO}"><div class="cta">{cta}</div></div><img class="char" src="{CHAR}">'
 
 
@@ -93,7 +128,8 @@ def shoot(html, path):
 
 items = d.get("bullets") or [[c["title"], c["line"]] for c in d.get("cards", [])]
 slides = d.get("slides") or []
-head = (f'<div class="top"><div class="series">{ICON} {series}</div><div class="tile">{ICON}</div></div>' if TAG
+head = (f'<div class="top"><img class="lg" src="{LOGO}"><div class="tile">{ICON}</div></div>' if LIGHT
+        else f'<div class="top"><div class="series">{ICON} {series}</div><div class="tile">{ICON}</div></div>' if TAG
         else f'<div class="top" style="justify-content:flex-end"><div class="tile">{ICON}</div></div>')
 cover = (f'<div class="wrap">{head}<div class="kicker">{d.get("kicker", "")}</div><h1>{d["headline"]}</h1>'
          + (f'<div class="sub">{d["subtitle"]}</div>' if d.get("subtitle") else "")
