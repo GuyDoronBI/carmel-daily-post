@@ -37,7 +37,7 @@ Switching to live is done only after Guy approves it.
 - `email` – the daily email to Tzafnat and Eyal (PUBLISH_YOUTUBE.md section 5). Independent of `publish`.
 A profile without `carmel_switches` has neither (both false). Change a switch only on Guy's instruction.
 `profile.guy_switches.publish` (Guy, 15.12.2026) – master switch for Guy's own channels (his YouTube channel, Facebook profile, LinkedIn profile). While it is false, treat every `guy_*` target as disabled, whatever its own `enabled` says. A profile without `guy_switches`: the `enabled` values decide alone.
-State since 15.12.2026: Carmel `publish` = true, Carmel `email` = true, Guy `publish` = false. **No backfill**: posts dated before 2026-12-15 are never published on a Carmel account.
+State since 15.12.2026, 12:24 (Guy): Carmel `publish` = FALSE (the 15.12 post went live at 12:00 and was removed the same day at Tzafnat's request), Carmel `email` = true, Guy `publish` = false. So nothing is published anywhere: PUBLISH_YOUTUBE.md section 0A applies, and no email goes to Tzafnat and Eyal. Only profile.json decides; this line is a note. **No backfill**: when a switch is opened again, publishing starts with that day's post; posts from days when the switch was closed, and any post dated 2026-12-15 or earlier, are never published on a Carmel account.
 Everything on Carmel's accounts is published by the 12:00 cloud run (PUBLISH_YOUTUBE.md), never by the hourly social task, and the email to Tzafnat and Eyal goes out only after all of them are published.
 
 ## 7b. Manual run (Guy, 12.12.2026)

@@ -10,6 +10,9 @@ read_file drafts/<YYYY-MM-DD>.json on the posts page:
 - "publishing", "published", "cancelled", "test" → do nothing (one short Hebrew line).
 - "pending" → set status "publishing" (publish_files patch, drafts/<date>.json only) before anything else.
 
+## 0A. Both publish switches closed? (Guy, 15.12.2026)
+Check this BEFORE setting the status in section 0. If no YouTube target is enabled after applying the switches (COMMON.md 7a: `carmel_switches.publish` and `guy_switches.publish` both false) → publish NOTHING: no YouTube upload, no OneDrive copies, no website, no social post, no posts.json entry, and NO email to Tzafnat and Eyal (even though `carmel_switches.email` is true – that email is only about a published post). A "pending" draft gets the status "cancelled" with a history note "מתגי הפרסום סגורים". This is not a failure: no "תקלה בסוכן" email. Push Guy one line: "הפוסט של היום לא פורסם, כי הפרסום אצל כרמל ואצלך כבוי." and stop. (In a manual run: report the same in its closing email.)
+
 ## 1. Public file URLs
 list_files → live version V. URLs: https://<posts page slug>.frame.claudeusercontent.com/_f/V/<path> for videos/<date>.mp4, videos/<date>_v.mp4, videos/<date>_thumb.png, posts/<date>.png.
 
@@ -24,7 +27,7 @@ f. Language (Carmel 14.12): for A and for B – youtube_make_api_get_request GET
 g. Hebrew captions (Tzafnat 14.12 items 3–7: YouTube's automatic captions mixed Hebrew and English, invented words and showed "[מוזיקה]"): read videos/<date>_captions.srt from the posts page and upload it to A and to B: youtube_make_api_mutating_request POST https://www.googleapis.com/upload/youtube/v3/captions with querystring {"part":"snippet","uploadType":"multipart"}, header Content-Type "multipart/related; boundary=XXCAPXX", body:
    --XXCAPXX / Content-Type: application/json; charset=UTF-8 / (empty line) / {"snippet":{"videoId":"<id>","language":"iw","name":"עברית","isDraft":false}} / --XXCAPXX / Content-Type: application/octet-stream / (empty line) / <the whole srt text> / --XXCAPXX--   (each "/" = a new line). Checked 14.12.2026: the endpoint accepts this format.
    Success = HTTP 200 with a caption id; put "captions":{"A": id, "B": id} in the draft. Retry once. Still failing, or the srt file is missing → failed step: do NOT send the email to Tzafnat and Eyal (section 5); push + failure email to Guy: "הסרטונים עלו ליוטיוב בלי כתוביות – מה לעשות?". The captions stay off unless the viewer presses CC.
-Links per target: VIDEO = https://www.youtube.com/watch?v=A, SHORT = https://www.youtube.com/shorts/B. The links that go into the post text come from the first ENABLED target in the list (carmel_channel since 15.12.2026). Retry a failed call once; still failing = failed step.
+Links per target: VIDEO = https://www.youtube.com/watch?v=A, SHORT = https://www.youtube.com/shorts/B. The links that go into the post text come from the first ENABLED target in the list (carmel_channel while the Carmel switch is open). Retry a failed call once; still failing = failed step.
 
 ## 3. OneDrive copies (Zapier OneDriveCLIAPI)
 Folder `private.profiles.<profile>.onedrive_folder` (onedrive_find_folder). onedrive_upload_file each video from its URL: "<date> - <program> - <item> (ריבועי).mp4" and "(אנכי).mp4". onedrive_create_sharing_link for each: type "view", scope "anonymous".
