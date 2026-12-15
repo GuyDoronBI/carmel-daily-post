@@ -31,6 +31,8 @@ ICON = PT.get("icon", "💡"); COURSE = d.get("course") or ({"name": PT["course"
 SLABEL = d.get("series_label", "חידוש יומי")
 TAG = BRAND.get("series_tag", True)   # Carmel: false – no "טיפ יומי #N · ..." tag (Tzafnat 06.12/08.12, Guy 12.12.2026)
 series = (f'{SLABEL} #{d["series_no"]}' if d.get("series_no") else SLABEL) + (f' · {d["date"]}' if d.get("date") else "")
+SHOW_ICON = BRAND.get("graphic_icon", True)       # Carmel: false – no program icon tile at the top left (Tzafnat 14.12.2026, Guy 15.12.2026)
+SHOW_URL = BRAND.get("graphic_url", True)         # Carmel: false – no web address on the graphic, a picture is not clickable (Tzafnat 14.12.2026, Guy 15.12.2026)
 LIGHT = BRAND.get("theme") == "light"; LT = BRAND.get("light", {})   # Carmel 14.12: light background, colour logo at the top (Tzafnat 14.12 items 10, 11)
 LOGO = (BRAND_DIR / (BRAND.get("logo_top") if LIGHT and BRAND.get("logo_top") else BRAND.get("logo_png", "logo.png"))).as_uri()
 import re as _re
@@ -41,6 +43,11 @@ def _character():
 CHAR = _character().as_uri()
 if BRAND.get("headline_question") and not _re.sub("<[^>]+>", "", d["headline"]).strip().endswith("?"):
     raise SystemExit("headline must be the question of the post, ending with '?' (Tzafnat 14.12 item 9) – use the video's cover question")
+
+if not SHOW_URL:
+    _seen = json.dumps([d.get(k) for k in ("kicker", "headline", "subtitle", "bullets", "cards", "caveat")] + [[x.get("title"), x.get("line"), x.get("bullets")] for x in d.get("slides") or []], ensure_ascii=False)
+    if _re.search(r"https?://|www\.|ctraining\.co\.il", _seen):
+        raise SystemExit("no web address on the graphic (Tzafnat 14.12.2026, Guy 15.12.2026) – links go in the post text only")
 
 CSS = f"""{FONT_FACE}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -104,6 +111,7 @@ def shot(src, focus, play):
 
 def foot():
     cta = f'🎓 {COURSE["name"]}<span>{COURSE["url"].replace("https://", "").rstrip("/")}</span>' if COURSE else BRAND.get("post_cta_fallback", "")
+    if not SHOW_URL: cta = _re.sub(r"<span>.*?</span>", "", cta)   # the course name stays, the address goes; the link itself is in the post text
     if LIGHT:   # the logo is at the top; the footer carries the course, then the four Carmel colours
         st = "".join(f'<i style="background:{STRIPE[k % len(STRIPE)]}"></i>' for k in range(8))
         return f'<div class="foot" style="padding-left:330px"><div class="cta">{cta}</div></div><div class="stripe">{st}</div><img class="char" src="{CHAR}">'
@@ -128,9 +136,10 @@ def shoot(html, path):
 
 items = d.get("bullets") or [[c["title"], c["line"]] for c in d.get("cards", [])]
 slides = d.get("slides") or []
-head = (f'<div class="top"><img class="lg" src="{LOGO}"><div class="tile">{ICON}</div></div>' if LIGHT
-        else f'<div class="top"><div class="series">{ICON} {series}</div><div class="tile">{ICON}</div></div>' if TAG
-        else f'<div class="top" style="justify-content:flex-end"><div class="tile">{ICON}</div></div>')
+TILE = f'<div class="tile">{ICON}</div>' if SHOW_ICON else ""
+head = (f'<div class="top"><img class="lg" src="{LOGO}">{TILE}</div>' if LIGHT
+        else f'<div class="top"><div class="series">{ICON} {series}</div>{TILE}</div>' if TAG
+        else f'<div class="top" style="justify-content:flex-end">{TILE}</div>')
 cover = (f'<div class="wrap">{head}<div class="kicker">{d.get("kicker", "")}</div><h1>{d["headline"]}</h1>'
          + (f'<div class="sub">{d["subtitle"]}</div>' if d.get("subtitle") else "")
          + shot(d.get("screenshot"), d.get("focus"), d.get("video"))
