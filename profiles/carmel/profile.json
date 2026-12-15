@@ -96,21 +96,25 @@
   "carmel_switches": {
     "_הסבר": "שני מתגים לכרמל (גיא, 12.12.2026). email = מייל יומי לצפנת ולאייל על כל פוסט שמתפרסם, עם קישורי הורדה לשני הסרטונים מ-OneDrive. publish = פרסום בחשבונות של כרמל (יוטיוב, פייסבוק, לינקדאין, אתר). כש-publish=false לא מפרסמים באף חשבון של כרמל, גם אם יעד כלשהו של כרמל למטה מסומן enabled. משנים מתג רק לפי הוראה של גיא.",
     "email": true,
+    "publish": true
+  },
+  "guy_switches": {
+    "_הסבר": "המתג של גיא (גיא, 15.12.2026). publish = פרסום בערוצים האישיים של גיא (ערוץ היוטיוב, פרופיל הפייסבוק, פרופיל הלינקדאין). כש-publish=false לא מפרסמים באף ערוץ של גיא, גם אם יעד guy_* מסומן enabled. משנים רק לפי הוראה של גיא, ויחד עם ה-enabled של יעדי guy_*.",
     "publish": false
   },
   "publish": {
-    "_הסבר": "רשימת יעדי הפרסום. enabled=false = לא מפרסמים שם. יעד של כרמל (carmel_*) פעיל רק אם גם carmel_switches.publish=true. ההגדרות הנוכחיות (גיא, 12.12.2026): פרסום רק בערוצים של גיא, שום דבר בחשבונות כרמל עד הוראה חדשה; מייל לצפנת ולאייל פעיל.",
+    "_הסבר": "רשימת יעדי הפרסום. enabled=false = לא מפרסמים שם. יעד של כרמל (carmel_*) פעיל רק אם גם carmel_switches.publish=true, ויעד של גיא (guy_*) רק אם גם guy_switches.publish=true. ההגדרות הנוכחיות (גיא, 15.12.2026): פרסום בחשבונות כרמל בלבד, החל מהפוסט של 15.12.2026; שום דבר בערוצים של גיא; מייל לצפנת ולאייל אחרי הפרסום.",
     "youtube": [
       {
         "target": "guy_channel",
-        "enabled": true,
+        "enabled": false,
         "privacy": "unlisted",
         "playlist_key": "guy_playlist",
         "description_format": "STYLE.md youtube section"
       },
       {
         "target": "carmel_channel",
-        "enabled": false,
+        "enabled": true,
         "privacy": "public",
         "playlist_from": "CHANNELS.md",
         "description_format": "CHANNELS.md youtube description"
@@ -120,24 +124,24 @@
     "social": [
       {
         "target": "guy_facebook_profile",
-        "enabled": true,
+        "enabled": false,
         "procedure": "procedures/PUBLISH_SOCIAL.md#facebook-profile"
       },
       {
         "target": "guy_linkedin_profile",
-        "enabled": true,
+        "enabled": false,
         "procedure": "procedures/PUBLISH_SOCIAL.md#linkedin-profile"
       },
       {
         "target": "carmel_facebook_page",
-        "enabled": false,
+        "enabled": true,
         "procedure": "procedures/PUBLISH_SOCIAL.md#facebook-page",
         "format": "post_with_video_link",
         "via": "zapier"
       },
       {
         "target": "carmel_linkedin_company",
-        "enabled": false,
+        "enabled": true,
         "procedure": "procedures/PUBLISH_SOCIAL.md#linkedin-company",
         "format": "post_with_video_link",
         "via": "zapier"
@@ -145,7 +149,7 @@
     ],
     "website": {
       "target": "carmel_website",
-      "enabled": false,
+      "enabled": true,
       "procedure": "CHANNELS.md website"
     },
     "google_business": {
@@ -158,5 +162,5 @@
   "exclusive_with": [
     "guy"
   ],
-  "_exclusive_with": "כשהפרסום בחשבונות כרמל יופעל: מה שמתפרסם אצל כרמל לא מתפרסם בשגרה של גיא (בקשה של כרמל). כרגע, כשהשגרה מפרסמת רק בערוצים של גיא, אין התנגשות."
+  "_exclusive_with": "כשהפרסום בחשבונות כרמל יופעל: מה שמתפרסם אצל כרמל לא מתפרסם בשגרה של גיא (בקשה של כרמל). מ-15.12.2026 השגרה מפרסמת רק אצל כרמל."
 }

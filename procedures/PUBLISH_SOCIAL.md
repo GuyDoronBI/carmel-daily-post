@@ -4,6 +4,11 @@ Deliverable: each waiting post (section 0) published as a VIDEO post on EVERY en
 Read first: COMMON.md. If profile "mode" is "test": do nothing; final reply "מצב ניסיון – לא פורסם כלום." and stop.
 This procedure never uploads or changes anything on YouTube and never builds a video. It uses no folder on Guy's computer.
 
+## Which targets belong here (Guy, 15.12.2026)
+Only the targets that go through Chrome on Guy's computer: `guy_facebook_profile` and `guy_linkedin_profile`, and only while `profile.guy_switches.publish` is true and the target is enabled. Below, "every enabled social target" means these two only.
+Neither is enabled (the state since 15.12.2026) → finish quietly right away: no push, no email, no Chrome, also with `MANUAL KEY`.
+Carmel's Facebook page and LinkedIn company page are NEVER published from this task: the 12:00 run publishes them (PUBLISH_YOUTUBE.md section 3A). The sections facebook-page and linkedin-company below are background only.
+
 ## Manual run
 If this run's firing text contains `MANUAL KEY: <KEY>` (sent by the manual run, MANUAL_RUN.md), the post to publish is the one with that KEY. Everything else below applies as written (it is one attempt of the retry loop).
 
@@ -46,7 +51,6 @@ Carmel's Facebook page (Zapier, cloud – needs no computer and no Chrome readin
 ## linkedin-company
 Carmel's LinkedIn company page (Zapier, cloud – needs no computer). Same decision and same post as facebook-page: Zapier LinkedInCLIAPI linkedin_create_company_update, company_id = the Carmel page, comment = the post text exactly as in posts.json (video link at the end, before the hashtags; no first comment) (escape LinkedIn reserved characters such as parentheses), image = posts/<date>.png public URL with image_type "post_media". Duplicate guard as above. Verify, mark in the state file.
 
-Targets that run in the cloud (facebook-page, linkedin-company) do not wait for Chrome readiness: if they are the only enabled targets, skip section 2.
 
 ## 3. Updating the state file
 The Drive connector cannot change file content. Write the updated JSON (keep all keys, add the post's key under the target's network) to <working folder>/state/<state file name> (exact same name). In the Chrome tab: https://drive.google.com/drive/my-drive → the file's row → ⋮ → "File information" → "Manage versions". Before "Upload new version", patch the page with javascript the same way (file input .click/dispatchEvent intercepted, aria-label "claude-file-input"), trigger the button with synthetic pointerdown/mousedown/pointerup/mouseup/click, find the input, file_upload the JSON. Verify with download_file_content. If this fails after posts were published: the posts stay; push + failure email ("פורסם, אבל קובץ המצב לא עודכן – מה לעשות?").
