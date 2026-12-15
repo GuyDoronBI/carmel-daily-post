@@ -198,8 +198,8 @@ for j, (ic, h, p) in enumerate(ex["cards"][:3]):
     SP[f"e{j}"] = card(ic, h, p); items.append((f"e{j}", b + 1 + step * j, b + L, 540, ([320, 575, 830] if LIGHT else [280, 540, 800])[j], "right"))
 SCENES.append((b, b + L, "text", items)); SECTIONS.append(("example", b, b + L, [it_[1] for it_ in items])); say("ex", b + 1); b += L
 wa = S["warn"]; SP["w0"] = '<div class="mid">⚠️ חשוב לדעת</div>'; L = need("warn", 22)
-items = [("w0", b, b + L, 540, 185 if LIGHT else 130)]
-wc = wa["cards"][:3]; ys = ({1: [480], 2: [400, 670], 3: [360, 565, 770]} if LIGHT else {1: [450], 2: [370, 640], 3: [320, 530, 740]})[len(wc)]
+items = [("w0", b, b + L, 540, 245 if LIGHT else 130)]
+wc = wa["cards"][:3]; ys = ({1: [500], 2: [430, 690], 3: [400, 600, 800]} if LIGHT else {1: [450], 2: [370, 640], 3: [320, 530, 740]})[len(wc)]
 wstep = max(4, (L - 10) // 3)
 for j, (ic, h, p) in enumerate(wc):
     SP[f"w{j + 1}"] = card(ic, h, p, True); items.append((f"w{j + 1}", b + 3 + wstep * j, b + L, 540, ys[j], "right"))
@@ -452,7 +452,8 @@ def view(src, cx, cy, zoom, w, h):
     return src.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((w, h), Image.LANCZOS if vw > w else Image.BICUBIC)
 
 
-CARD = (40, 150, 1040, 860) if LIGHT else (40, 36, 1040, 820); CAP_Y = 945 if LIGHT else 900; SUB_Y = 1030   # light: room for the logo at the top
+CARD = (40, 195, 1040, 860) if LIGHT else (40, 36, 1040, 820); CAP_Y = 945 if LIGHT else 900; SUB_Y = 1030   # light: the demo window starts below the logo
+LOGO_ZONE = (330, 190)   # light theme, square video: the logo sits at the top left (170, 88, 290 wide); nothing else enters x < 330, y < 190 (Tzafnat 14.12 item 10, Guy 15.12.2026)
 CARD_MASK = Image.new("L", (W, H), 0); ImageDraw.Draw(CARD_MASK).rounded_rectangle(CARD, 30, fill=255)
 
 
@@ -505,6 +506,10 @@ def frame(BG, now):
             name, a, b_, cx, cy = sp[:5]; slide = sp[5] if len(sp) > 5 else None
             eh = 290 if LIGHT else 330
             mh = {"w1": 220, "w2": 220, "w3": 220, "e0": eh, "e1": eh, "e2": eh, "tile": 210, "char": 400, "series": 150}.get(name)
+            if LIGHT:   # keep every text clear of the logo: one that would reach it moves down
+                im = spr(name); sc = min(1.0, 980 / im.width, (mh / im.height) if mh else 1.0)
+                ink = im.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox() or (0, 0, im.width, im.height)   # the visible part, without padding and shadow
+                if cx + (ink[0] - im.width / 2) * sc < LOGO_ZONE[0]: cy = max(cy, LOGO_ZONE[1] + (im.height / 2 - ink[1]) * sc)
             put_sprite(canvas, name, cx, cy, bt(a), bt(b_), now, max_w=980, slide=slide, max_h=mh)
     elif kind == "screen":
         x0, y0, x1, y1 = CARD; w, h = x1 - x0, y1 - y0
