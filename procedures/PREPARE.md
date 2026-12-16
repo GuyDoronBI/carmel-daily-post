@@ -24,6 +24,7 @@ Other content types are defined in their profile's own files.
 
 ## 3. Post text
 Per the style file. Leave the YouTube links as {{VIDEO}} and {{SHORT}} (filled at publish time).
+**The line that opens the pain part must be new every day** (Tzafnat 15.12, Guy 16.12.2026; style file item 2). After writing the text, save it to a file and run `python3 <repo>/tools/check_opening.py <text file> <posts.json> <drafts/*.json of the last 14 days>` (read posts.json and those drafts from the posts page first; drafts count too, because an unpublished post is not in posts.json). Exit code 1 → rewrite the line it names and run again, until it prints OK. Apply the same rule to the narration and the on-screen text of the video.
 
 ## 4. Screens + spec
 Work folder: `<repo>/work/day` (inside the repo so the examples' relative engine path works; `work/` is git-ignored). Copy examples/states_day.py, spec.json, data.json and adapt:
