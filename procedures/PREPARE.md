@@ -57,7 +57,7 @@ e. Check: list_files on the new artifact shows the six files with the same sizes
 f. Save the link in the draft: drafts/<date>.json gets "preview":{"slug","url"} (publish_files patch on the posts page).
 g. Notice to Guy (push + email to `private.owner.notify_email`, subject "הפוסט היומי מוכן – DD.MM.YYYY"):
    live: "הפוסט של היום מוכן ויתפרסם אוטומטית ב-<publish time> – DD.MM: <program> – <item>. הדף לצפייה: <url>."
-   live, but no publish target is enabled after applying the switches (COMMON.md 7a; the state since 15.12.2026): subject "הפוסט היומי מוכן, לא יפורסם – DD.MM.YYYY", text: "הפוסט של היום מוכן לצפייה ולא יתפרסם, כי הפרסום כבוי – DD.MM: <program> – <item>. הדף לצפייה: <url>."
+   live, but no publish target is enabled after applying the switches (COMMON.md 7a, tools/switches.py): subject "הפוסט היומי מוכן, לא יפורסם – DD.MM.YYYY", text: "הפוסט של היום מוכן לצפייה ולא יתפרסם, כי הפרסום כבוי – DD.MM: <program> – <item>. הדף לצפייה: <url>."
    test: "ניסיון – הפוסט של היום הוכן במערכת החדשה ולא יתפרסם – DD.MM: <program> – <item>. הדף לצפייה: <url>."
    Push missing is not a failure if the email was sent; both failing is.
 h. Final reply: one Hebrew line with the preview link.

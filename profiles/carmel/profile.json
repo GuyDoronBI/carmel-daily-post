@@ -94,16 +94,17 @@
     "manual_run": "on demand from a chat (procedures/MANUAL_RUN.md, tasks/carmel/manual-run.md) – any day, all stages at once"
   },
   "carmel_switches": {
-    "_הסבר": "שני מתגים לכרמל (גיא, 12.12.2026). email = מייל יומי לצפנת ולאייל על כל פוסט שמתפרסם, עם קישורי הורדה לשני הסרטונים מ-OneDrive. publish = פרסום בחשבונות של כרמל (יוטיוב, פייסבוק, לינקדאין, אתר). כש-publish=false לא מפרסמים באף חשבון של כרמל, גם אם יעד כלשהו של כרמל למטה מסומן enabled. משנים מתג רק לפי הוראה של גיא.",
+    "_הסבר": "שני מתגים לכרמל (גיא, 12.12.2026). email = מייל יומי לצפנת ולאייל על כל פוסט שמתפרסם, עם קישורי הורדה לשני הסרטונים מ-OneDrive. publish = פרסום בחשבונות של כרמל (יוטיוב, פייסבוק, לינקדאין, אתר). כש-publish=false לא מפרסמים באף חשבון של כרמל, גם אם יעד כלשהו של כרמל למטה מסומן enabled. publish_from = תאריך שממנו הפרסום אצל כרמל נפתח לבד, גם כש-publish=false (tools/switches.py). גיא, 15.12.2026: הפרסום מתחיל בפוסט של יום שני 21.12.2026 וממשיך משם. כדי לסגור שוב: publish=false וגם publish_from=null. משנים מתג רק לפי הוראה של גיא.",
     "email": true,
-    "publish": false
+    "publish": false,
+    "publish_from": "2026-12-21"
   },
   "guy_switches": {
     "_הסבר": "המתג של גיא (גיא, 15.12.2026). publish = פרסום בערוצים האישיים של גיא (ערוץ היוטיוב, פרופיל הפייסבוק, פרופיל הלינקדאין). כש-publish=false לא מפרסמים באף ערוץ של גיא, גם אם יעד guy_* מסומן enabled. משנים רק לפי הוראה של גיא, ויחד עם ה-enabled של יעדי guy_*.",
     "publish": false
   },
   "publish": {
-    "_הסבר": "רשימת יעדי הפרסום. enabled=false = לא מפרסמים שם. יעד של כרמל (carmel_*) פעיל רק אם גם carmel_switches.publish=true, ויעד של גיא (guy_*) רק אם גם guy_switches.publish=true. ההגדרות הנוכחיות (גיא, 15.12.2026 אחר הצהריים): שני מתגי הפרסום סגורים – לא מתפרסם כלום, לא אצל כרמל ולא אצל גיא, ולא יוצא מייל לצפנת ולאייל (PUBLISH_YOUTUBE.md סעיף 0A). הפוסט של 15.12 עלה אצל כרמל ב-12:00 והוסר באותו יום לבקשת צפנת.",
+    "_הסבר": "רשימת יעדי הפרסום. enabled=false = לא מפרסמים שם. יעד של כרמל (carmel_*) פעיל רק אם גם המתג של כרמל פתוח (publish=true, או שהגיע התאריך publish_from), ויעד של גיא (guy_*) רק אם גם guy_switches.publish=true. ההגדרות הנוכחיות (גיא, 15.12.2026 בערב ו-16.12.2026): הפרסום אצל כרמל סגור עד יום ראשון 20.12.2026 כולל, ונפתח לבד בפוסט של יום שני 21.12.2026. עד אז לא מתפרסם כלום ולא יוצא מייל לצפנת ולאייל (PUBLISH_YOUTUBE.md סעיף 0A). הפרסום אצל גיא סגור.",
     "youtube": [
       {
         "target": "guy_channel",
@@ -135,15 +136,15 @@
       {
         "target": "carmel_facebook_page",
         "enabled": true,
-        "procedure": "procedures/PUBLISH_SOCIAL.md#facebook-page",
-        "format": "post_with_video_link",
+        "procedure": "procedures/PUBLISH_YOUTUBE.md section 3A step 4",
+        "format": "vertical_video_as_reel",
         "via": "zapier"
       },
       {
         "target": "carmel_linkedin_company",
         "enabled": true,
-        "procedure": "procedures/PUBLISH_SOCIAL.md#linkedin-company",
-        "format": "post_with_video_link",
+        "procedure": "procedures/PUBLISH_YOUTUBE.md section 3A step 5",
+        "format": "post_with_graphic_and_video_link_on_top",
         "via": "zapier"
       }
     ],
@@ -157,10 +158,10 @@
       "note": "מתוכנן להמשך; לא תנאי לפרסום (גיא ואייל, 11.12.2026)"
     },
     "_notify_carmel_by_email": "הוחלף ב-carmel_switches.email (12.12.2026).",
-    "_social_format": "בחשבונות כרמל: פוסט עם קישור לסרטון, בלי העלאת הסרטון עצמו (גיא, 11.12.2026) – הכלים לא תמיד מעלים סרטון בלי המחשב של גיא. בפרופילים של גיא: פוסט וידאו דרך כרום."
+    "_social_format": "דף הפייסבוק של כרמל: הסרטון האנכי עצמו, שהופך ל-Reel, עם כל טקסט הפוסט בתיאור. דף הלינקדאין של כרמל: פוסט עם הגרפיקה, והקישור לסרטון בתחילת הפוסט (גיא, 15.12.2026). בפרופילים של גיא: פוסט וידאו דרך כרום."
   },
   "exclusive_with": [
     "guy"
   ],
-  "_exclusive_with": "כשהפרסום בחשבונות כרמל יופעל: מה שמתפרסם אצל כרמל לא מתפרסם בשגרה של גיא (בקשה של כרמל). מ-15.12.2026 המתג של גיא סגור; גם המתג של כרמל סגור (גיא, 15.12.2026), עד הוראה חדשה."
+  "_exclusive_with": "כשהפרסום בחשבונות כרמל יופעל: מה שמתפרסם אצל כרמל לא מתפרסם בשגרה של גיא (בקשה של כרמל). מ-15.12.2026 המתג של גיא סגור; הפרסום אצל כרמל נפתח מ-21.12.2026 (גיא, 15.12.2026)."
 }
