@@ -1,4 +1,5 @@
-"""Films the guide in a browser for the "how to use this guide" video.  UNTESTED: written without a browser.
+"""Films the guide in a browser for the "how to use this guide" video.  Never run in a real browser yet: only a dry
+run with a fake browser (mock_playwright/, see README.md) has passed.
 
 Rewritten from scratch (the original film script was lost with engine_v2). It needs Playwright for Python and its
 Chromium:  pip install playwright && python3 -m playwright install chromium
@@ -109,6 +110,10 @@ def main():
                 page.goto(a.url.split("#")[0] + s["route"], wait_until="networkidle")
                 page.wait_for_timeout(600)
             d = scene_dur(s, sc.get("id", "how"), a.aud)
+            last = max([x.get("at", 0) for x in s.get("actions", [])] or [0])
+            if last + 1.0 > d:  # an action after the scene's end would be dropped silently
+                print(f"{s['id']}: actions run until {last}s, scene lengthened from {d:.2f}s to {last + 1.0:.2f}s")
+                d = last + 1.0
             n = film_scene(page, s, d, os.path.join(a.out, s["id"]))
             durs[s["id"]] = round(d, 3)
             print(f"{s['id']:6s} {d:5.2f}s {n} frames")

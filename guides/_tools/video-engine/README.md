@@ -14,7 +14,7 @@ No browser is needed for the module videos.
 | `emoji/` | Fluent Flat SVGs by code point (`1f3af.svg`); a missing one falls back to Noto Color Emoji |
 | `examples/m03.json` | reconstructed script of m03 (visuals measured; narration text approximate) |
 | `examples/how.json` | reconstructed script of how.mp4 (captions read off the video; actions are guesses) |
-| `how-video/` | the filmed "how to use the guide" video: `film.py` (Playwright, **untested**), `cards.py`, `assemble.py` |
+| `how-video/` | the filmed "how to use the guide" video: `film.py` (Playwright; dry run only, see "How-video check" below), `cards.py`, `assemble.py` |
 
 Needs: Python 3 with Pillow (raqm), numpy, cairosvg (logos, emoji), fontTools + brotli (only to rebuild fonts), ffmpeg.
 
@@ -87,3 +87,24 @@ The guide videos have no music and no word captions (only the caption pill).
 - Emoji need `fetch_emoji.py` (Fluent Flat from github.com/microsoft/fluentui-emoji); unknown names fall back to Noto.
 - During a shot's zoom the camera path differs by up to ~10 screen px from the original (the end rect is exact).
 - Card shadows are close but the gap between cards is a little lighter than in the originals.
+
+## How-video check (2026-12-18)
+
+What was run: `film.py` with a fake browser (`how-video/mock_playwright/`), then `cards.py` and `assemble.py`, on `examples/how.json`:
+
+    MOCKLOG=actions.json PYTHONPATH=how-video/mock_playwright python3 how-video/film.py examples/how.json --url https://example.invalid/ --out work/scenes
+    python3 how-video/cards.py examples/how.json --out work/cards
+    python3 how-video/assemble.py examples/how.json --cards work/cards --scenes work/scenes --out work/how.mp4
+
+Result: the whole chain works. The video is 1920x1080 with an AAC track, the title and end cards and the captions look right, and the
+filmed frames sit in the rounded window. The real browser was not tested: this environment does not allow installing one.
+
+Fixed: an action timed after the end of its scene was dropped without a word (s6's Escape at 4.0 s in a 3.0 s scene). film.py now
+lengthens the scene to the last action + 1 s and prints a line saying so.
+
+Still open before a real film:
+- Run `film.py` once on a computer with Playwright and Chromium, against the guide's index.html, and look at the frames.
+- `examples/how.json` is a sketch rebuilt from the old video. Scenes s3, s5 and s8 have no actions, and s2 opens the search but never
+  types a word or picks a task, so the video would not move from screen to screen. The actions and selectors have to be written in a
+  real browser (the button texts exist in the guide: "למצוא משימה", "הבא", "הגדלה", "סיום").
+- There is no narration for this video yet (no `how-*.mp3` in the guide's aud/). Without it each scene gets a length from its text.
