@@ -4,3 +4,6 @@ work/
 still_*.png
 post_test.png
 __pycache__/
+
+# guide videos are part of the guides (the site embeds them)
+!guides/**/vid/*.mp4
