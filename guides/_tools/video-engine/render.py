@@ -443,9 +443,10 @@ class Shot:
         if t <= T["zoom_start"] or t >= self.t_zoom_end:
             # high-quality still: crop then LANCZOS
             big = Image.new("RGB", (int(math.ceil(w)) + 2, int(math.ceil(w * self.wh / self.ww)) + 2), D.WHITE)
-            big.paste(self.src, (int(round(-x)), int(round(-y))))
-            im = big.resize((self.ww, self.wh), Image.LANCZOS, box=(x - round(x) + 0, y - round(y), x - round(x) + w,
-                                                                    y - round(y) + w * self.wh / self.ww))
+            fx, fy = math.floor(x), math.floor(y)
+            big.paste(self.src, (-fx, -fy))
+            im = big.resize((self.ww, self.wh), Image.LANCZOS, box=(x - fx, y - fy, x - fx + w,
+                                                                    y - fy + w * self.wh / self.ww))
         else:
             im = self.src.transform((self.ww, self.wh), Image.AFFINE, (1 / s, 0, x, 0, 1 / s, y), Image.BICUBIC,
                                     fillcolor=D.WHITE)
