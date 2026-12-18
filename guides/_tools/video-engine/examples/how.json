@@ -1,0 +1,23 @@
+{
+  "_note": "RECONSTRUCTED from frames of vid/how.mp4. Titles and captions were read off the video; 'say', 'route' and 'actions' are guesses (selectors untested: film.py has never run). s0 = title card, end = end card.",
+  "id": "how",
+  "title": {"big": "איך משתמשים במדריך", "small": "מדריך Microsoft 365 Copilot", "logo": "cp-logo"},
+  "end": {"big": "מדריך Microsoft 365 Copilot", "small": "בהצלחה!"},
+  "scenes": [
+    {"id": "s0", "say": "איך משתמשים במדריך."},
+    {"id": "s1", "cap": "בדף הבית בוחרים איך להתחיל", "say": "בדף הבית בוחרים איך להתחיל: מההתחלה, לפי משימה, או מרשימת המודולים.",
+     "route": "", "actions": [{"at": 1.0, "do": "scroll", "y": 420, "dur": 1.5}]},
+    {"id": "s2", "cap": "בחיפוש מקלידים מילה ובוחרים משימה", "say": "בחיפוש מקלידים מילה ובוחרים משימה.",
+     "actions": [{"at": 0.8, "do": "click", "sel": "text=למצוא משימה"}]},
+    {"id": "s3", "cap": "כל משימה היא הדגמה צעד אחר צעד", "say": "כל משימה היא הדגמה, צעד אחר צעד."},
+    {"id": "s4", "cap": "לחיצה על „הבא” עוברת לשלב הבא", "say": "לחיצה על הבא עוברת לשלב הבא.",
+     "actions": [{"at": 1.5, "do": "click", "sel": "text=הבא"}]},
+    {"id": "s5", "cap": "בפס המספרים קופצים לכל שלב", "say": "בפס המספרים קופצים לכל שלב."},
+    {"id": "s6", "cap": "„הגדלה” מציגה את המסך המלא", "say": "הגדלה מציגה את המסך המלא.",
+     "actions": [{"at": 1.0, "do": "click", "sel": "text=הגדלה"}, {"at": 4.0, "do": "key", "key": "Escape"}]},
+    {"id": "s7", "cap": "„סיום” מציג את התוצאה ואת המשימה הבאה", "say": "סיום מציג את התוצאה ואת המשימה הבאה.",
+     "actions": [{"at": 1.5, "do": "click", "sel": "text=סיום"}]},
+    {"id": "s8", "cap": "בכל רגע חוזרים לדף הבית או למודולים", "say": "בכל רגע חוזרים לדף הבית או לרשימת המודולים."},
+    {"id": "end", "say": ""}
+  ]
+}
