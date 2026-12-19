@@ -48,4 +48,4 @@
 |---|---|---|---|
 | power-query-copilot | Power Query בעזרת Copilot – מודולים ומשימות עם הדגמות, קריינות וסרטונים (מסוג אפליקציה) | https://claude.ai/artifact/49w8B6fyxYab2Sfs4S8Nkn | build-embed-app.mjs ‏--teaser=3 --button=1: השער ומודולים 1–3 (גם embed.html מלא) |
 | m365-copilot-map | מדריך Microsoft 365 Copilot – מודולים ומשימות עם הדגמות וקריינות (מסוג אפליקציה) | https://claude.ai/artifact/JhB7Wgtb5E2UjME7prSgJK | build-embed-app.mjs ‏--teaser=3 --button=1: השער ומודולים 1–3 (גם embed.html מלא) |
-| excel-data-model | מודל נתונים בסיסי באקסל – מדריך למתחילים | https://claude.ai/artifact/VVQfWNYQqkNwM42LU9S1r7 | --teaser=3 (גם embed.html מלא) |
+| excel-data-model | מודל נתונים בסיסי באקסל – מודולים ומשימות עם הדגמות, קריינות וסרטונים (מסוג אפליקציה) | https://claude.ai/artifact/VVQfWNYQqkNwM42LU9S1r7 | build-embed-app.mjs ‏--teaser=3 --button=1: השער ומודולים 1–3 (גם embed.html מלא) |
