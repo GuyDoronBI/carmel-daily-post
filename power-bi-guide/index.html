@@ -101,11 +101,29 @@ footer .wa{background:#25D366;color:#fff;border-radius:999px;padding:4px 14px;te
  .langsw button{padding:4px 10px;font-size:14px}
 }
 </style>
+<style id="cg-top-fix">
+/* כותרת עליונה: הלוגו לא נדחס ולא עולה על שם המדריך, גם בנייד (תיקון 14.12.2026) */
+.top .logo-link,.top>a:has(>img){flex:none;display:block;line-height:0}
+.top img{max-width:none}
+.top .brand,.top .top-t,.top .ttl{min-width:0;overflow-wrap:break-word}
+@media(max-width:600px){
+.top{gap:10px;padding-inline:12px}
+.top img.logo,.top .logo-link img{height:38px;padding:2px 6px}
+.top .brand,.top .top-t{font-size:14px;line-height:1.3}
+.top .gname{font-size:15px}
+.top .cur,.top #cur,.top .top-cur{display:none}
+}
+@media(max-width:480px){
+.top:has(.langsw){flex-wrap:wrap}
+.top .langsw{margin-inline-start:auto}
+.top:has(.langsw) .ttl{order:9;flex-basis:100%}
+}
+</style>
 </head>
 <body>
 <header class="top">
  <button class="menu" aria-label="menu">☰</button>
- <a class="tlogo" href="https://ctraining.co.il" target="_blank" rel="noopener"><img src="fig/carmel-logo.svg" alt="Carmel Hadracha"></a>
+ <a class="tlogo logo-link" href="https://ctraining.co.il" target="_blank" rel="noopener"><img src="fig/carmel-logo.svg" alt="Carmel Hadracha"></a>
  <div class="ttl"><div class="gname"></div><div class="cname"></div></div>
  <div class="langsw" role="group" aria-label="Language">
   <button data-l="he">עברית</button><button data-l="en">English</button>
