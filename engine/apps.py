@@ -52,6 +52,33 @@ CSS += """
 .gamain{flex:1;display:flex;min-height:0}
 """
 
+CSS += """
+/* Claude app (recreated, generic – added 20.12.2026 for the personal profile; no effect on other screens) */
+.cla{display:flex;flex-direction:column;height:1050px;background:#FAF9F5}
+.cla .top{height:56px;background:#FAF9F5;border-bottom:1px solid #E8E4DA;display:flex;align-items:center;gap:12px;padding:0 22px;font-size:20px;font-weight:800;color:#2B2A27}
+.cla .clogo{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#D97757 0 38%,transparent 40%),conic-gradient(#D97757 0 8%,transparent 8% 12.5%,#D97757 12.5% 20.5%,transparent 20.5% 25%,#D97757 25% 33%,transparent 33% 37.5%,#D97757 37.5% 45.5%,transparent 45.5% 50%,#D97757 50% 58%,transparent 58% 62.5%,#D97757 62.5% 70.5%,transparent 70.5% 75%,#D97757 75% 83%,transparent 83% 87.5%,#D97757 87.5% 95.5%,transparent 95.5%)}
+.clmain{flex:1;display:flex;min-height:0}
+.clnav{width:240px;background:#F3F1EA;border-left:1px solid #E8E4DA;padding:16px 12px;font-size:17px;color:#3D3A33}
+.clnav .it{padding:9px 12px;border-radius:8px}
+.clnav .it.on{background:#E9E5D9;font-weight:700}
+.clnav .it.hot{outline:3px solid #D97757;background:#FBEDE6}
+.cla .chat .msg{background:#fff;border-color:#E8E4DA}
+.cla .chat .msg.me{background:#EFEBE1}
+.cla .inp{border-color:#D97757}
+.cla .side{width:430px;border-right:1px solid #E8E4DA;background:#fff;padding:20px;font-size:17px;overflow:hidden}
+.cla .side h4{font-size:19px;margin-bottom:10px}
+"""
+
+
+def claude_app(chat_html, input_html, title="Claude", nav=None, nav_on="Chats", hot=None, side=None):
+    """Recreated Claude screen (claude.ai). side = optional right-hand panel html (e.g. a created file or artifact)."""
+    nav = nav or ["New chat", "Chats", "Projects", "Artifacts"]
+    items = "".join(f'<div class="it{" on" if n == nav_on else ""}{" hot" if n == hot else ""}">{n}</div>' for n in nav)
+    sd = f'<div class="side">{side}</div>' if side else ""
+    return f'''<div class="cla"><div class="top"><div class="clogo"></div>{title}</div>
+<div class="clmain"><div class="clnav">{items}</div><div class="chat"><div class="body">{chat_html}</div><div class="inp">{input_html}</div></div>{sd}</div></div>'''
+
+
 PAGE = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{ff}{css}</style></head><body>{body}</body></html>'
 
 

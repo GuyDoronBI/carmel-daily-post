@@ -9,6 +9,9 @@
 | carmel/prepare.md | procedures/PREPARE.md | carmel |
 | carmel/publish-youtube.md | procedures/PUBLISH_YOUTUBE.md | carmel |
 | carmel/publish-social.md | procedures/PUBLISH_SOCIAL.md | carmel |
+| guy/prepare.md | procedures/PREPARE.md | guy (השגרה האישית, מ-21.12.2026) |
+| guy/publish-youtube.md | procedures/PUBLISH_YOUTUBE.md | guy |
+| guy/publish-social.md | procedures/PUBLISH_SOCIAL.md | guy |
 
 שגרה חדשה: מעתיקים את שלושת הקבצים לתיקייה חדשה ומחליפים את שם הפרופיל ואת השעות.
 

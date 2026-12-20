@@ -1,0 +1,79 @@
+{
+  "_הסבר": "הפרופיל של השגרה האישית של גיא (גיא, 20.12.2026). מפרסמת רק בערוצים של גיא: ערוץ היוטיוב שלו, פרופיל הפייסבוק ופרופיל הלינקדאין. אף פעם לא בחשבונות של כרמל. פרטים אישיים ומזהים נמצאים בקובץ הפרטי ב-Drive (profiles.guy בקובץ daily-post-private-guy.json – ראו private_extra).",
+  "id": "guy",
+  "name": "גיא דורון – הפוסט היומי",
+  "mode": "live",
+  "_mode": "test = טיוטה ודף תצוגה בלבד, בלי פרסום. live = פרסום מלא. גיא אישר ב-20.12.2026 להפעיל מ-21.12.2026.",
+  "brand_dir": "profiles/guy/brand",
+  "style": "profiles/guy/STYLE.md",
+  "content_rules": "profiles/guy/CONTENT.md",
+  "ideas": "profiles/guy/IDEAS.json",
+  "channels_map": "",
+  "narration": "procedures/NARRATION.md",
+  "private_extra": {
+    "_הסבר": "הקובץ הפרטי הראשי (daily-post-private.json) לא ניתן לעדכון דרך החיבור ל-Drive, ולכן ההגדרות הפרטיות של הפרופיל הזה נמצאות בקובץ נפרד באותו חשבון. COMMON.md 6.",
+    "drive_title": "daily-post-private-guy.json",
+    "drive_id": "11xdgilCSMQgZsxbS3zqMvQ1godvhXFQq"
+  },
+  "content": {
+    "type": "personal-mix",
+    "_הסבר": "סוג תוכן לפי יום בשבוע, ותכנון של 30 יום קדימה (CONTENT.md). אין פוסט בשישי ובשבת.",
+    "days": {
+      "sun": {"kind": "news", "label": "חידוש טכנולוגי", "music": "nu_disco"},
+      "mon": {"kind": "business", "label": "פתרון לבעיה עסקית", "music": "deep_house"},
+      "tue": {"kind": "zoom", "label": "זום על יכולת", "music": "synth_funk"},
+      "wed": {"kind": "business", "label": "פתרון לבעיה עסקית", "music": "chill_pop"},
+      "thu": {"kind": "business", "label": "פתרון לבעיה עסקית", "music": "rnb_groove"}
+    },
+    "no_post_days": ["fri", "sat"],
+    "topics": ["Excel", "Power BI", "Power Query", "Power Automate", "Power Apps", "SharePoint", "Office 365", "Microsoft 365 Copilot", "Copilot Notebooks", "Copilot Studio", "Claude", "Claude Code", "Claude Skills"],
+    "sources": [
+      "techcommunity.microsoft.com", "support.microsoft.com", "learn.microsoft.com", "microsoft.com/microsoft-365/blog",
+      "powerbi.microsoft.com/blog", "powerapps.microsoft.com/blog", "powerautomate.microsoft.com/blog", "Microsoft 365 roadmap",
+      "anthropic.com/news", "support.claude.com", "docs.claude.com"
+    ],
+    "plan": {
+      "days_ahead": 30,
+      "news_detail_days": 7,
+      "artifact": "private.profiles.guy.plan_page",
+      "tool": "tools/plan.py"
+    },
+    "not_carmel": "never the same topic, feature, example or source URL as a Carmel post (Carmel posts.json, last 30 days) or Carmel's draft of the same day or the next day – Carmel asked that what is published on their accounts is not published on Guy's",
+    "field_story": "only Guy's own real work that is written in CONTENT.md / IDEAS.json may be told as his experience; never invent a story, a client, a number or a result; never name a client",
+    "window_days_if_no_previous": 14,
+    "older_item_max_months": 2
+  },
+  "schedule": {
+    "timezone": "Asia/Jerusalem",
+    "days": "Sunday–Thursday only",
+    "prepare": "04:41 Sun–Thu (also updates the 30-day plan)",
+    "publish_youtube": "11:52 Sun–Thu",
+    "publish_social": "every hour at :37, every day (retry loop, PUBLISH_SOCIAL.md section 0), on Guy's computer"
+  },
+  "guy_switches": {
+    "_הסבר": "המתג של השגרה האישית (גיא, 20.12.2026). publish=true = מפרסמים בערוצים של גיא בשגרה הזאת. נפרד לגמרי מ-guy_switches של פרופיל כרמל, שנשאר סגור. משנים רק לפי הוראה של גיא.",
+    "publish": true
+  },
+  "publish": {
+    "media_host": "google_drive",
+    "_media_host": "דף הפוסטים של הפרופיל הזה פרטי, ולכן הכתובות שלו לא פתוחות ל-Zapier. הסרטונים והתמונות שהולכים ליוטיוב עולים גם לתיקייה ב-Drive (private.profiles.guy.media_folder_id) עם שיתוף 'כל מי שיש לו קישור – צפייה', ו-Zapier מוריד אותם משם. PREPARE.md 8a.",
+    "youtube": [
+      {
+        "target": "guy_channel",
+        "enabled": true,
+        "privacy": "unlisted",
+        "playlist_key": "playlist_id",
+        "description_format": "STYLE.md youtube section"
+      }
+    ],
+    "onedrive_copies": false,
+    "social": [
+      {"target": "guy_facebook_profile", "enabled": true, "procedure": "procedures/PUBLISH_SOCIAL.md#facebook-profile"},
+      {"target": "guy_linkedin_profile", "enabled": true, "procedure": "procedures/PUBLISH_SOCIAL.md#linkedin-profile"}
+    ],
+    "website": {"enabled": false},
+    "google_business": {"enabled": false}
+  },
+  "exclusive_with": ["carmel"],
+  "_exclusive_with": "מה שמתפרסם אצל כרמל לא מתפרסם כאן (בקשה של כרמל). CONTENT.md 'לא כמו כרמל'."
+}

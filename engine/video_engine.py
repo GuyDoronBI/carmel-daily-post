@@ -52,7 +52,9 @@ LOGO_FILE = BRAND.get("logo_top", BRAND.get("logo_png", BRAND["logo"])) if LIGHT
 BURN = BRAND.get("burned_captions", True)   # Carmel: false – no captions inside the picture; a captions.srt file goes to YouTube (CC, off by default)
 def _character():
     """The character rotates by date through brand "characters" (Tzafnat 14.12 item 12)."""
-    chars = BRAND.get("characters") or [BRAND.get("character", "character.png")]
+    chars = BRAND.get("characters")
+    if chars == []: return None   # a profile without a character (Guy, 20.12.2026)
+    chars = chars or [BRAND.get("character", "character.png")]
     m = re.match(r"(\d+)\.(\d+)\.(\d+)", SPEC.get("date", ""))
     k = (int(m.group(1)) + 31 * int(m.group(2))) if m else 0
     return BRAND_DIR / chars[k % len(chars)]
@@ -108,6 +110,9 @@ bdi{{unicode-bidi:isolate;direction:ltr}}
 .val{{width:300px;background:rgba(255,255,255,.96);border-radius:30px;padding:26px 18px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.35);border-top:12px solid {C['accent']}}}
 .val .i{{font-size:76px;line-height:1}} .val p{{font-size:40px;font-weight:800;color:{C['card_title']};margin-top:12px;line-height:1.2}}
 """
+LN = LT.get("line", "#E4E9DD")   # light theme: card borders (Carmel default)
+IRGB = hexrgb(LT.get("ink", "#2B2C76")) if LIGHT else (43, 44, 118)   # light theme: shadows in the ink colour (Carmel: navy 43,44,118)
+IR = ",".join(map(str, IRGB))
 if LIGHT:   # light theme: navy text on a light background; <em> = Carmel teal, <b> = navy on a yellow marker
     INK, SOFT, EM, MK = LT.get("ink", "#2B2C76"), LT.get("ink_soft", "#3A4A5A"), LT.get("em", "#066758"), LT.get("marker", "#FFDE17")
     CSS += f"""
@@ -117,12 +122,12 @@ if LIGHT:   # light theme: navy text on a light background; <em> = Carmel teal, 
 .big b,.mid b,.sub b,.cq em,.cq b{{color:{INK};background:linear-gradient(transparent 58%,{MK} 58%,{MK} 92%,transparent 92%);padding:0 6px}}
 .slogan i{{color:{EM}}}
 .plate{{filter:none;padding:10px}}
-.card{{box-shadow:0 14px 40px rgba(43,44,118,.16);border:3px solid #E4E9DD}}
-.val{{box-shadow:0 12px 32px rgba(43,44,118,.16);border:3px solid #E4E9DD;border-top:12px solid {C['accent']}}}
-.qr{{box-shadow:0 12px 32px rgba(43,44,118,.16);border:3px solid #E4E9DD}}
-.char img{{filter:drop-shadow(0 12px 22px rgba(43,44,118,.22))}}
+.card{{box-shadow:0 14px 40px rgba({IR},.16);border:3px solid {LN}}}
+.val{{box-shadow:0 12px 32px rgba({IR},.16);border:3px solid {LN};border-top:12px solid {C['accent']}}}
+.qr{{box-shadow:0 12px 32px rgba({IR},.16);border:3px solid {LN}}}
+.char img{{filter:drop-shadow(0 12px 22px rgba({IR},.22))}}
 .course{{color:#fff;background:{INK}}}
-.tile{{border:6px solid #fff;box-shadow:0 12px 30px rgba(43,44,118,.2)}}
+.tile{{border:6px solid #fff;box-shadow:0 12px 30px rgba({IR},.2)}}
 """
 
 
@@ -152,7 +157,7 @@ def say(key, beat, extra=0.0):
 S = SPEC; SP = {}; SCENES = []; SECTIONS = []
 SP["tile"] = f'<div class="tile">{ICON}</div>'
 SP["series"] = f'<div class="series">{SERIES} · <bdi>{PROG or "Microsoft"}</bdi></div>'
-SP["char"] = f'<div class="char"><img src="{_character().as_uri()}"></div>'
+if _character(): SP["char"] = f'<div class="char"><img src="{_character().as_uri()}"></div>'
 SP["vhead"] = f'<div class="vhead">{ICON} <em>{SERIES}</em> · <bdi>{PROG or "Microsoft"}</bdi></div>'
 if COURSE:
     import qrcode
@@ -174,7 +179,7 @@ for k, scene in enumerate(HOOKS):
         n = f"h{k}{j}"; SP[n] = f'<div class="{cls}">{html}</div>'; items.append((n, b + 2 * j, b + L, 540, ys[j]))
     if k == 0 and not COVER: items += [("tile", b, b + L, 540, 150)] + ([("series", b + 0.5, b + L, 540, 870)] if TAG else [])
     elif k == 0 and TAG: items.append(("series", b + 0.5, b + L, 540, 870))
-    else: items.append(("char", b + 1, b + L, 165, 870))
+    elif "char" in SP: items.append(("char", b + 1, b + L, 165, 870))
     SCENES.append((b, b + L, "text", items)); say(f"h{k}", b); b += L
 SECTIONS.append(("hook", SECTIONS[-1][2] if COVER else 0, b))
 it = S["intro"]; L = need("intro", 8, 1)
@@ -212,9 +217,9 @@ ec = BRAND["end_card"]
 SP["logo"] = f'<div class="plate"><img src="{(BRAND_DIR / LOGO_FILE).as_uri()}"></div>'
 SLOGAN = BRAND.get("slogan")   # fixed closing line, part of the logo on the last slide
 if SLOGAN: SP["slogan"] = '<div class="slogan">' + SLOGAN + '</div>'
-SP["title"] = f'<div class="big" style="font-size:120px">{BRAND["name"]}</div>'
-SP["o1"] = '<div class="sub">סדנאות מעשיות ב-Copilot,<br>Excel ו-Power BI</div>'
-SP["o3"] = '<div class="contact">' + "".join(f"<div>{x}</div>" for x in ec["contact_lines"]) + "</div>"
+SP["title"] = f'<div class="big" style="font-size:120px">{BRAND["name"]}</div>' if not ec.get("title") else f'<div class="mid">{ec["title"]}</div>'   # brand end_card.title replaces the name under the logo (Guy: the logo already carries his name)
+SP["o1"] = '<div class="sub">' + ec.get("offer", "סדנאות מעשיות ב-Copilot,<br>Excel ו-Power BI") + '</div>'   # end card line without a course (brand end_card.offer; Carmel default)
+if ec.get("contact_lines"): SP["o3"] = '<div class="contact">' + "".join(f"<div>{x}</div>" for x in ec["contact_lines"]) + "</div>"   # a profile without contact lines shows none
 L = need("end", 24, 1)
 END_TALK = b + 0.5 + (VDUR.get("end", 0) + VLEAD) / B + 0.5   # contact line appears after the narrator finishes
 END0 = b; SCENES.append((b, b + L, "end", None)); SECTIONS.append(("end", b, b + L)); say("end", b + 0.5); b += L
@@ -419,7 +424,7 @@ class Background:
         """Light Carmel background: off-white with soft green and navy glows and faint diagonal lines (Tzafnat 14.12 items 2, 11)."""
         y, x = np.mgrid[0:H * 2, 0:W * 2].astype(np.float32); g = np.zeros((H * 2, W * 2, 3), np.float32) + np.array(hexrgb(LT.get("bg_base", "#F7F9F4")), np.float32)
         for cx, cy, col, r, k in [(650, 650, LT.get("tint_green", "#8DC63F"), 700, 0.22), (1550, H * 2 - 450, LT.get("tint_navy", "#2B2C76"), 800, 0.10),
-                                  (1700, 500, "#066758", 600, 0.08)]:
+                                  (1700, 500, LT.get("tint_third", "#066758"), 600, 0.08)]:
             d = np.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * r ** 2))[..., None] * k
             g = g * (1 - d) + np.array(hexrgb(col), np.float32) * d
         g -= (((x + y) // 46 % 2 == 0) * 3)[..., None]
@@ -493,7 +498,7 @@ def caption_at(now):
 def screen_card(canvas, im):
     x0, y0, x1, y1 = CARD
     sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle((x0 + 10, y0 + 16, x1 + 10, y1 + 16), 30, fill=(43, 44, 118, 45) if LIGHT else (0, 0, 0, 90)); canvas.alpha_composite(sh)
+    ImageDraw.Draw(sh).rounded_rectangle((x0 + 10, y0 + 16, x1 + 10, y1 + 16), 30, fill=IRGB + (45,) if LIGHT else (0, 0, 0, 90)); canvas.alpha_composite(sh)
     mask = Image.new("L", im.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 30, fill=255)
     lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); lay.paste(im, (0, 0), mask); canvas.alpha_composite(lay, (x0, y0))
 
@@ -538,7 +543,7 @@ def frame(BG, now):
         put_static(canvas, f"st{cur}", 880, 80 if LIGHT else 86, max_w=320)
         prog = (now - bt(st[0][0])) / (bt(s1) - bt(st[0][0]))
         bar = ImageDraw.Draw(canvas)
-        bar.rounded_rectangle((x0 + 20, y1 + 12, x1 - 20, y1 + 22), 5, fill=(43, 44, 118, 40) if LIGHT else (255, 255, 255, 70))
+        bar.rounded_rectangle((x0 + 20, y1 + 12, x1 - 20, y1 + 22), 5, fill=IRGB + (40,) if LIGHT else (255, 255, 255, 70))
         bar.rounded_rectangle((x1 - 20 - (x1 - x0 - 40) * min(1, prog), y1 + 12, x1 - 20, y1 + 22), 5, fill=hexrgb(C["accent"]) + (255,))
         for name, a, b_ in data["caps"]: put_sprite(canvas, name, 540, CAP_Y, bt(a), bt(b_), now, max_w=1020)
     elif kind == "end":
@@ -548,13 +553,13 @@ def frame(BG, now):
             put_sprite(canvas, "slogan" if SLOGAN else "title", 540, 340, bt(e + .5), bt(z), now, max_w=900 if SLOGAN else 760)
             put_sprite(canvas, "course", 540, 480, bt(e + 1.5), bt(z), now, max_w=1000)
             put_sprite(canvas, "qr", 600, 720, bt(e + 2.5), bt(z), now, max_h=330)
-            put_sprite(canvas, "char", 190, 760, bt(e + 1), bt(z), now, max_h=400)
-            put_sprite(canvas, "o3", 540, 960, bt(max(e + 4, END_TALK)), bt(z), now, max_w=900, max_h=150)
+            if "char" in SP: put_sprite(canvas, "char", 190, 760, bt(e + 1), bt(z), now, max_h=400)
+            if "o3" in SP: put_sprite(canvas, "o3", 540, 960, bt(max(e + 4, END_TALK)), bt(z), now, max_w=900, max_h=150)
         else:
             put_sprite(canvas, "logo", 540, 250, bt(e), bt(z), now, max_w=560)
             put_sprite(canvas, "slogan" if SLOGAN else "title", 540, 500, bt(e + .5), bt(z), now, max_w=900)
             put_sprite(canvas, "o1", 540, 690, bt(e + 2), bt(z), now, max_w=980)
-            put_sprite(canvas, "o3", 540, 900, bt(e + 4), bt(z), now, max_w=900)
+            if "o3" in SP: put_sprite(canvas, "o3", 540, 900, bt(e + 4), bt(z), now, max_w=900)
     since = now - bt(s0)
     if since < 0.15 and si > 0:
         canvas = Image.blend(canvas, Image.new("RGBA", canvas.size, (255, 255, 255, 255)), 0.5 * (1 - since / 0.15))
@@ -591,12 +596,12 @@ def vertical_out(BG, sq, now):
         if TAG: put_static(bg, "vhead", 540, 120, max_w=1000)
         put_static(bg, "in", 540, 250 if TAG else 190, max_w=1000, scale=0.75)
         top = 380
-    sh = Image.new("RGBA", bg.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((52, top + 18, 1052, top + 1018), 40, fill=(43, 44, 118, 50) if LIGHT else (0, 0, 0, 110)); bg.alpha_composite(sh)
+    sh = Image.new("RGBA", bg.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((52, top + 18, 1052, top + 1018), 40, fill=IRGB + (50,) if LIGHT else (0, 0, 0, 110)); bg.alpha_composite(sh)
     lay = Image.new("RGBA", (1000, 1000), (0, 0, 0, 0)); lay.paste(sq.resize((1000, 1000), Image.BILINEAR), (0, 0), VMASK); bg.alpha_composite(lay, (40, top))
     c = caption_at(now) if BURN else None
     if c: put_static(bg, c[0], 540, 1540, max_w=1050, scale=1.25, alpha=c[1])
     if LIGHT and "course" in SP and now < bt(END0): put_static(bg, "course", 540, 1640, max_w=960, scale=0.85)
-    d = ImageDraw.Draw(bg); d.rounded_rectangle((80, 1840, 1000, 1852), 6, fill=(43, 44, 118, 40) if LIGHT else (255, 255, 255, 60))
+    d = ImageDraw.Draw(bg); d.rounded_rectangle((80, 1840, 1000, 1852), 6, fill=IRGB + (40,) if LIGHT else (255, 255, 255, 60))
     d.rounded_rectangle((1000 - 920 * min(1, now / DUR), 1840, 1000, 1852), 6, fill=hexrgb(C["accent"]) + (255,))
     if LIGHT: stripe(bg, VH - 12, 12)
     else: put_static(bg, "logo", 540, 1730, max_w=300)
@@ -630,13 +635,13 @@ bdi{{unicode-bidi:isolate;direction:ltr}}
         html = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;
-background:radial-gradient(circle at 15% 85%,rgba(141,198,63,.28),transparent 45%),radial-gradient(circle at 90% 10%,rgba(43,44,118,.10),transparent 45%),{LT.get('bg_base', '#F7F9F4')}}}
+background:radial-gradient(circle at 15% 85%,rgba({','.join(map(str, hexrgb(LT.get('tint_green', '#8DC63F'))))},.28),transparent 45%),radial-gradient(circle at 90% 10%,rgba({','.join(map(str, hexrgb(LT.get('tint_navy', '#2B2C76'))))},.10),transparent 45%),{LT.get('bg_base', '#F7F9F4')}}}
 bdi{{unicode-bidi:isolate;direction:ltr}}
 .lg{{position:absolute;right:56px;top:36px}} .lg img{{height:120px;display:block}}
 .q{{position:absolute;right:60px;top:180px;width:1160px;font-size:76px;font-weight:900;color:{INK};line-height:1.1}}
 .q em,.q b{{color:{INK};background:linear-gradient(transparent 58%,{MK} 58%,{MK} 92%,transparent 92%);padding:0 6px;font-style:normal}}
 .vs{{position:absolute;right:60px;bottom:58px;display:flex;gap:22px}}
-.v{{width:250px;background:#fff;border-radius:24px;padding:16px 14px;text-align:center;border:3px solid #E4E9DD;border-top:10px solid {C['accent']};box-shadow:0 12px 30px rgba(43,44,118,.16)}}
+.v{{width:250px;background:#fff;border-radius:24px;padding:16px 14px;text-align:center;border:3px solid {LN};border-top:10px solid {C['accent']};box-shadow:0 12px 30px rgba({IR},.16)}}
 .v .i{{font-size:54px;line-height:1}} .v p{{font-size:29px;font-weight:800;color:{INK};margin-top:8px;line-height:1.15}}
 .st{{position:absolute;left:0;right:0;bottom:0;height:14px;display:flex}} .st i{{flex:1}}
 </style></head><body><div class="lg"><img src="{logo}"></div><div class="q">{COVER['q']}</div><div class="vs">{vals}</div>
@@ -676,7 +681,7 @@ def site_cover(out):
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1024px;height:1024px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;background:{BGL}}}
 .bg{{position:absolute;inset:0;background:url('{(STATES / (st + '.png')).as_uri()}') center/cover;filter:blur(3px);opacity:.35}}
-.tint{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,249,244,.35),{BGL} 72%)}}
+.tint{{position:absolute;inset:0;background:linear-gradient(180deg,rgba({','.join(map(str, hexrgb(BGL)))},.35),{BGL} 72%)}}
 .w{{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:520px}}
 h1{{position:absolute;right:70px;left:70px;bottom:110px;font-size:92px;font-weight:900;color:{INK};line-height:1.1;text-align:center}}
 bdi{{unicode-bidi:isolate;direction:ltr}}

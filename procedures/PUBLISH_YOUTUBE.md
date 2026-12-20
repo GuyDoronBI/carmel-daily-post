@@ -15,9 +15,10 @@ Check this BEFORE setting the status in section 0. If no YouTube target is enabl
 
 ## 1. Public file URLs
 list_files → live version V. URLs: https://<posts page slug>.frame.claudeusercontent.com/_f/V/<path> for videos/<date>.mp4, videos/<date>_v.mp4, videos/<date>_thumb.png, posts/<date>.png.
+A profile with `publish.media_host` "google_drive" (private posts page, profile "guy"): use the draft's "media" URLs instead (square, vertical, thumb, image – PREPARE.md 8a). Missing → failed step, upload nothing.
 
 ## 2. YouTube (Zapier YouTubeV4CLIAPI) – for each enabled target
-Connection: `private.profiles.<profile>.youtube.<target>.connection_id` (pass it as connection_id). Playlist: `...youtube.<target>.playlist_id` (or per CHANNELS.md). Privacy: from the target in profile.json – EXCEPT carmel_channel, which is uploaded "unlisted" here and switched to public only in section 3A, when everything else is ready. Before uploading to carmel_channel check the connection: GET https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true must return customUrl "@-carmeltraining694"; otherwise failed step, upload nothing. Description: per the target's description_format.
+Connection: `private.profiles.<profile>.youtube.<target>.connection_id` (pass it as connection_id). Playlist: `...youtube.<target>.playlist_id` (or per CHANNELS.md). Privacy: from the target in profile.json – EXCEPT carmel_channel, which is uploaded "unlisted" here and switched to public only in section 3A, when everything else is ready. Before uploading to carmel_channel check the connection: GET https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true must return customUrl "@-carmeltraining694"; otherwise failed step, upload nothing. Before uploading to guy_channel check the same way that customUrl is "@guydoronbi" (connection `private.profiles.<profile>.youtube.guy_channel.connection_id`; empty = the default YouTube connection). Description: per the target's description_format.
 a. youtube_upload_video: square URL, title = draft yt_title, description, privacy, made_for_kids "false", notify_subscribers "false" → id A.
 b. youtube_upload_video: vertical URL, title = yt_title + " #Shorts" (≤ 100 chars) → id B.
 c. youtube_add_video_to_playlist: A, then B.
@@ -47,6 +48,7 @@ Order matters: what can be undone comes first, the public networks last. After e
 
 ## 4. The posts page
 Fresh read of posts.json; add at the TOP: {"date","program","title","image":"posts/<date>.png","images":[...],"video":VIDEO,"short":SHORT,"text": text with {{VIDEO}}/{{SHORT}} replaced,"sources":[...],"series_no"} and, when published on Carmel's accounts, "site", "facebook", "linkedin" (links). publish_files (patch) posts.json + drafts/<date>.json with status "published" and the links. Remove videos/*.mp4 older than 3 days (keep today's: the social procedure needs videos/<date>_social.mp4). Label "Post YYYY-MM-DD".
+Profile with content.type "personal-mix": the posts.json entry also has "kind", "idea_id", "domain", "topic"; then (best-effort, not a failure) update the plan artifact: run tools/plan.py with the new posts.json and save plan.json (today's row becomes "published" with the links).
 
 ## 5. Daily email to Tzafnat and Eyal – only if `profile.carmel_switches.email` is true (Guy, 12.12.2026: true)
 Sent on every day a post is published, as the LAST step. While `carmel_switches.publish` is true it is sent only after the post is live on every enabled Carmel target (section 3A).

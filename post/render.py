@@ -37,10 +37,12 @@ LIGHT = BRAND.get("theme") == "light"; LT = BRAND.get("light", {})   # Carmel 14
 LOGO = (BRAND_DIR / (BRAND.get("logo_top") if LIGHT and BRAND.get("logo_top") else BRAND.get("logo_png", "logo.png"))).as_uri()
 import re as _re
 def _character():
-    chars = BRAND.get("characters") or [BRAND.get("character", "character.png")]
+    chars = BRAND.get("characters")
+    if chars == []: return None   # a profile without a character (Guy, 20.12.2026)
+    chars = chars or [BRAND.get("character", "character.png")]
     m = _re.match(r"(\d+)\.(\d+)\.(\d+)", d.get("date", "")); k = (int(m.group(1)) + 31 * int(m.group(2))) if m else 0
     return BRAND_DIR / chars[k % len(chars)]
-CHAR = _character().as_uri()
+CHAR = _character().as_uri() if _character() else None
 if BRAND.get("headline_question") and not _re.sub("<[^>]+>", "", d["headline"]).strip().endswith("?"):
     raise SystemExit("headline must be the question of the post, ending with '?' (Tzafnat 14.12 item 9) – use the video's cover question")
 
@@ -80,25 +82,27 @@ bdi{{unicode-bidi:isolate;direction:ltr}}
 if LIGHT:
     INK, SOFT, EM, MK = LT.get("ink", "#2B2C76"), LT.get("ink_soft", "#3A4A5A"), LT.get("em", "#066758"), LT.get("marker", "#FFDE17")
     STRIPE = LT.get("stripe") or [INK, C["accent"], EM, MK]
+    def _rgb(h): h = h.lstrip("#"); return ",".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
+    TG, TN, IR, LN = _rgb(LT.get("tint_green", "#8DC63F")), _rgb(LT.get("tint_navy", "#2B2C76")), _rgb(INK), LT.get("line", "#E4E9DD")   # Carmel defaults = the values that were written here before
     CSS += f"""
-body{{color:{INK};background:radial-gradient(circle at 10% 75%,rgba(141,198,63,.26) 0,transparent 50%),radial-gradient(circle at 95% 30%,rgba(43,44,118,.09) 0,transparent 50%),{LT.get('bg_base', '#F7F9F4')}}}
+body{{color:{INK};background:radial-gradient(circle at 10% 75%,rgba({TG},.26) 0,transparent 50%),radial-gradient(circle at 95% 30%,rgba({TN},.09) 0,transparent 50%),{LT.get('bg_base', '#F7F9F4')}}}
 .wrap{{padding:36px 60px 0}}
 .top{{display:flex;align-items:center;justify-content:space-between}}
 .top img.lg{{height:140px;display:block}}
-.tile{{width:84px;height:84px;font-size:48px;border:4px solid #fff;box-shadow:0 10px 24px rgba(43,44,118,.18)}}
+.tile{{width:84px;height:84px;font-size:48px;border:4px solid #fff;box-shadow:0 10px 24px rgba({IR},.18)}}
 .kicker{{color:{EM};margin-top:14px}}
 h1{{font-size:68px;color:{INK}}}
 h1 em,.b em{{color:{EM}}} h1 b{{color:{INK};background:linear-gradient(transparent 58%,{MK} 58%,{MK} 92%,transparent 92%);padding:0 6px}}
 .sub{{color:{SOFT};font-size:32px}}
-.shot{{margin-top:22px;height:420px;border:5px solid #fff;box-shadow:0 18px 40px rgba(43,44,118,.22)}}
+.shot{{margin-top:22px;height:420px;border:5px solid #fff;box-shadow:0 18px 40px rgba({IR},.22)}}
 .b span{{color:{SOFT}}}
 .b .ck{{color:#fff;background:{EM}}}
-.cav{{background:#fff;color:{INK};border:2px solid #E4E9DD;border-right:8px solid {MK}}}
+.cav{{background:#fff;color:{INK};border:2px solid {LN};border-right:8px solid {MK}}}
 .foot{{background:{INK};color:#fff;height:104px;bottom:12px}}
 .foot .cta span{{color:{C['accent']}}}
 .stripe{{position:absolute;left:0;right:0;bottom:0;height:12px;display:flex}} .stripe i{{flex:1}}
-.char{{bottom:80px;filter:drop-shadow(0 10px 20px rgba(43,44,118,.25))}}
-.num{{background:rgba(43,44,118,.10);color:{INK}}}
+.char{{bottom:80px;filter:drop-shadow(0 10px 20px rgba({IR},.25))}}
+.num{{background:rgba({IR},.10);color:{INK}}}
 """
 
 
@@ -114,8 +118,9 @@ def foot():
     if not SHOW_URL: cta = _re.sub(r"<span>.*?</span>", "", cta)   # the course name stays, the address goes; the link itself is in the post text
     if LIGHT:   # the logo is at the top; the footer carries the course, then the four Carmel colours
         st = "".join(f'<i style="background:{STRIPE[k % len(STRIPE)]}"></i>' for k in range(8))
+        if not CHAR: return f'<div class="foot"><div class="cta">{cta}</div></div><div class="stripe">{st}</div>'
         return f'<div class="foot" style="padding-left:330px"><div class="cta">{cta}</div></div><div class="stripe">{st}</div><img class="char" src="{CHAR}">'
-    return f'<div class="foot"><img class="lg" src="{LOGO}"><div class="cta">{cta}</div></div><img class="char" src="{CHAR}">'
+    return f'<div class="foot"><img class="lg" src="{LOGO}"><div class="cta">{cta}</div></div>' + (f'<img class="char" src="{CHAR}">' if CHAR else "")
 
 
 def bullets(items):

@@ -21,6 +21,9 @@ For type "weekly-mix" (Carmel): today's entry in `content.days` (sun..thu) gives
 - kind "news": as in microsoft-news above, for the topic. kinds "tip", "mistake", "adoption", "prompt": a practical item from the official docs/support pages of the topic (`content.sources`), something an end user can do tomorrow; "mistake" = a common mistake + the fix, shown as before/after; "prompt" = a ready prompt/automation/skill idea shown working. Never invent features, shortcuts or field stories (`content.field_story`). Use the English UI names.
 - Record "kind", "topic" and "domain" (the business area of the example, style file – never one of the last 3 posts' domains) in the draft and in posts.json.
 Other content types are defined in their profile's own files.
+For type "personal-mix" (profile "guy", Guy 20.12.2026): follow `profiles/<profile>/CONTENT.md` (profile.json `content_rules`), with this order:
+- **2P. The 30-day plan first**: read plan.json from the plan artifact (`private.profiles.<profile>.plan_page.slug`) and posts.json from the posts page; run `python3 <repo>/tools/plan.py <profile> plan.json --posts posts.json`; fill every "needs_detail" news row (research) and every "needs_idea" row (CONTENT.md); run plan.py again. Today's topic = today's row. Check it (CONTENT.md: official docs, "לא כמו כרמל"); replace only for a reason written there and record "changed". Save plan.json to the plan artifact (patch, plan.json only; the artifact is private – no shared_live) BEFORE continuing, and once more at the end of section 9 with today's row "status": "ready" and the preview link. A plan that cannot be saved → failed step.
+- Record "kind", "topic" (= the row's program), "domain" and "idea_id" in the draft and later in posts.json. There is no course (no "course" in spec/data; the "Course link" section below is for Carmel only).
 
 ## 3. Post text
 Per the style file. Leave the YouTube links as {{VIDEO}} and {{SHORT}} (filled at publish time).
@@ -49,6 +52,9 @@ publish_files (patch), label "draft YYYY-MM-DD" (videos in a second call if one 
 - drafts/YYYY-MM-DD.json: {"date","profile","program","series_no","title","item","text" (with {{VIDEO}}/{{SHORT}}),"images":[...],"sources":[{"title","url"}],"course":{"name","url","matched"},"kind","topic","domain","chapters":[...from chapters.json],"yt_title","yt_desc" (per the style file's YouTube description format, TOC from chapters),"status": "pending" (live) or "test" (test),"created":"<ISO time>","history":[]}
 Then list_files and check every file is there with the right size.
 
+## 8a. Public media copies – only when `profile.publish.media_host` is "google_drive" (profile "guy", 20.12.2026)
+The posts page of such a profile is private, so Zapier cannot download from it. Upload four files to the Drive folder `private.profiles.<profile>.media_folder_id` with Google Drive create_file (base64Content = a file reference `sha256:<hash>:<absolute path>`, contentMimeType video/mp4 or image/png, disableConversionToGoogleType true, parentId = the folder): `<date>.mp4` (square), `<date>_v.mp4` (vertical), `<date>_thumb.png`, `<date>.png` (the graphic). share_file each one: permissionId "anyoneWithLink", role "reader". The download URL of each is `https://drive.google.com/uc?export=download&id=<file id>`. Check each create_file result: fileSize = the local size. Put in the draft: "media": {"square","vertical","thumb","image"} (URLs) and "media_ids" (Drive ids). Any failure → failed step (no pending draft).
+
 ## 9. Preview page (private artifact) + notice
 a. Work folder: copy post/preview.html → index.html (do not change its design). posts.json = a JSON array with ONE object: {"date","title","image":"graphic.png","video":"square.mp4","text": draft text with {{VIDEO}} → "[קישור ליוטיוב – יתווסף בפרסום]" and {{SHORT}} → "[קישור – יתווסף בפרסום]","sources":[...]}.
 b. Create a NEW artifact with publish_files (no slug): index.html + posts.json, title "פוסט יומי DD.MM.YYYY" (test mode: "ניסיון – פוסט יומי DD.MM.YYYY"), icon "approval". It is private to Guy.
@@ -63,8 +69,8 @@ g. Notice to Guy (push + email to `private.owner.notify_email`, subject "הפו�
    Push missing is not a failure if the email was sent; both failing is.
 h. Final reply: one Hebrew line with the preview link.
 
-## Course link (Guy, 11.12.2026)
-Every post links to a REAL Carmel course when one matches the topic; otherwise to the matching category page on the site (CHANNELS.md mapping). Never invent a course URL.
+## Course link (Guy, 11.12.2026) – Carmel profile only
+Every Carmel post links to a REAL Carmel course when one matches the topic; otherwise to the matching category page on the site (CHANNELS.md mapping). Never invent a course URL.
 - Live course list: API by Zapier, connection 02b67ff8-f0fb-8a77-aa0a-6c7379fe2f12 (API by Zapier, "אתר כרמל - סוכן פוסט יומי"), GET https://ctraining.co.il/wp-json/wp/v2/course with query_params per_page=100, page=1..X-WP-TotalPages, _fields=id,title,link (≈224 courses, 3 pages).
 - Pick the course whose title is clearly about the same product and level as the topic (e.g. Copilot Cowork → "קורס Copilot Cowork"; Excel + Copilot → excel-365-copilot; Power Automate → power-automate). Prefer an end-user course over an admin/developer one. No clear match → the category page.
 - The chosen name + link replace the brand.json course for this post (post text, end card / QR, YouTube description, website page). Record "course": {"name","url","matched": true|false} in the draft.

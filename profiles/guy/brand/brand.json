@@ -1,0 +1,62 @@
+{
+  "_הסבר": "המיתוג של השגרה האישית של גיא (גיא, 20.12.2026): אותו עיצוב ואותה קריינות כמו בסרטונים של כרמל, בלי שום מיתוג של כרמל (בלי לוגו, סלוגן, דמות, אתר, טלפון או קורסים), ובצבעים קצת שונים כדי שלא ייראה בדיוק אותו דבר: כחול, תכלת וירוק (גיא לא אוהב אדום). המנוע קורא את הקובץ מהתיקייה שבמשתנה BRAND_DIR.",
+  "name": "גיא דורון",
+  "logo": "logo.png",
+  "logo_png": "logo.png",
+  "logo_on_dark": "logo.png",
+  "logo_top": "logo.png",
+  "logo_transparent": "logo.png",
+  "_logo": "logo.png = סימן מילולי 'גיא דורון' עם השורה Excel · Power BI · AI ושלושה עמודים בכחול, תכלת וירוק (נבנה ב-20.12.2026 מהגופן Heebo של המנוע). אין לוגו של כרמל בשום מקום.",
+  "font": "Heebo",
+  "theme": "light",
+  "series_tag": false,
+  "program_colors": false,
+  "burned_captions": false,
+  "chapter_titles_required": true,
+  "graphic_icon": false,
+  "graphic_url": false,
+  "headline_question": true,
+  "slogan": null,
+  "_slogan": "אין סלוגן. בשקופית הסיום מופיעים הלוגו, השם 'גיא דורון' ושורת התחומים (end_card.offer).",
+  "characters": [],
+  "_characters": "אין דמות (הדמות של כרמל שייכת לכרמל).",
+  "colors": {
+    "bg_dark": "#0A3B66",
+    "bg_mid": "#0B5CAD",
+    "bg_deep": "#073058",
+    "accent": "#1E9BD7",
+    "highlight": "#38B6E8",
+    "alert": "#F0A030",
+    "ok": "#22A06B",
+    "pill_bg": "#0A3B66",
+    "card_title": "#0A3B66",
+    "card_text": "#40566E",
+    "text": "#FFFFFF"
+  },
+  "light": {
+    "bg_base": "#F3F8FC",
+    "tint_green": "#22A06B",
+    "tint_navy": "#0B5CAD",
+    "tint_third": "#38B6E8",
+    "ink": "#0A3B66",
+    "ink_soft": "#40566E",
+    "em": "#0E8A5F",
+    "marker": "#A9DEF7",
+    "line": "#D6E6F3",
+    "stripe": [
+      "#38B6E8",
+      "#22A06B",
+      "#0B5CAD",
+      "#7FD1F2"
+    ]
+  },
+  "_light": "רקע תכלת-לבן בהיר, טקסט כחול כהה, הדגשה בירוק, מרקר בתכלת (במקום הצהוב של כרמל), פס בתחתית בכחול כהה, תכלת, ירוק וכחול.",
+  "end_card": {
+    "title": "פתרונות <em>AI</em> לבעיות<br>עסקיות אמיתיות",
+    "offer": "הדרכה, ליווי והטמעה<br>Excel · Power BI · Copilot · Claude",
+    "contact_lines": [],
+    "_הסבר": "title מחליף את השם שמתחת ללוגו בשקופית הסיום (הלוגו כבר כולל את השם). offer = השורה שמתחתיו. אין כתובת אתר, טלפון או מייל."
+  },
+  "post_cta_fallback": "גיא דורון · Excel, Power BI ו-AI בעבודה",
+  "programs": {}
+}
