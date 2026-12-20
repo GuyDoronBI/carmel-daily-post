@@ -16,3 +16,5 @@ Daily post – PUBLISH SOCIAL, profile "guy" (Guy's personal routine: his own Fa
 2. Read procedures/COMMON.md, then follow procedures/PUBLISH_SOCIAL.md with profile "guy".
 3. The final reply is one short Hebrew line.
 ```
+
+> צורת הפרסום (גיא, 20.12.2026 – כמו בחשבונות של כרמל): בפייסבוק הסרטון האנכי עצמו (Reel) עם כל הטקסט והקישור ליוטיוב בסוף לפני ההאשטגים; בלינקדאין פוסט עם הגרפיקה והקישור ליוטיוב בראש הפוסט ("קישור לסרטון:"). בלי תגובה ראשונה. השינוי כולו בנוהל procedures/PUBLISH_SOCIAL.md ובכלים tools/social_texts.py ו-tools/social_vertical.sh – נוסח ההוראה של המשימה לא השתנה. פוסט ממתין הוא רק פוסט שכבר נרשם ב-posts.json עם קישור יוטיוב, כלומר אחרי שהפרסום ביוטיוב הצליח.

@@ -71,6 +71,7 @@
       {"target": "guy_facebook_profile", "enabled": true, "procedure": "procedures/PUBLISH_SOCIAL.md#facebook-profile"},
       {"target": "guy_linkedin_profile", "enabled": true, "procedure": "procedures/PUBLISH_SOCIAL.md#linkedin-profile"}
     ],
+    "_social_format": "גיא, 20.12.2026 – כמו בחשבונות של כרמל: בפרופיל הפייסבוק של גיא הסרטון האנכי עצמו (videos/<date>_social_v.mp4, 9:16, נהיה Reel) עם כל טקסט הפוסט בתיאור והקישור ליוטיוב בסוף, לפני ההאשטגים. בפרופיל הלינקדאין של גיא פוסט עם הגרפיקה, השורה הראשונה 'קישור לסרטון:', מתחתיה הקישור ליוטיוב, שורה ריקה ואז שאר הפוסט, בלי שורת הסרטון בסוף. בלי תגובה ראשונה. דרך כרום במחשב של גיא, רק אחרי שהפרסום ביוטיוב הצליח (PUBLISH_SOCIAL.md; tools/social_texts.py, tools/social_vertical.sh).",
     "website": {"enabled": false},
     "google_business": {"enabled": false}
   },

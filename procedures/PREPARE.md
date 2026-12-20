@@ -44,11 +44,12 @@ Per NARRATION.md: voice/lines.json, record each line, download, transcribe, then
 
 ## 7. Social video (for Facebook / LinkedIn)
 `bash <repo>/tools/social_video.sh post.png video.mp4 social.mp4` – 2.5 s of the graphic, then the square video, 720x900, ≤ 3,700,000 bytes (the artifact read tool returns ≤ 4 MB and Chrome file_upload takes ≤ 3.8 MB). The script checks size and duration and exits non-zero on failure = failed step.
+Profile "guy" (and any profile with an enabled `guy_facebook_profile` target – Guy, 20.12.2026): ALSO `bash <repo>/tools/social_vertical.sh video_vertical.mp4 social_v.mp4` – the vertical video for Guy's Facebook profile (a Reel), 720x1280 H.264, ≤ 3,700,000 bytes; exit ≠ 0 = failed step. Look at a contact sheet of it (sharp text, nothing cut). Keep the vertical video 60–90 s for this profile (Facebook Reels take at most 90 s).
 
 ## 8. Save the draft on the posts page
 publish_files (patch), label "draft YYYY-MM-DD" (videos in a second call if one call is too large):
 - posts/YYYY-MM-DD.png (+ _2.png … for a carousel)
-- videos/YYYY-MM-DD.mp4, videos/YYYY-MM-DD_v.mp4, videos/YYYY-MM-DD_thumb.png, videos/YYYY-MM-DD_social.mp4, videos/YYYY-MM-DD_site.png (site_cover.png, when made), videos/YYYY-MM-DD_captions.srt (captions.srt – required)
+- videos/YYYY-MM-DD.mp4, videos/YYYY-MM-DD_v.mp4, videos/YYYY-MM-DD_thumb.png, videos/YYYY-MM-DD_social.mp4, videos/YYYY-MM-DD_social_v.mp4 (profile "guy"), videos/YYYY-MM-DD_site.png (site_cover.png, when made), videos/YYYY-MM-DD_captions.srt (captions.srt – required)
 - drafts/YYYY-MM-DD.json: {"date","profile","program","series_no","title","item","text" (with {{VIDEO}}/{{SHORT}}),"images":[...],"sources":[{"title","url"}],"course":{"name","url","matched"},"kind","topic","domain","chapters":[...from chapters.json],"yt_title","yt_desc" (per the style file's YouTube description format, TOC from chapters),"status": "pending" (live) or "test" (test),"created":"<ISO time>","history":[]}
 Then list_files and check every file is there with the right size.
 
