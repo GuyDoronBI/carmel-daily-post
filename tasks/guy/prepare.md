@@ -1,6 +1,7 @@
 # משימה: הכנה – השגרה האישית של גיא
 
 - שם המשימה: פוסט יומי – גיא – הכנה
+- מזהה: trig_01BuZBgNXPwgLcRKdcJdJmja
 - תזמון: CRON_TZ=Asia/Jerusalem 41 4 * * 0-4 (ראשון–חמישי)
 - דורש את המחשב של גיא: לא
 - חיבורים: Zapier, Google_Drive, Gmail, Microsoft_365, Claude_Code_Remote

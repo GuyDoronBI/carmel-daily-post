@@ -1,6 +1,7 @@
 # משימה: פרסום ביוטיוב – השגרה האישית של גיא
 
 - שם המשימה: פוסט יומי – גיא – פרסום ביוטיוב
+- מזהה: trig_01DBd5jreZG92rgVU5npX58P
 - תזמון: CRON_TZ=Asia/Jerusalem 52 11 * * 0-4 (ראשון–חמישי)
 - דורש את המחשב של גיא: לא
 - חיבורים: Zapier, Google_Drive, Gmail, Microsoft_365, Claude_Code_Remote

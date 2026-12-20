@@ -1,6 +1,7 @@
 # משימה: פרסום ברשתות – השגרה האישית של גיא
 
 - שם המשימה: פוסט יומי – גיא – פרסום ברשתות
+- מזהה: trig_01GhdMP9maxGRa1Pcy5UANyH (קשורה למחשב של גיא)
 - תזמון: CRON_TZ=Asia/Jerusalem 37 * * * * – כל שעה, כל יום, מסביב לשעון: לולאת הניסיונות (PUBLISH_SOCIAL.md סעיף 0). ריצה בלי פוסט ממתין מסתיימת בשקט.
 - דורש את המחשב של גיא: כן (Claude in Chrome). בלי תיקיות.
 - חיבורים: Zapier, Google_Drive, Gmail, Microsoft_365, Claude_Code_Remote
