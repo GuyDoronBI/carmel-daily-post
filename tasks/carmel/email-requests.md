@@ -8,6 +8,8 @@
 - התראות: push
 - נוצרה: 20.12.2026 (גיא). עודכנה 20.12.2026: בקשות של צפנת ואייל על מה יתפרסם ומתי משנות את ארטיפקט התכנון של כרמל (30 יום) לבד – "מה שהם ירצו זה מה שיהיה" (גיא).
 
+- ההוראה שנשמרה במשימה עצמה (מ-20.12.2026) קצרה: היא מורידה את המאגר וקוראת את הקובץ הזה, ומבצעת את ההוראות שבבלוק למטה. כך שינוי כאן חל מהריצה הבאה. אם המשימה נמחקת – יוצרים אותה מחדש עם הבלוק למטה כמו שהוא.
+
 ## נוסח ההוראה (להעתיק כמו שהוא)
 ```
 Scheduled task for Guy (guy@guydoron.com): "פוסט יומי – טיפול בבקשות מהמיילים". Runs four times a day, every day (about 09:55, 12:55, 15:55, 18:55 Israel time), in the cloud, without Guy's computer. Approved by Guy on 20.12.2026. Nobody watches this run; do not ask questions in chat. Everything Guy, Tzafnat or Eyal read, and everything written in the tracker and in the plan, is plain Hebrew, masculine forms toward Guy, every sentence starting with a Hebrew word.
