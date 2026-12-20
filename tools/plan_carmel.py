@@ -7,8 +7,11 @@ Usage (through tools/plan.py, same arguments): python3 tools/plan.py carmel <pla
   has a category in CHANNELS.md).
 - Stable: a row that exists is never changed here (new dates are only added). Rows with "locked": true (requested by Tzafnat /
   Eyal through the email-requests task, or by Guy) are never changed by any run except on a new request.
-- Rows within content.plan.detail_days that have no "title" get "needs_detail": true until the prepare run researches them.
-  Rows further out stay "<label> ב-<topic>" without detail (shown that way by the plan page).
+- Detail (Guy, 20.12.2026): every NON-news row in the whole window (content.plan.detail_days, default days_ahead) that has no
+  "title" gets "needs_detail": true until the prepare run researches it – so tips, mistakes, adoption tips and ready ideas are
+  detailed 30 days ahead, and each day only the new row at the end of the window needs research. News rows ("חידוש יומי") get
+  "needs_detail" only within content.plan.news_detail_days (7); further out they stay "חידוש יומי" + program without detail
+  (shown that way by the plan page, whose "detail_days" in plan.json = the news window).
 - Published rows come from posts.json (links), only for posts dated content.plan.history_from or later; published rows of the
   last 14 days stay as history; other past rows are dropped.
 - The plan page is shared with Carmel Hadracha: plan.json holds only what they may see (no preview links, no emails, no notes
@@ -26,7 +29,9 @@ opts = dict(zip(sys.argv[1:], sys.argv[2:]))
 prof_id, plan_path = args[0], Path(args[1])
 P = json.loads((REPO / "profiles" / prof_id / "profile.json").read_text(encoding="utf-8"))
 C = P["content"]; DAYS = C["days"]; CFG = C.get("plan", {})
-AHEAD = int(CFG.get("days_ahead", 30)); DETAIL = int(CFG.get("detail_days", 7))
+AHEAD = int(CFG.get("days_ahead", 30))
+DETAIL = int(CFG.get("detail_days", AHEAD))                 # non-news rows
+NEWS_DETAIL = int(CFG.get("news_detail_days", 7))          # news rows
 HIST_FROM = CFG.get("history_from", "0000-00-00")
 TK = {k: v for k, v in CFG.get("topic_kinds", {}).items() if not k.startswith("_")}
 TOPICS = C["topics"]
@@ -98,11 +103,12 @@ for i in range(AHEAD + 1):
 for d, r in rows.items():
     if r.get("status") in ("published", "cancelled"):
         r.pop("needs_detail", None); continue
-    if date.fromisoformat(d) <= today + timedelta(days=DETAIL) and not r.get("title"): r["needs_detail"] = True
+    win = NEWS_DETAIL if r.get("kind") == "news" else DETAIL
+    if date.fromisoformat(d) <= today + timedelta(days=win) and not r.get("title"): r["needs_detail"] = True
     else: r.pop("needs_detail", None)
 
 out = {"profile": prof_id, "updated": datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M"), "today": today.isoformat(),
-       "days_ahead": AHEAD, "detail_days": DETAIL, "rows": [rows[d] for d in sorted(rows)]}
+       "days_ahead": AHEAD, "detail_days": NEWS_DETAIL, "detail_days_other": DETAIL, "rows": [rows[d] for d in sorted(rows)]}
 plan_path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps({"today": rows.get(today.isoformat()),
                   "needs_detail": [d for d, r in sorted(rows.items()) if r.get("needs_detail")],
