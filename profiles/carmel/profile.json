@@ -79,6 +79,20 @@
     ],
     "pick": "ONE item that the audience in STYLE.md can use in daily work; never repeat a topic or URL already in posts.json; only facts from the sources; UI names exactly as in the English interface",
     "field_story": "no real field stories yet (Guy, 07.12) – never invent one",
+    "plan": {
+      "_הסבר": "תכנון הפוסטים של כרמל ל-30 יום קדימה (גיא, 20.12.2026). ארטיפקט התכנון משותף עם צפנת ואייל, ובקשות שלהם במייל משנות אותו (tasks/carmel/email-requests.md). PREPARE.md סעיף 2C, tools/plan.py (tools/plan_carmel.py). הנושא של היום נלקח מהשורה של היום. הכללים של התוכן לא השתנו.",
+      "days_ahead": 30,
+      "detail_days": 7,
+      "history_from": "2026-12-21",
+      "artifact_slug": "dbb50496-0585-4685-b9d3-1690673dbe2a",
+      "artifact_title": "תכנון הפוסטים – כרמל הדרכה – 30 יום",
+      "_artifact_slug": "מזהה ארטיפקט התכנון. לא סוד (המאגר ציבורי, והתכנון עצמו משותף עם כרמל). אין בו שום מידע פרטי.",
+      "topic_kinds": {
+        "_הסבר": "נושא שמופיע כאן מתאים רק לסוגי היום שברשימה (content.topic_rotation: 'that fits the day's kind'). נושא שלא מופיע מתאים לכל סוג.",
+        "הטמעת M365": ["adoption"],
+        "הטמעת Copilot": ["adoption"]
+      }
+    },
     "ad_video": {
       "every_weeks": 3,
       "targets": "all channels except the Carmel website",

@@ -10,6 +10,8 @@ Usage: python3 tools/plan.py <profile> <plan.json in/out> [--posts posts.json] [
 - news rows: only "חידוש טכנולוגי" without detail; rows within content.plan.news_detail_days get "needs_detail": true until the
   prepare run researches them and fills "title"/"desc" (status "ready").
 Prints a JSON summary: rows needing detail, today's row, pool left. Exit 0.
+
+Profile with content.type "weekly-mix" (Carmel, Guy 20.12.2026) – see tools/plan_carmel.py, called from here.
 """
 import json, sys
 from datetime import date, datetime, timedelta
@@ -21,6 +23,8 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 opts = dict(zip(sys.argv[1:], sys.argv[2:]))
 prof_id, plan_path = args[0], Path(args[1])
 P = json.loads((REPO / "profiles" / prof_id / "profile.json").read_text(encoding="utf-8"))
+if P["content"].get("type") == "weekly-mix":
+    import runpy; runpy.run_path(str(REPO / "tools" / "plan_carmel.py"), run_name="__main__"); sys.exit(0)
 C = P["content"]; DAYS = C["days"]; CFG = C.get("plan", {})
 AHEAD = int(CFG.get("days_ahead", 30)); NEWS_DETAIL = int(CFG.get("news_detail_days", 7))
 today = date.fromisoformat(opts["--today"]) if "--today" in opts else datetime.now(ZoneInfo("Asia/Jerusalem")).date()

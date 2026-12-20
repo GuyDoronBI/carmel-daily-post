@@ -51,6 +51,7 @@ Two different tool sets exist, depending on where the run happens (checked 11.12
 - **Chat session with Guy**: mcp__claude-artifacts__* (list_files, read_file, publish_files, copy_file, move_to_folder; load with ToolSearch when deferred).
 Below, "list_files / read_file / publish_files / copy_file" mean the matching operation in whichever tool set this run has.
 The Carmel posts page is public: every publish passes shared_live "public" and artifact_title = the page title, mode "patch". A posts page whose `private.profiles.<profile>.posts_page.shared_live` is "owner" (the personal profile "guy") is private: publish with mode "patch" and WITHOUT shared_live (or the Artifact tool's equivalent fields). Never touch its index.html, never create or delete it. On a version conflict: list the files again, re-read what you change, retry once.
+The Carmel plan artifact (`profile.content.plan.artifact_slug`, PREPARE.md 2C) is shared by Guy with Tzafnat and Eyal: before every save read its sharing state and pass shared_live accordingly (PREPARE.md 2C step 4); patch plan.json only; never touch its index.html or logo.png.
 A missing tool is never a reason to end quietly: if no artifact tool works at all → failed step (section 4: push AND failure email).
 
 ## 9. Network notes
