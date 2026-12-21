@@ -14,7 +14,7 @@ Today = Israel date YYYY-MM-DD. A post exists today if posts.json has an entry w
 
 ## 2. What changes in a manual run
 - **Weekday**: ignore `content.no_post_days`. On a day that has no entry in `content.days` (Friday, Saturday), use the entry of "sun".
-- **Times**: ignore the schedule. Do not wait for 12:00 or 12:27: each stage starts as soon as the previous one has finished.
+- **Times**: ignore the schedule. Do not wait for 12:00 or 12:27: each stage starts as soon as the previous one has finished (`publish.publish_at` is ignored: in PUBLISH_YOUTUBE.md section 2B skip the wait, keep the order).
 - **PREPARE section 1** ("Already done today?") is replaced by section 1 above.
 - **The key instead of the date**: wherever PREPARE.md, PUBLISH_YOUTUBE.md or PUBLISH_SOCIAL.md use `<date>` / `<YYYY-MM-DD>` to name something of this post, use KEY: files on the posts page (drafts/, posts/, videos/), the preview page title, the OneDrive file names, the subject of the email to Tzafnat and Eyal, and the entries written to the state file. When KEY = today this is exactly the normal behaviour.
 - **posts.json entry**: "date" = today (the real date) and also "id" = KEY. "Today's entry" in PUBLISH_SOCIAL.md = the entry whose "id" is KEY (or, when no entry has an id, whose "date" is KEY).

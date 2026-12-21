@@ -1,10 +1,12 @@
 # משימה: פרסום ביוטיוב – כרמל
 
 - שם המשימה: פוסט יומי – כרמל – פרסום ביוטיוב
-- תזמון: CRON_TZ=Asia/Jerusalem 0 12 * * *
+- מזהה: trig_01Fu1CvtzETGXSTJgmeME1FK
+- תזמון: CRON_TZ=Asia/Jerusalem 24 11 * * 0-4 (ראשון–חמישי). המשימה מתחילה ב-11:24, מכינה הכול בלי לפרסם, מחכה ומפרסמת ב-12:00 בדיוק (PUBLISH_YOUTUBE.md סעיף 2B; צפנת וגיא, 21.12.2026)
 - דורש את המחשב של גיא: לא
 - חיבורים: Zapier, Google_Drive, Gmail, Microsoft_365, Claude_Code_Remote
 - התראות: push
+- הנוסח של ההוראה לא השתנה: השעה נקבעת ב-profile.json (publish.publish_at)
 
 ## נוסח ההוראה (להעתיק כמו שהוא)
 ```

@@ -32,7 +32,7 @@ For type "personal-mix" (profile "guy", Guy 20.12.2026): follow `profiles/<profi
 - Record "kind", "topic" (= the row's program), "domain" and "idea_id" in the draft and later in posts.json. There is no course (no "course" in spec/data; the "Course link" section below is for Carmel only).
 
 ## 3. Post text
-Per the style file. Leave the YouTube links as {{VIDEO}} and {{SHORT}} (filled at publish time).
+Per the style file. Leave the YouTube links as {{VIDEO}} and {{SHORT}} (filled at publish time). Carmel (`publish.texts_tool`; Tzafnat 21.12, Guy 21.12.2026): NO video link and no placeholder anywhere in the text – the LinkedIn link is added at publish time.
 **The line that opens the pain part must be new every day** (Tzafnat 15.12, Guy 16.12.2026; style file item 2). After writing the text, save it to a file and run `python3 <repo>/tools/check_opening.py <text file> <posts.json> <drafts/*.json of the last 14 days>` (read posts.json and those drafts from the posts page first; drafts count too, because an unpublished post is not in posts.json). Exit code 1 → rewrite the line it names and run again, until it prints OK. Apply the same rule to the narration and the on-screen text of the video.
 
 ## 4. Screens + spec
@@ -57,6 +57,7 @@ publish_files (patch), label "draft YYYY-MM-DD" (videos in a second call if one 
 - posts/YYYY-MM-DD.png (+ _2.png … for a carousel)
 - videos/YYYY-MM-DD.mp4, videos/YYYY-MM-DD_v.mp4, videos/YYYY-MM-DD_thumb.png, videos/YYYY-MM-DD_social.mp4, videos/YYYY-MM-DD_social_v.mp4 (profile "guy"), videos/YYYY-MM-DD_site.png (site_cover.png, when made), videos/YYYY-MM-DD_captions.srt (captions.srt – required)
 - drafts/YYYY-MM-DD.json: {"date","profile","program","series_no","title","item","text" (with {{VIDEO}}/{{SHORT}}),"images":[...],"sources":[{"title","url"}],"course":{"name","url","matched"},"kind","topic","domain","chapters":[...from chapters.json],"yt_title","yt_desc" (per the style file's YouTube description format, TOC from chapters),"status": "pending" (live) or "test" (test),"created":"<ISO time>","history":[]}
+With `publish.texts_tool` (Carmel): BEFORE saving, run `python3 <repo>/tools/carmel_texts.py --check <drafts file>` and fix the text, the title or the description until it prints OK. It checks the order (Carmel course before the official source, the source last before the hashtags), that no video line is left, and the YouTube title length and table of contents. Write "yt_title" and "yt_desc" clean, without any direction marks.
 Then list_files and check every file is there with the right size.
 
 ## 8a. Public media copies – only when `profile.publish.media_host` is "google_drive" (profile "guy", 20.12.2026)

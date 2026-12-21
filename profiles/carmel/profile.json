@@ -105,7 +105,7 @@
     "timezone": "Asia/Jerusalem",
     "days": "Sunday–Thursday only (no Friday/Saturday)",
     "prepare": "03:56 Sun–Thu",
-    "publish_youtube": "12:00 Sun–Thu",
+    "publish_youtube": "12:00 Sun–Thu exactly (the task starts at 11:24, prepares everything without publishing and waits – PUBLISH_YOUTUBE.md 2B; Tzafnat 21.12, Guy 21.12.2026)",
     "publish_social": "every hour at :27, every day, around the clock (Guy, 12.12.2026): a retry loop – each run with a waiting post tries to publish it through Guy's computer and emails Guy the result; once published on all social targets the loop closes (runs with nothing waiting finish quietly)",
     "manual_run": "on demand from a chat (procedures/MANUAL_RUN.md, tasks/carmel/manual-run.md) – any day, all stages at once"
   },
@@ -121,6 +121,10 @@
   },
   "publish": {
     "_הסבר": "רשימת יעדי הפרסום. enabled=false = לא מפרסמים שם. יעד של כרמל (carmel_*) פעיל רק אם גם המתג של כרמל פתוח (publish=true, או שהגיע התאריך publish_from), ויעד של גיא (guy_*) רק אם גם guy_switches.publish=true. ההגדרות הנוכחיות (גיא, 15.12.2026 בערב ו-16.12.2026): הפרסום אצל כרמל סגור עד יום ראשון 20.12.2026 כולל, ונפתח לבד בפוסט של יום שני 21.12.2026. עד אז לא מתפרסם כלום ולא יוצא מייל לצפנת ולאייל (PUBLISH_YOUTUBE.md סעיף 0A). הפרסום אצל גיא סגור.",
+    "_21_12_2026": "צפנת וגיא, 21.12.2026: ליוטיוב עולה רק הסרטון האנכי (youtube_videos), הטקסטים נבנים ונבדקים בכלי (texts_tool: יוטיוב מימין לשמאל, בלינקדאין הקישור אחרי שורת הפתיחה, בלי שורות סרטון בסוף, המקור הרשמי אחרון), והפרסום ב-12:00 בדיוק (publish_at). PUBLISH_YOUTUBE.md בראש הקובץ.",
+    "youtube_videos": "vertical",
+    "texts_tool": "tools/carmel_texts.py",
+    "publish_at": "12:00",
     "youtube": [
       {
         "target": "guy_channel",
@@ -160,7 +164,7 @@
         "target": "carmel_linkedin_company",
         "enabled": true,
         "procedure": "procedures/PUBLISH_YOUTUBE.md section 3A step 5",
-        "format": "post_with_graphic_and_video_link_on_top",
+        "format": "post_with_graphic_and_video_link_after_opening_line",
         "via": "zapier"
       }
     ],
@@ -174,7 +178,7 @@
       "note": "מתוכנן להמשך; לא תנאי לפרסום (גיא ואייל, 11.12.2026)"
     },
     "_notify_carmel_by_email": "הוחלף ב-carmel_switches.email (12.12.2026).",
-    "_social_format": "דף הפייסבוק של כרמל: הסרטון האנכי עצמו, שהופך ל-Reel, עם כל טקסט הפוסט בתיאור. דף הלינקדאין של כרמל: פוסט עם הגרפיקה, והקישור לסרטון בתחילת הפוסט (גיא, 15.12.2026). בפרופילים של גיא: פוסט וידאו דרך כרום."
+    "_social_format": "דף הפייסבוק של כרמל: הסרטון האנכי עצמו, שהופך ל-Reel, עם כל טקסט הפוסט בתיאור, בלי קישור לסרטון. דף הלינקדאין של כרמל: פוסט עם הגרפיקה, והקישור לסרטון אחרי שורת הפתיחה (גיא, 21.12.2026). בפרופילים של גיא: פוסט וידאו דרך כרום."
   },
   "exclusive_with": [
     "guy"
