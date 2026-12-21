@@ -228,6 +228,8 @@ ${P} :where(:not(svg, svg *)){all:revert}
 ${guideCss}
 /* התאמות להטמעה */
 ${P}{min-width:0;max-width:100%}
+/* שכבת הרקע של הארטיפקט קבועה על כל החלון, ובאתר היא צובעת גם את הכותרת ואת שולי העמוד. בהטמעה הרקע נשאר רק בתוך המדריך */
+${P}::before{content:none}
 ${P} .top{top:var(--cg-top)}
 ${P} .side{top:var(--cg-hb);z-index:99990;max-height:calc(100vh - var(--cg-hb))}
 ${P} .scrim{top:var(--cg-hb);z-index:99989}
