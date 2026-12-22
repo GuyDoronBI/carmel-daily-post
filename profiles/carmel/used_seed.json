@@ -1,0 +1,347 @@
+[
+ {
+  "key": "2026-12-22",
+  "date": "2026-12-22",
+  "program": "Claude Code",
+  "topic": "Claude Code",
+  "title": "ה-Claude Code אמר \"סיימתי\" – ולא באמת סיים: בדיקה של עבר או נכשל",
+  "domain": "תפעול ולוגיסטיקה",
+  "series_no": 27,
+  "urls": [
+   "https://code.claude.com/docs/en/best-practices"
+  ],
+  "opening": "הדוח החודשי כבר אצל ההנהלה ואז מישהו שואל"
+ },
+ {
+  "key": "2026-12-21",
+  "date": "2026-12-21",
+  "program": "Claude",
+  "topic": "Claude",
+  "title": "Claude Sheets – מבקשים בצ'אט, ומקבלים גיליון שאפשר להמשיך לערוך",
+  "domain": "שיווק",
+  "series_no": 26,
+  "urls": [
+   "https://claude.com/changelog/claude-sheets-is-generally-available",
+   "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
+  ],
+  "opening": "הקמפיין עולה ביום ראשון והקובץ שאמור לעקוב אחריו עדיין ריק"
+ },
+ {
+  "key": "2026-12-17",
+  "date": "2026-12-17",
+  "program": "Claude",
+  "topic": "Claude",
+  "title": "שלוש הצעות מחיר, טבלה אחת – פרומפט מוכן ל-Claude",
+  "domain": "רכש",
+  "series_no": 26,
+  "urls": [
+   "https://academy.claude.com/use-cases/compare-and-analyze-competing-options",
+   "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude",
+   "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
+  ],
+  "opening": "שלושה ספקים ענו לכם וכל אחד כתב את ההצעה אחרת",
+  "unpublished": true
+ },
+ {
+  "key": "2026-12-16",
+  "date": "2026-12-16",
+  "program": "Claude",
+  "topic": "Claude",
+  "title": "דרך עבודה אחת לכל הצוות – skill משותף ב-Claude",
+  "domain": "שירות לקוחות",
+  "series_no": 26,
+  "urls": [
+   "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+   "https://academy.claude.com/tutorials/how-to-create-a-skill-with-claude-through-conversation",
+   "https://academy.claude.com/tutorials/scaling-workflows-with-claude-cowork-at-your-organization"
+  ],
+  "opening": "מכירים את זה",
+  "unpublished": true
+ },
+ {
+  "key": "2026-12-15",
+  "date": "2026-12-15",
+  "program": "Copilot",
+  "topic": "Copilot Cowork",
+  "title": "\"תשלח את המייל ההוא\" – בקשה כללית מדי ל-Copilot Cowork, והתיקון",
+  "domain": "מכירות",
+  "series_no": 25,
+  "urls": [
+   "https://learn.microsoft.com/en-gb/microsoft-365/copilot/cowork/best-practices",
+   "https://support.microsoft.com/microsoft-365-copilot/get-started-with-cowork"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-14",
+  "date": "2026-12-14",
+  "program": "Copilot",
+  "topic": "Copilot",
+  "title": "המחברת של Copilot הפכה למקום עבודה של הצוות – Copilot Workspaces",
+  "domain": "ניהול פרויקטים",
+  "series_no": 24,
+  "urls": [
+   "https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces",
+   "https://mc.merill.net/message/MC1559638"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-13",
+  "date": "2026-12-13",
+  "program": "Power Apps",
+  "topic": "Power Platform",
+  "title": "רשימה הופכת לאפליקציה – Create an app ב-Power Apps",
+  "series_no": 23,
+  "urls": [
+   "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/app-from-sharepoint"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-12",
+  "date": "2026-12-12",
+  "program": "OneDrive",
+  "topic": "OneDrive",
+  "title": "אוספים מסמכים מכולם בקישור אחד – Request files ב-OneDrive",
+  "series_no": 22,
+  "urls": [
+   "https://support.microsoft.com/en-us/onedrive/create-a-file-request"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "test-2026-12-11",
+  "date": "2026-12-11",
+  "program": "Teams",
+  "topic": "Teams",
+  "title": "כותבים בלילה – נשלח בבוקר: Schedule message ב-Teams",
+  "series_no": 21,
+  "urls": [
+   "https://support.microsoft.com/en-us/office/schedule-chat-messages-in-teams-2fc5ea77-7bb4-4511-8f59-e62bac1c0f6a",
+   "https://support.microsoft.com/en-au/office/schedule-channel-messages-in-microsoft-teams-d89293e0-f9c9-4060-a511-2e8d705ed41f"
+  ],
+  "opening": "הרבה מאיתנו מסיימים את העבודה בערב ושולחים לצוות הודעות בשעות לא נוחות"
+ },
+ {
+  "key": "2026-12-11",
+  "date": "2026-12-11",
+  "program": "Power BI",
+  "title": "מעצבים גרף אחד – וכל הדוח אחיד: Style presets ב-Power BI",
+  "series_no": 20,
+  "urls": [
+   "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-visual-style-presets"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-10",
+  "date": "2026-12-10",
+  "program": "Excel",
+  "title": "טבלה הופכת לדוח חי – Excel canvas עם Copilot",
+  "series_no": 19,
+  "urls": [
+   "https://www.microsoft.com/microsoft-365/roadmap?filters=&searchterms=569424",
+   "https://techcommunity.microsoft.com/blog/excelblog/a-more-powerful-excel-new-functions-and-copilot-capabilities/4573868"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-09",
+  "date": "2026-12-09",
+  "program": "Copilot",
+  "title": "מצגת מהפגישה ומהמיילים – מקורות חדשים ל-Copilot ב-PowerPoint",
+  "series_no": 18,
+  "urls": [
+   "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--november-2026/4576395",
+   "https://support.microsoft.com/en-us/office/create-a-new-presentation-with-copilot-in-powerpoint-3222ee03-f5a4-4d27-8642-9c387ab4854d"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-08",
+  "date": "2026-12-08",
+  "program": "Azure",
+  "title": "תקציב לסוכני AI – מראש: Cost controls ב-Microsoft Foundry",
+  "series_no": 17,
+  "urls": [
+   "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls",
+   "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-07",
+  "date": "2026-12-07",
+  "program": "Planner",
+  "title": "המשימות הדחופות נצבעות לבד – Conditional Coloring ב-Planner",
+  "series_no": 16,
+  "urls": [
+   "https://support.microsoft.com/en-us/planner/use-conditional-colors-unified-plans",
+   "https://www.microsoft.com/microsoft-365/roadmap?filters=&searchterms=569476"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-06",
+  "date": "2026-12-06",
+  "program": "Office 365",
+  "title": "שיחה פרטית באמצע הפגישה – צ'אט צדדי ב-Teams",
+  "series_no": 15,
+  "urls": [
+   "https://techcommunity.microsoft.com/blog/microsoftteamsblog/whats-new-in-microsoft-teams--october---december-2026/4572650",
+   "https://www.microsoft.com/microsoft-365/roadmap?filters=&searchterms=573156"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-05",
+  "date": "2026-12-05",
+  "program": "Power BI",
+  "title": "דוח Power BI נפתח ישר בדפדפן – קבצי PBIX מ-OneDrive ו-SharePoint",
+  "urls": [
+   "https://learn.microsoft.com/en-us/power-bi/collaborate-share/office-integration/service-sharepoint-viewer",
+   "https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-04",
+  "date": "2026-12-04",
+  "program": "Excel",
+  "title": "הספק כולו בתא אחד – ה-Entities וה-Dot functions באקסל",
+  "urls": [
+   "https://techcommunity.microsoft.com/blog/microsoft365insiderblog/build-your-own-data-types-right-in-the-excel-grid/4578064",
+   "https://support.microsoft.com/excel/functions/entity-function"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-03",
+  "date": "2026-12-03",
+  "program": "Copilot",
+  "title": "ה-Copilot כבר מעדכן את המערכות שלכם – מחברים עם פעולות כתיבה ב-Copilot Chat וב-Cowork",
+  "urls": [
+   "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview",
+   "https://learn.microsoft.com/en-us/microsoft-365-copilot/release-notes"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-12-02",
+  "date": "2026-12-02",
+  "program": "Azure",
+  "title": "סוכן AI על מסמכי SharePoint – לפי ההרשאות: ה-Foundry IQ ב-Azure",
+  "urls": [
+   "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683"
+  ],
+  "opening": "כולם רוצים צאט על הנהלים שלנו"
+ },
+ {
+  "key": "2026-12-01",
+  "date": "2026-12-01",
+  "program": "Visio",
+  "title": "מתארים תהליך – וסוכן AI משרטט אותו ב-Visio: ה-Visio Desktop MCP",
+  "urls": [
+   "https://support.microsoft.com/en-us/visio/visio-desktop-mcp/what-can-you-do-with-visio-desktop-mcp",
+   "https://support.microsoft.com/en-us/visio/visio-desktop-mcp/configure-visio-desktop-mcp"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-11-30",
+  "date": "2026-11-30",
+  "program": "Planner",
+  "title": "דוח סטטוס אוטומטי ב-Planner – ה-Planner Agent כותב את הטיוטה",
+  "urls": [
+   "https://support.microsoft.com/en-us/planner/copilot/generate-automatic-status-reports-with-planner-agent",
+   "https://www.microsoft.com/microsoft-365/roadmap?filters=&searchterms=567886"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-11-29",
+  "date": "2026-11-29",
+  "program": "Office 365",
+  "title": "טופס SharePoint שמפעיל תהליך ב-Teams – Workflows עם הטריגר A form is submitted",
+  "urls": [
+   "https://support.microsoft.com/en-us/workflows/trigger-workflows-when-form-is-submitted",
+   "https://www.microsoft.com/microsoft-365/roadmap?filters=&searchterms=568932"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-11-28",
+  "date": "2026-11-28",
+  "program": "Power BI",
+  "title": "עדכוני נובמבר ב-Power BI: גרף מגמה בתוך כרטיס ה-Card",
+  "urls": [
+   "https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new",
+   "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-november-2026-feature-summary/5414287"
+  ],
+  "opening": "כמה פעמים שמתם בדוח כרטיס עם סהכ מכירות ומיד שאלו אתכם"
+ },
+ {
+  "key": "2026-11-27",
+  "date": "2026-11-27",
+  "program": "Excel",
+  "title": "כרטיסי שגיאה מפורטים ו-Fix this error באקסל – הסבר ותיקון לנוסחאות שנשברו",
+  "urls": [
+   "https://techcommunity.microsoft.com/blog/excelblog/whats-new-in-excel-november-2026/4573867"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-11-23",
+  "date": "2026-11-23",
+  "program": "Copilot",
+  "title": "Accounting skills ב-Copilot – התאמות בנק ופקודות יומן באקסל וב-Cowork",
+  "urls": [
+   "https://www.microsoft.com/microsoft-365/roadmap?filters=&searchterms=578864"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-11-22",
+  "date": "2026-11-22",
+  "title": "מיומנויות אישיות ב-Copilot באקסל, אפליקציות ב-Cowork ושינוי ב-Copilot של Power BI",
+  "urls": [
+   "https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-skills",
+   "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/whats-new-in-copilot-cowork-at-ignite-2026/4572242",
+   "https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-11-21",
+  "date": "2026-11-21",
+  "title": "ה-Copilot מראה מה שינה באקסל, מעצב מצגות בסגנון הארגון ובונה רשימות",
+  "urls": [
+   "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes",
+   "https://www.microsoft.com/microsoft-365/roadmap?filters=&searchterms=555878",
+   "https://www.microsoft.com/microsoft-365/roadmap?filters=&searchterms=534606"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-11-20",
+  "date": "2026-11-20",
+  "title": "ה-Copilot מנקה ומביא נתונים באקסל, ותוכניות מאוחדות ב-Planner",
+  "urls": [
+   "https://techcommunity.microsoft.com/blog/excelblog/whats-new-in-excel-october-2026/4549758",
+   "https://techcommunity.microsoft.com/blog/plannerblog/introducing-unified-tasks-and-plans-for-copilot-and-microsoft-365/4573958"
+  ],
+  "opening": "מכירים את זה"
+ },
+ {
+  "key": "2026-11-19",
+  "date": "2026-11-19",
+  "title": "מבקשים מ-Copilot, והקובץ נבנה – Office ב-Copilot, Pivot חי באקסל ועדכון Power BI",
+  "urls": [
+   "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/",
+   "https://news.microsoft.com/events/ignite/2026/book-of-news/",
+   "https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new"
+  ],
+  "opening": "מכירים את סוף החודש"
+ }
+]

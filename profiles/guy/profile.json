@@ -38,7 +38,7 @@
       "artifact": "private.profiles.guy.plan_page",
       "tool": "tools/plan.py"
     },
-    "not_carmel": "never the same topic, feature, example or source URL as a Carmel post (Carmel posts.json, last 30 days) or Carmel's draft of the same day or the next day – Carmel asked that what is published on their accounts is not published on Guy's",
+    "not_carmel": "never the same topic, feature, example or source URL as a Carmel post (Carmel posts.json and the \"used\" list in Carmel's plan.json, last 30 days – CONTENT.md) or Carmel's draft of the same day or the next day – Carmel asked that what is published on their accounts is not published on Guy's",
     "field_story": "only Guy's own real work that is written in CONTENT.md / IDEAS.json may be told as his experience; never invent a story, a client, a number or a result; never name a client",
     "window_days_if_no_previous": 14,
     "older_item_max_months": 2

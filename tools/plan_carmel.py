@@ -1,6 +1,10 @@
 """30-day post plan for a profile with content.type "weekly-mix" (Carmel Hadracha, Guy 20.12.2026).
 
-Usage (through tools/plan.py, same arguments): python3 tools/plan.py carmel <plan.json in/out> [--posts posts.json] [--today YYYY-MM-DD]
+Usage (through tools/plan.py, same arguments): python3 tools/plan.py carmel <plan.json in/out> [--posts posts.json] [--drafts <folder>] [--today YYYY-MM-DD]
+- "used" in plan.json (Guy, 22.12.2026: the posts page keeps only today's post) = the only memory of earlier posts, just what the
+  no-repeat checks need: {key, date, program, topic, title, domain, series_no, urls, opening}, newest first. Never the post text,
+  the graphic or the video. Built from profiles/<id>/used_seed.json + the "used" already in plan.json + posts.json. Nothing is ever
+  dropped from it. "unpublished": true (from --drafts: a post prepared before today that was not published) counts for the opening line only.
 - plan.json may be missing or "{}" (first run).
 - Every Sun–Thu date from today to today + content.plan.days_ahead gets a row: kind/label from content.days, topic by
   content.topic_rotation (the topic after the previous row's topic that fits the day's kind – content.plan.topic_kinds – and
@@ -22,6 +26,7 @@ import json, re, sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from check_opening import opening
 
 REPO = Path(__file__).resolve().parent.parent
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -41,6 +46,30 @@ plan = json.loads(txt) if txt.strip() else {}
 posts = json.loads(Path(opts["--posts"]).read_text(encoding="utf-8")) if "--posts" in opts and Path(opts["--posts"]).exists() else []
 WD = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 HE = {"sun": "ראשון", "mon": "שני", "tue": "שלישי", "wed": "רביעי", "thu": "חמישי"}
+
+# 0. what was already used (topic, URL, opening line, domain) – survives the posts page, which keeps only today's post
+seed = REPO / "profiles" / prof_id / "used_seed.json"
+used = {}
+def remember(p, unpublished=False):
+    key = p.get("id") or p.get("key") or p.get("date")
+    if not key or (unpublished and key in used and not used[key].get("unpublished")): return
+    u = {"key": key, "date": p.get("date")}
+    for k in ("program", "topic", "title", "domain", "series_no"):
+        if p.get(k): u[k] = p[k]
+    u["urls"] = [s["url"] for s in p.get("sources") or [] if s.get("url")]
+    u["opening"] = opening(p.get("text") or "")
+    if unpublished: u["unpublished"] = True
+    used[key] = u
+for u in (json.loads(seed.read_text(encoding="utf-8")) if seed.exists() else []) + plan.get("used", []):
+    used[u["key"]] = u
+if "--drafts" in opts:
+    for f in sorted(Path(opts["--drafts"]).glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d.get("text") and d.get("status") != "published" and d.get("date", "") < today.isoformat(): remember(d, unpublished=True)
+for p in posts: remember(p)
+used = sorted(used.values(), key=lambda u: (u["date"], u.get("series_no") or 0, u["key"]), reverse=True)
+published = [u for u in used if not u.get("unpublished")]
+
 KIND_KEY = {v["kind"]: k for k, v in DAYS.items()}
 
 # topics that have a category/playlist in CHANNELS.md (first column of the mapping table)
@@ -81,7 +110,7 @@ def prev_topic(before):
     for d in sorted(rows, reverse=True):
         if d < before and rows[d].get("topic") in TOPICS and rows[d].get("status") != "cancelled":
             return rows[d]["topic"]
-    for p in posts:                      # posts.json is newest first
+    for p in published:                  # newest first
         if p.get("topic") in TOPICS: return p["topic"]
     return None
 def next_topic(prev, kind):
@@ -108,9 +137,12 @@ for d, r in rows.items():
     else: r.pop("needs_detail", None)
 
 out = {"profile": prof_id, "updated": datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M"), "today": today.isoformat(),
-       "days_ahead": AHEAD, "detail_days": NEWS_DETAIL, "detail_days_other": DETAIL, "rows": [rows[d] for d in sorted(rows)]}
+       "days_ahead": AHEAD, "detail_days": NEWS_DETAIL, "detail_days_other": DETAIL, "rows": [rows[d] for d in sorted(rows)], "used": used}
 plan_path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps({"today": rows.get(today.isoformat()),
                   "needs_detail": [d for d, r in sorted(rows.items()) if r.get("needs_detail")],
                   "locked": [d for d, r in sorted(rows.items()) if r.get("locked")],
+                  "used": len(used), "used_dates": sorted({u["date"] for u in published})[-5:],
+                  "last_domains": [u.get("domain") for u in published[:3]],
+                  "next_series_no": max([u.get("series_no") or 0 for u in published] or [0]) + 1,
                   "rows": len(rows)}, ensure_ascii=False, indent=1))

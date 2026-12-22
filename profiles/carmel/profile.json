@@ -77,7 +77,7 @@
       "support.claude.com",
       "docs.claude.com"
     ],
-    "pick": "ONE item that the audience in STYLE.md can use in daily work; never repeat a topic or URL already in posts.json; only facts from the sources; UI names exactly as in the English interface",
+    "pick": "ONE item that the audience in STYLE.md can use in daily work; never repeat a topic or URL already in posts.json or in plan.json \"used\"; only facts from the sources; UI names exactly as in the English interface",
     "field_story": "no real field stories yet (Guy, 07.12) – never invent one",
     "plan": {
       "_הסבר": "תכנון הפוסטים של כרמל ל-30 יום קדימה (גיא, 20.12.2026). ארטיפקט התכנון משותף עם צפנת ואייל, ובקשות שלהם במייל משנות אותו (tasks/carmel/email-requests.md). PREPARE.md סעיף 2C, tools/plan.py (tools/plan_carmel.py). הנושא של היום נלקח מהשורה של היום. הכללים של התוכן לא השתנו.",
@@ -125,6 +125,8 @@
     "youtube_videos": "vertical",
     "texts_tool": "tools/carmel_texts.py",
     "publish_at": "12:00",
+    "page_keeps": "today",
+    "_page_keeps": "גיא, 22.12.2026: בדף הפוסטים נשאר רק הפוסט של היום, בלי היסטוריה. PUBLISH_YOUTUBE.md סעיף 4A, COMMON.md סעיף 8. רשימת הנושאים, הקישורים ושורות הפתיחה שכבר היו נשמרת ב-used בתוך plan.json, רק כדי לא לחזור עליהם.",
     "youtube": [
       {
         "target": "guy_channel",
