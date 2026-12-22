@@ -10,6 +10,9 @@
   `https://api.elevenlabs.io/v1/speech-to-text`, כותרת `Content-Type: multipart/form-data; boundary=XXBOUNDARYXX`,
   גוף עם השדות `model_id`=`scribe_v1`, `language_code`=`heb`, `cloud_storage_url`=`<audio_url>`. את ה-body של התשובה שומרים ב-`voice/<key>.stt.json`.
 
+## התסריט מגיע מהתכנון (גיא, 22.12.2026)
+כשיש תסריט בשורה של היום בארטיפקט התכנון, הוא הקריינות – מילה במילה (PREPARE.md סעיף 2S). ה-show ב-voice/lines.json הוא הטקסט של התסריט כמו שהוא, גם אם משפט ארוך מהמספרים שלמטה, ורק ה-say נכתב לפי כללי ההגייה. לפני ההקלטה: `python3 tools/script_lines.py check <profile> plan.json spec.json` חייב להחזיר OK. אין תסריט בשורה – כותבים את הקריינות לפי הכללים שלמטה.
+
 ## משפט אחד לכל סצנה
 `h0`, `h1` (שתי סצנות הפתיחה), `intro`, `d0`..`dN` (שלב לכל צעד בהדגמה), `q` (שאלת הדוגמה), `ex` (כרטיסי הדוגמה), `warn` (חשוב לדעת), `take` (המסר), `end` (כרטיס הסיום).
 - קצר: עד ~8 מילים בסצנה רגילה, עד ~20 ב-`ex` וב-`warn`. סצנה שהמשפט שלה ארוך מתארכת אוטומטית.
