@@ -5,9 +5,10 @@ A row of plan.json holds:  "script": {"kind": "draft" | "final", "parts": [{"par
   A "draft" may be corrected by Guy, Tzafnat or Eyal until the night before; the video is then built from it word for word.
 
 Commands (exit 0 = fine; 1 = a problem, printed; 3 = "NONE", today's row has no script):
-  today   <profile> <plan.json> [--date YYYY-MM-DD]            print today's script and its estimated length (a final one = already used → NONE)
+  today   <profile> <plan.json> [--date YYYY-MM-DD]            print today's script and its estimated length (a final one = already used → NONE;
+                                                               a subject in tools/retired.json → RETIRED, exit 1)
   lint    <profile> <plan.json | scripts.json> [--date D]      check draft scripts (structure, length, banned words, repeats)
-  missing <profile> <plan.json> [--today D]                    the rows that should have a script and don't, nearest first
+  missing <profile> <plan.json> [--today D]                    the rows that should have a script and don't, nearest first; rows on a retired feature apart
   add     <profile> <plan.json> <scripts.json>                 add {"YYYY-MM-DD": [parts]} – never touches a row that has a script
   check   <profile> <plan.json> <spec.json> [--date D]         the narration (voice/lines.json "show") = the script, word for word
   final   <profile> <plan.json> <spec.json> [--date D]         after the render: mark the script "final"; no script / changed
@@ -23,6 +24,7 @@ END = {"carmel": "כרמל הדרכה. Learn. Lead. Implement.", "guy": "גיא 
 WORDS = {"carmel": (75, 122), "guy": (75, 108)}       # about 0.78 s per word on finished videos: 60–100 s / 60–90 s
 BANNED = [(r"מכירים\s+את\s+(זה|המצב|הסיטואציה|התחושה)", "'מכירים את זה' and its variations"), (r"קרמל", "'קרמל' – write כרמל"),
           (r"חווי(ה|ית|ות)\b", "'חוויה' – write ממשק"), (r"\bשקף|שקפים", "'שקף' – write שקופית"), (r"בעולם המשתנה", "a cliché")]
+RETIRED = json.loads((REPO / "tools" / "retired.json").read_text(encoding="utf-8"))["items"]    # features the maker cancelled
 MADE = ("prepared", "published")
 SCENES = ["cover", "h0", "h1", "intro"] + [f"d{i}" for i in range(20)] + ["q", "ex", "warn", "take", "end"]
 
@@ -38,6 +40,10 @@ def save(p, d): Path(p).write_text(json.dumps(d, ensure_ascii=False, indent=1), 
 def parts_of(row): return [x for x in ((row or {}).get("script") or {}).get("parts") or [] if (x.get("text") or "").strip()]
 def is_final(row): return ((row or {}).get("script") or {}).get("kind") == "final"
 def text_of(parts): return " ".join(x["text"].strip() for x in parts)
+def retired(*texts):
+    """The cancelled features (tools/retired.json) that a title, a description or a script leans on."""
+    return [f"a retired feature ({x['since']}): {x['what']} – {x['source']}" for x in RETIRED if any(re.search(x["pattern"], t or "", re.I) for t in texts)]
+def of_row(row): return retired((row or {}).get("title"), (row or {}).get("desc"))
 def pain(parts):
     """What comes after the opening question in the first part."""
     return " ".join(words(parts[0]["text"].split("?", 1)[-1])) if parts else ""
@@ -59,6 +65,7 @@ def problems(prof, parts):
         if x["part"].strip() in ("השאלה של הסרטון", "הדגמה שלב אחר שלב", "ומה עוד אפשר לעשות?", "חשוב לדעת", "השורה התחתונה"): out.append("a generic title: " + x["part"])
         if len(words(x["text"])) < 9: out.append(f"part '{x['part']}' is under 9 words (a chapter needs 10 seconds)")
         if re.search(r"<[a-z/]", x["text"]): out.append("HTML in the text")
+    out += retired(t, *[x.get("part") for x in parts])
     for rx, why in BANNED:
         if re.search(rx, t): out.append("not allowed: " + why)
     if prof == "guy" and re.search(r"כרמל", t): out.append("Guy's own videos never mention Carmel")
@@ -77,6 +84,7 @@ def main():
     if cmd == "today":
         ps = parts_of(row)
         if is_final(row): print("NONE – the script in today's row belongs to a video that was already made (a second post of the day): write the narration as usual"); sys.exit(3)
+        if of_row(row): print("RETIRED – the subject of today's row must be replaced first (PREPARE.md 2C step 3 / CONTENT.md):", "; ".join(of_row(row))); sys.exit(1)
         if not ps: print("NONE – no script in today's row: write the narration as usual"); sys.exit(3)
         n = len(words(text_of(ps)))
         print(json.dumps({"date": today, "title": row.get("title"), "domain": row.get("domain"), "kind": row["script"].get("kind"), "words": n,
@@ -89,27 +97,28 @@ def main():
         if "date" in o: items = {today: items[today]}
         bad = 0; seen = {}
         for d in sorted(items):
-            ps = parts_of(items[d]); pr = problems(prof, ps); pn = pain(ps)
+            ps = parts_of(items[d]); pr = problems(prof, ps) + of_row(items[d]); pn = pain(ps)
             if pn and pn in seen: pr.append("the same opening as " + seen[pn])
             seen[pn] = d; bad += bool(pr)
             print(("FAIL " if pr else "ok   ") + d, len(words(text_of(ps))), "words", "; ".join(pr))
         sys.exit(1 if bad else 0)
 
     if cmd == "missing":
-        ahead, news = int(CFG.get("days_ahead", 30)), int(CFG.get("news_detail_days", 7)); t0 = date.fromisoformat(today); need = []; topic = []
+        ahead, news = int(CFG.get("days_ahead", 30)), int(CFG.get("news_detail_days", 7)); t0 = date.fromisoformat(today); need = []; topic = []; gone = {}
         for d in sorted(rows):
             r = rows[d]; gap = (date.fromisoformat(d) - t0).days
             if gap < 1 or gap > (news if r.get("kind") == "news" else ahead): continue
             if r.get("status") in MADE + ("cancelled",) or parts_of(r): continue
+            if of_row(r): gone[d] = "; ".join(of_row(r)); continue
             (need if r.get("title") and r.get("desc") and not r.get("needs_detail") and not r.get("needs_idea") else topic).append(d)
-        print(json.dumps({"write_script": need, "no_topic_yet": topic}, ensure_ascii=False)); return
+        print(json.dumps({"write_script": need, "no_topic_yet": topic, "retired_subject": gone}, ensure_ascii=False)); return
 
     if cmd == "add":
         new = load(a[3]); done = []; skipped = []
         for d, ps in sorted(new.items()):
             r = rows.get(d)
             if r is None or parts_of(r) or r.get("status") in MADE + ("cancelled",): skipped.append(d); continue
-            pr = problems(prof, ps)
+            pr = problems(prof, ps) + of_row(r)
             if pr: print("FAIL", d, "; ".join(pr)); sys.exit(1)
             r["script"] = {"kind": "draft", "parts": [{"part": x["part"].strip(), "text": x["text"].strip()} for x in ps]}; done.append(d)
         save(path, plan); print(json.dumps({"added": done, "left_as_is": skipped}, ensure_ascii=False)); return

@@ -1,0 +1,12 @@
+{
+ "_הסבר": "יכולות שהיצרן ביטל, גם אם דף ההוראות שלהן עוד מופיע באתר ולא מזכיר את הביטול. tools/script_lines.py לא מקבל תסריט שנשען על אחת מהן (PREPARE.md 2C סעיף 3, 2S, 10). מוסיפים שורה רק אחרי שהביטול נקרא בהודעה רשמית: pattern (ביטוי רגולרי), what, since, source, use (במה להשתמש במקום).",
+ "items": [
+  {
+   "pattern": "Create with Copilot|Describe it to design it",
+   "what": "Power Automate: creating a flow from a description (Create with Copilot / Describe it to design it) and Copilot in the flow designer",
+   "since": "2026-11-30",
+   "source": "https://learn.microsoft.com/en-us/power-platform/important-changes-coming",
+   "use": "a flow from a ready template, or building it in the designer"
+  }
+ ]
+}
