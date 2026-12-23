@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>תכנון הפוסטים – כרמל הדרכה – 30 יום</title>
-<meta name="claude:search" content="תכנון הפוסט היומי של כרמל הדרכה ל-30 יום קדימה, ראשון עד חמישי: לכל יום תאריך, סוג הפוסט, התוכנה ותיאור קצר. הנושאים מפורטים לשבוע הקרוב, מה שפורסם מסומן עם קישורים, ונושאים שהתבקשו מסומנים בשם המבקש. עיצוב בהיר בצבעי כרמל, מימין לשמאל.">
+<meta name="claude:search" content="תכנון הפוסט היומי של כרמל הדרכה ל-30 יום קדימה, ראשון עד חמישי: לכל יום תאריך, סוג הפוסט, התוכנה ותיאור קצר. הנושאים מפורטים ל-30 יום, ובחידוש היומי לשבוע הקרוב בלבד. מה שפורסם מסומן עם קישורים, ונושאים לפי הנחיה מסומנים בשם המנחה. חלון קופץ מסביר איך מתכננים את התוכן, ולכל סרטון יש חלון עם התסריט ועם כפתור לשינוי תוכן. עיצוב בהיר בצבעי כרמל, מימין לשמאל.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F7F9F4,#0F1430);--card:light-dark(#fff,#181F45);--ink:light-dark(#2B2C76,#E4E7FF);--soft:light-dark(#3A4A5A,#AEB6D6);--navy:light-dark(#2B2C76,#9EA6FF);--green:light-dark(#066758,#6FD8C4);--lime:#8DC63F;--yellow:#FFDE17;--sky:light-dark(#E3F0FA,#22305E);--mint:light-dark(#EAF5DD,#1E3A2E);--line:light-dark(#DDE3D3,#2C3566)}
@@ -31,9 +31,10 @@ main.wrap{padding-bottom:56px}
   <img src="logo.png" alt="כרמל הדרכה">
   <div>
     <h1>תכנון הפוסטים – 30 יום</h1>
-    <p>כל הפוסטים היומיים של כרמל הדרכה מעכשיו ועד 30 יום קדימה, ראשון עד חמישי. הנושאים מפורטים לשבוע הקרוב; בהמשך מופיעים סוג הפוסט והתוכנה, והפירוט נקבע כשהיום מתקרב, לפי החידושים העדכניים. התכנון מתעדכן כל בוקר. בקשה לשינוי נושא, תאריך או תוכנה – במייל לגיא, והתכנון יתעדכן בהתאם.</p>
+    <p>כל הפוסטים היומיים של כרמל הדרכה מעכשיו ועד 30 יום קדימה, ראשון עד חמישי. כל הנושאים מפורטים ל-30 יום. רק בחידוש היומי (ימי שני) הנושא מפורט לשבוע הקרוב, ובהמשך הוא נקבע כשהיום מתקרב, לפי החידושים העדכניים. התכנון מתעדכן כל בוקר. הנחיה לשינוי נושא, תאריך או תוכנה – במייל לגיא, והתכנון יתעדכן בהתאם.</p>
     <div class="kinds" id="kinds"></div>
     <div class="up" id="up"></div>
+    <button type="button" class="pbtn" id="genbtn" aria-haspopup="dialog">שיטת התכנון לכל הסרטונים</button>
   </div>
 </div></header>
 <style>
@@ -66,6 +67,69 @@ main.wrap{padding-bottom:56px}
 <main class="wrap">
   <div id="plan"><p class="empty">טוען את התכנון…</p></div>
 </main>
+<style>
+.pbtn{font:700 15px/1.3 Heebo,Arial,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;background:#2B2C76;color:#fff}
+.pbtn:focus-visible,.scr:focus-visible,.dlg button:focus-visible,.dlg a:focus-visible,.dlg textarea:focus-visible{outline:3px solid #8DC63F;outline-offset:2px}
+.hero .pbtn{margin-top:16px}
+.scr{font:700 15px/1.3 Heebo,Arial,sans-serif;margin-top:10px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.scr:hover{background:var(--sky)}
+.dlg{direction:rtl;text-align:right;border:0;border-radius:18px;padding:0;width:min(720px,calc(100vw - 24px));max-height:min(88dvh,900px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(10,20,60,.35);overflow:hidden}
+.dlg[open]{display:flex;flex-direction:column}
+.dlg::backdrop{background:rgba(12,18,48,.55)}
+.dlg header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.dlg h2{margin:0;font-size:22px;line-height:1.25;color:var(--navy)}
+.dlg .sub{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.dlg .x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--sky);color:var(--ink);font:700 22px/1 Heebo,Arial,sans-serif;cursor:pointer}
+.dlg .body{overflow-y:auto;padding:4px 20px 22px;overscroll-behavior:contain}
+.dlg h3{margin:18px 0 6px;font-size:17px;color:var(--green)}
+.dlg p{margin:6px 0}
+.dlg ul{margin:8px 0 0;padding:0 20px 0 0}
+.dlg li{margin-bottom:8px}
+.dlg .state{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;border-radius:999px;padding:4px 14px;background:var(--mint);color:var(--ink)}
+.dlg .state.none{background:var(--sky)}
+.sc{margin:12px 0 0}
+.sc dt{font-weight:800;font-size:15px;color:var(--navy);margin-top:12px}
+.sc dd{margin:2px 0 0}
+.askbox{margin-top:22px;padding:4px 16px 16px;border-radius:14px;background:var(--sky)}
+.askbox h3{margin-top:12px}
+.askbox textarea{display:block;width:100%;min-height:110px;margin-top:8px;padding:12px;border:1.5px solid var(--navy);border-radius:12px;background:var(--card);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;direction:rtl;text-align:right;resize:vertical}
+.askbox .pbtn{display:inline-block;margin-top:12px;text-decoration:none}
+.askbox .pbtn:disabled{opacity:.55;cursor:default}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px;border:1.5px solid var(--navy);border-radius:999px;cursor:pointer;font-weight:700}
+.who label:has(:checked){background:#2B2C76;border-color:#2B2C76;color:#fff}
+.who label:has(:focus-visible){outline:3px solid #8DC63F;outline-offset:2px}
+.who input{width:18px;height:18px;margin:0;accent-color:#8DC63F}
+.msg{min-height:1.5em;margin:10px 0 0!important;font-weight:700}
+.rq{list-style:none;padding:0!important}
+.rq li{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:8px}
+.rq .m{font-size:13px;color:var(--soft)}
+.rq .tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.rq .st{margin-right:6px}
+@media(max-width:560px){.dlg{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:18px 18px 0 0}.dlg header{padding:14px 16px 12px}.dlg .body{padding:2px 16px 20px}.dlg h2{font-size:20px}}
+</style>
+<dialog class="dlg" id="dlg" aria-labelledby="dh">
+  <header><div><h2 id="dh"></h2><p class="sub" id="dsub"></p></div><button type="button" class="x" id="dx" aria-label="סגירת החלון">×</button></header>
+  <div class="body">
+    <div id="dgen"><ul><li><b>סוג הפוסט נקבע לפי היום:</b> ביום ראשון טיפ יומי, ביום שני חידוש יומי, ביום שלישי טעות נפוצה והתיקון שלה, ביום רביעי טיפ להטמעה, וביום חמישי רעיון מוכן להעתקה. בשישי ובשבת אין פוסט.</li><li><b>הנושא מתחלף לפי סבב קבוע:</b> Copilot, ‏Copilot Cowork, ‏Claude, ‏Claude Code, ‏Office with Copilot, ‏Planner, ‏Power Automate, ‏Power BI, ‏Teams, ‏OneDrive ו-Power Platform. נושאי ההטמעה של M365 ושל Copilot נכנסים רק בימי רביעי.</li><li><b>התכנון זז כל יום:</b> בכל בוקר, מראשון עד חמישי, התכנון מתקדם ותמיד מראה 30 יום קדימה. לכל יום חדש נבחר דבר אחד מעשי מתוך התיעוד הרשמי של Microsoft או של Anthropic, ונושא שכבר פורסם לא חוזר.</li><li><b>החידוש היומי נקבע מאוחר יותר:</b> החידוש של יום שני נבחר רק בשבוע שלפני הפרסום, כדי שיהיה עדכני. עד אז מופיע שם התוכנה בלבד.</li><li><b>מה שתוכנן נשאר:</b> נושא מתחלף רק אם היכולת השתנתה, אם הוא חוזר על פוסט שפורסם, או אם יצא חידוש חשוב יותר. נושא שהנחיתם עליו נשאר קבוע.</li><li><b>הדוגמאות מתחלפות:</b> בכל פוסט יש דוגמה מתחום עסקי אחר משלושת הפוסטים האחרונים, למשל רכש, מכירות או תפעול.</li><li><b>המבנה של כל סרטון קבוע:</b> שאלה, הבעיה, שם הנושא, הדגמה בכמה שלבים, שימושים נוספים, מה חשוב לדעת ומסר לסיום. האורך הוא 60 עד 100 שניות.</li><li><b>התסריט:</b> לכל סרטון נכתב תסריט 30 יום מראש, ולחידוש היומי בשבוע שלפני הפרסום. שינוי תוכן מעדכן את התסריט כאן, והסרטון מופק ממנו לפנות בוקר ביום הפרסום, אחרי בדיקה נוספת מול המקורות.</li></ul></div>
+    <div id="dscr" hidden><span class="state" id="dstate"></span><div id="dtext"></div></div>
+    <section class="askbox" style="background:none;padding:0"><h3 id="askh" hidden></h3>
+      <div id="cform" style="display:none">
+        <h3 id="cfh">שינוי תוכן</h3>
+        <div class="who" role="radiogroup" aria-label="מי כותב"><label><input type="radio" name="cby" value="צפנת">צפנת</label><label><input type="radio" name="cby" value="אייל">אייל</label><label><input type="radio" name="cby" value="גיא">גיא</label></div>
+        <label for="askt" style="display:block;font-weight:700;margin-top:14px">מה לשנות?</label>
+        <textarea id="askt" maxlength="4000"></textarea>
+        <button type="button" class="pbtn" id="asks">שמירה</button>
+        <p class="msg" id="askm" role="status"></p>
+        <div id="askprev" style="display:none"><h3>שינויים קודמים</h3><ul class="rq" id="askl"></ul></div>
+      </div>
+      <button type="button" class="pbtn" id="asklink" aria-haspopup="dialog"><span aria-hidden="true">✎</span> שינוי תוכן</button></section>
+  </div>
+</dialog>
+<dialog class="dlg" id="pop" aria-labelledby="ph">
+  <header><div><h2 id="ph">שינוי תוכן</h2><p class="sub" id="psub"></p></div><button type="button" class="x" id="px" aria-label="סגירת החלון">×</button></header>
+  <div class="body"><div id="pembed" title="שינוי תוכן"><p>הדפדפן חסם את החלון הקופץ. <a id="pfall" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700">לפתיחת הטופס</a></p></div></div>
+</dialog>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -84,16 +148,113 @@ function card(r,todayIso,detailUntil){
   const links=LINKS.filter(x=>L[x[0]]).map(x=>'<a href="'+esc(L[x[0]])+'" target="_blank" rel="noopener">'+x[1]+'</a>').join('');
   const src=(!pub&&r.sources||[]).filter(s=>s&&s.url).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title||'מקור')+'</a>').join(' · ');
   const isToday=r.date===todayIso;
-  const req=r.requested_by?'<span class="req">לבקשת '+esc(r.requested_by)+'</span>':'';
+  const req=r.requested_by?'<span class="req">לפי הנחיית '+esc(r.requested_by)+'</span>':'';
   return '<div class="row'+(isToday?' today':'')+(pub?' pub':'')+(cx?' cx':'')+'"><div class="d"><b>'+dm(r.date)+'</b><span>יום '+esc(r.weekday)+(isToday?' · היום':'')+'</span></div>'+
    '<div><div class="top"><span class="k '+esc(r.kind)+'">'+esc(label)+'</span>'+(r.topic?'<span class="tp">'+esc(r.topic)+'</span>':'')+'<span class="st'+(pub?' pub':'')+'">'+esc(ST[r.status]||r.status||'')+'</span>'+req+'</div>'+
    '<div class="t'+(far&&!r.title?' far':'')+'">'+esc(title)+'</div>'+
    (r.desc?'<div class="ds">'+esc(r.desc)+'</div>':(far?'<div class="ds">הנושא המדויק ייקבע בשבוע של הפרסום, לפי החידושים העדכניים.</div>':''))+
-   (r.request?'<div class="note">הבקשה: '+esc(r.request)+'</div>':'')+
-   (links?'<div class="links">'+links+'</div>':'')+(src?'<div class="src">מקורות: '+src+'</div>':'')+'</div></div>';
+   (r.request?'<div class="note">ההנחיה: '+esc(r.request)+'</div>':'')+
+   (links?'<div class="links">'+links+'</div>':'')+(src?'<div class="src">מקורות: '+src+'</div>':'')+scrBtn(r)+'</div></div>';
 }
+const GENERAL_TITLE="שיטת התכנון לכל הסרטונים";
+const GENERAL_SUB="הלוגיקה של התכנון, חודש קדימה";
+const NOSCRIPT="התסריט עוד לא נכתב. הנחיה שנכתבת עכשיו יכולה להיכנס אליו.";
+const NOTOPIC='הנושא המדויק ייקבע בשבוע שלפני הפרסום. אפשר כבר עכשיו לקבוע נושא או כיוון.';
+const rowTitle=r=>r.title||(r.kind==='news'?'חידוש/עדכון ב-':(KIND[r.kind]||r.label||'')+' ב-')+(r.topic||'');
+/* החלונות הקופצים: תכנון התוכן, ותסריט לכל סרטון */
+const ROWS={};
+const scrBtn=r=>r.status==='cancelled'?'':'<div><button type="button" class="scr" data-d="'+esc(r.date)+'" aria-haspopup="dialog">התסריט ושינוי תוכן</button></div>';
+const dlg=document.getElementById('dlg'), $=id=>document.getElementById(id);
+let cur=null;
+function fillScript(r){
+  const s=r.script&&Array.isArray(r.script.parts)&&r.script.parts.length?r.script:null;
+  const draft=s&&s.kind==='draft';
+  const made=r.status==='prepared'||r.status==='published';
+  $('dstate').textContent=s?(draft?'טיוטת תסריט. אפשר לשנות תוכן עד הלילה שלפני הפרסום':'התסריט הסופי. הסרטון כבר הופק, ושינוי בו דורש הפקה מחדש'):(made?'הסרטון כבר הופק':'עוד אין תסריט לסרטון הזה');
+  $('dstate').className='state'+(s?'':' none');
+  const box=$('dtext');box.replaceChildren();
+  const p=(t,tag)=>{const e=document.createElement(tag||'p');e.textContent=t;return e};
+  if(s){const dl=document.createElement('dl');dl.className='sc';s.parts.forEach(x=>{dl.append(p(x.part||'','dt'),p(x.text||'','dd'))});box.append(dl)}
+  else{
+    if(r.desc)box.append(p('מה יראו בסרטון','h3'),p(r.desc));
+    box.append(p(made?'התסריט המלא לא נשמר כאן. שינוי בסרטון דורש הפקה מחדש.':r.title&&r.desc?NOSCRIPT:NOTOPIC));
+  }
+}
+function openDlg(key){
+  cur=key;const r=ROWS[key];
+  if(key==='general'){$('dh').textContent=GENERAL_TITLE;$('dsub').textContent=GENERAL_SUB;$('dgen').hidden=false;$('dscr').hidden=true;$('askh').textContent='בקשה לשינוי התהליך כולו'}
+  else{if(!r)return;$('dh').textContent=rowTitle(r);$('dsub').textContent='יום '+(r.weekday||'')+', '+dm(r.date)+(r.topic||r.tool?' · '+(r.topic||r.tool):'');$('dgen').hidden=true;$('dscr').hidden=false;fillScript(r);$('askh').textContent='בקשה לשינוי התסריט'}
+  setAsk(key,r);
+  if(!dlg.open)dlg.showModal();
+  dlg.querySelector('.body').scrollTop=0;
+}
+$('genbtn').addEventListener('click',()=>openDlg('general'));
+$('plan').addEventListener('click',e=>{const b=e.target.closest('.scr');if(b)openDlg(b.dataset.d)});
+$('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+/* כרמל: הבקשה נכתבת בארטיפקט הבקשות, שפתוח רק למוזמנים. ארטיפקט התכנון עצמו נשאר לצפייה */
+const ASK='https://claude.ai/artifact/HVcpcjKSn8XT2Cq7J7JhuJ';
+/* השדה בחלון נשמר במסד הנתונים של הארטיפקט, אוסף requests. מי שאינו מורשה לשמור כאן רואה במקומו את הכפתור לדף הכתיבה */
+const RQ={db:null,byId:'',rows:[],busy:false};
+const RST={new:'התקבל',in_progress:'בטיפול',done:'בוצע',declined:'לא יבוצע',unclear:'ממתין להבהרה'};
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+const dk=k=>'carmel-change-'+k;
+const rqWhen=v=>{const d=new Date(v);return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+' בשעה '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const who=()=>document.querySelector('input[name=cby]:checked')?.value||'';
+document.querySelectorAll('input[name=cby]').forEach(e=>{e.checked=e.value===store.get('carmel-by');e.addEventListener('change',()=>store.set('carmel-by',e.value))});
+function setAsk(key){$('askt').value=store.get(dk(key));$('askm').textContent='';paintAsk()}
+function paintAsk(){
+  $('cform').style.display=RQ.db?'':'none';$('asklink').style.display=RQ.db?'none':'';
+  if(!RQ.db)return;
+  $('asks').disabled=RQ.busy;
+  const rows=RQ.rows.filter(r=>cur==='general'?r.scope==='general':r.date===cur);
+  $('askprev').style.display=rows.length?'':'none';
+  $('askl').replaceChildren(...rows.map(r=>{
+    const li=document.createElement('li'),m=document.createElement('div'),st=document.createElement('span'),t=document.createElement('div');
+    m.className='m';m.textContent=[r.by||'',rqWhen(r.at)].filter(Boolean).join(' · ');
+    st.className='st';st.textContent=RST[r.status]||'התקבל';m.append(' ',st);
+    t.className='tx';t.textContent=r.text||'';li.append(m,t);
+    const note=r.note||(r.status==='unclear'?'לא הבנתי, מה לשנות?':'');
+    if(note){const n=document.createElement('div');n.className='m';n.textContent=note;li.append(n)}
+    return li}));
+}
+$('askt').addEventListener('input',()=>store.set(dk(cur),$('askt').value));
+$('asks').addEventListener('click',async()=>{
+  const text=$('askt').value.trim(),key=cur,r=ROWS[key],by=who();
+  if(!by){$('askm').textContent='חסר השם של מי שכותב.';return}
+  if(!text){$('askm').textContent='חסר תיאור של השינוי.';$('askt').focus();return}
+  if(!RQ.db||RQ.busy)return;
+  RQ.busy=true;$('asks').disabled=true;$('askm').textContent='שומר…';
+  try{
+    const id='r-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+    await RQ.db.doc('requests/'+id).set({scope:key==='general'?'general':'video',date:key==='general'?'':key,title:r?rowTitle(r):'',by,byId:RQ.byId||'',text,at:new Date().toISOString(),status:'new',note:''});
+    store.set(dk(key),'');if(cur===key){$('askt').value='';$('askm').textContent='נשמר.'}
+  }catch(e){if(cur===key)$('askm').textContent='השינוי לא נשמר. הטקסט נשאר בשדה, ואפשר לנסות שוב.'}
+  RQ.busy=false;$('asks').disabled=false;
+});
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  const [db,user]=await Promise.all([claude.use('db').catch(()=>null),claude.use('user').catch(()=>null)]);
+  if(!db||!user||(await user.can("data.write"))===false)return;
+  RQ.byId=await user.id();RQ.db=db;if(cur)paintAsk();
+  db.collection('requests').onSnapshot(s=>{RQ.rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));if(cur)paintAsk()},()=>{});
+})().catch(()=>{});
+const pop=$('pop'),target=key=>key==='general'?'general':'d-'+key;
+/* נפתח בחלון קטן נפרד; אם הדפדפן חוסם אותו, מופיע חלון עם קישור */
+function openPop(){
+  const key=cur;
+  let w=null;
+  try{w=window.open(ASK+'#'+target(key),'_blank','popup=yes,width=680,height=780,left=200,top=80')}catch(e){}
+  if(w)return;
+  $('psub').textContent=$('dh').textContent;
+  const f=$('pfall');if(f)f.href=ASK+'#'+target(key);
+  if(!pop.open)pop.showModal();
+}
+$('asklink').addEventListener('click',openPop);
+$('px').addEventListener('click',()=>pop.close());
+pop.addEventListener('click',e=>{if(e.target===pop)pop.close()});
 fetch('plan.json',{cache:'no-store'}).then(r=>r.json()).then(p=>{
-  const rows=p.rows||[];
+  const rows=p.rows||[];rows.forEach(r=>ROWS[r.date]=r);
   const todayIso=iso(new Date());
   const ref=p.today&&p.today>todayIso?p.today:todayIso;
   const detailUntil=new Date(pd(ref).getTime()+(p.detail_days||7)*864e5);
