@@ -113,7 +113,7 @@ main.wrap{padding-bottom:56px}
   <div class="body">
     <div id="dgen"><ul><li><b>סוג הפוסט נקבע לפי היום:</b> ביום ראשון טיפ יומי, ביום שני חידוש יומי, ביום שלישי טעות נפוצה והתיקון שלה, ביום רביעי טיפ להטמעה, וביום חמישי רעיון מוכן להעתקה. בשישי ובשבת אין פוסט.</li><li><b>הנושא מתחלף לפי סבב קבוע:</b> Copilot, ‏Copilot Cowork, ‏Claude, ‏Claude Code, ‏Office with Copilot, ‏Planner, ‏Power Automate, ‏Power BI, ‏Teams, ‏OneDrive ו-Power Platform. נושאי ההטמעה של M365 ושל Copilot נכנסים רק בימי רביעי.</li><li><b>התכנון זז כל יום:</b> בכל בוקר, מראשון עד חמישי, התכנון מתקדם ותמיד מראה 30 יום קדימה. לכל יום חדש נבחר דבר אחד מעשי מתוך התיעוד הרשמי של Microsoft או של Anthropic, ונושא שכבר פורסם לא חוזר.</li><li><b>החידוש היומי נקבע מאוחר יותר:</b> החידוש של יום שני נבחר רק בשבוע שלפני הפרסום, כדי שיהיה עדכני. עד אז מופיע שם התוכנה בלבד.</li><li><b>מה שתוכנן נשאר:</b> נושא מתחלף רק אם היכולת השתנתה, אם הוא חוזר על פוסט שפורסם, או אם יצא חידוש חשוב יותר. נושא שהנחיתם עליו נשאר קבוע.</li><li><b>הדוגמאות מתחלפות:</b> בכל פוסט יש דוגמה מתחום עסקי אחר משלושת הפוסטים האחרונים, למשל רכש, מכירות או תפעול.</li><li><b>המבנה של כל סרטון קבוע:</b> שאלה, הבעיה, שם הנושא, הדגמה בכמה שלבים, שימושים נוספים, מה חשוב לדעת ומסר לסיום. האורך הוא 60 עד 100 שניות.</li><li><b>התסריט:</b> לכל סרטון נכתב תסריט 30 יום מראש, ולחידוש היומי בשבוע שלפני הפרסום. שינוי תוכן מעדכן את התסריט כאן, והסרטון מופק ממנו לפנות בוקר ביום הפרסום, אחרי בדיקה נוספת מול המקורות.</li></ul></div>
     <div id="dscr" hidden><span class="state" id="dstate"></span><div id="dtext"></div></div>
-    <section class="askbox" style="background:none;padding:0"><h3 id="askh" hidden></h3>
+    <section class="askbox" id="abox" style="background:none;padding:0"><h3 id="askh" hidden></h3>
       <div id="cform" style="display:none">
         <h3 id="cfh">שינוי תוכן</h3>
         <div class="who" role="radiogroup" aria-label="מי כותב"><label><input type="radio" name="cby" value="צפנת">צפנת</label><label><input type="radio" name="cby" value="אייל">אייל</label><label><input type="radio" name="cby" value="גיא">גיא</label></div>
@@ -163,14 +163,16 @@ const NOTOPIC='הנושא המדויק ייקבע בשבוע שלפני הפרס
 const rowTitle=r=>r.title||(r.kind==='news'?'חידוש/עדכון ב-':(KIND[r.kind]||r.label||'')+' ב-')+(r.topic||'');
 /* החלונות הקופצים: תכנון התוכן, ותסריט לכל סרטון */
 const ROWS={};
-const scrBtn=r=>r.status==='cancelled'?'':'<div><button type="button" class="scr" data-d="'+esc(r.date)+'" aria-haspopup="dialog">התסריט ושינוי תוכן</button></div>';
+/* פוסט שפורסם: רק התסריט, בלי שינוי תוכן */
+const hasScript=r=>!!(r.script&&Array.isArray(r.script.parts)&&r.script.parts.length);
+const scrBtn=r=>r.status==='cancelled'||(r.status==='published'&&!hasScript(r))?'':'<div><button type="button" class="scr" data-d="'+esc(r.date)+'" aria-haspopup="dialog">'+(r.status==='published'?'התסריט':'התסריט ושינוי תוכן')+'</button></div>';
 const dlg=document.getElementById('dlg'), $=id=>document.getElementById(id);
 let cur=null;
 function fillScript(r){
   const s=r.script&&Array.isArray(r.script.parts)&&r.script.parts.length?r.script:null;
   const draft=s&&s.kind==='draft';
   const made=r.status==='prepared'||r.status==='published';
-  $('dstate').textContent=s?(draft?'טיוטת תסריט. אפשר לשנות תוכן עד הלילה שלפני הפרסום':'התסריט הסופי. הסרטון כבר הופק, ושינוי בו דורש הפקה מחדש'):(made?'הסרטון כבר הופק':'עוד אין תסריט לסרטון הזה');
+  $('dstate').textContent=r.status==='published'?'הסרטון פורסם':s?(draft?'טיוטת תסריט. אפשר לשנות תוכן עד הלילה שלפני הפרסום':'התסריט הסופי. הסרטון כבר הופק, ושינוי בו דורש הפקה מחדש'):(made?'הסרטון כבר הופק':'עוד אין תסריט לסרטון הזה');
   $('dstate').className='state'+(s?'':' none');
   const box=$('dtext');box.replaceChildren();
   const p=(t,tag)=>{const e=document.createElement(tag||'p');e.textContent=t;return e};
@@ -184,6 +186,7 @@ function openDlg(key){
   cur=key;const r=ROWS[key];
   if(key==='general'){$('dh').textContent=GENERAL_TITLE;$('dsub').textContent=GENERAL_SUB;$('dgen').hidden=false;$('dscr').hidden=true;$('askh').textContent='בקשה לשינוי התהליך כולו'}
   else{if(!r)return;$('dh').textContent=rowTitle(r);$('dsub').textContent='יום '+(r.weekday||'')+', '+dm(r.date)+(r.topic||r.tool?' · '+(r.topic||r.tool):'');$('dgen').hidden=true;$('dscr').hidden=false;fillScript(r);$('askh').textContent='בקשה לשינוי התסריט'}
+  $('abox').style.display=r&&r.status==='published'?'none':'';
   setAsk(key,r);
   if(!dlg.open)dlg.showModal();
   dlg.querySelector('.body').scrollTop=0;
