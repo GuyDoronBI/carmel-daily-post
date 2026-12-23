@@ -669,33 +669,45 @@ h1 em{{color:{C['accent']}}}
     _shot(html, out, 1280, 720, "thumb.html"); print("thumbnail", out)
 
 
+def site_cover_html(title, shot, waves, icons=(), view=(680, 0, 0), font_face=FONT_FACE):
+    """The page behind site_cover(). The file is 1024x1024, but the website shows only the middle 16:9 band (y 224-800), and on the
+    category page a white title bar covers the top of that band (down to about y 365). So the title sits at y 380-610 and the screen under it. view = the screen's width and its offset inside the 680x470 panel."""
+    dark, mid, deep = C.get("site_bg", "#14163F"), C["bg_mid"], C["bg_deep"]
+    chips = "".join(f'<div class="ic i{i}">{x}</div>' for i, x in enumerate(list(icons)[:2]))
+    return f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{font_face}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1024px;height:1024px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;
+background:radial-gradient(circle at 12% 66%,{mid} 0,transparent 46%),radial-gradient(circle at 90% 34%,{deep} 0,transparent 52%),{dark}}}
+.dots{{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.10) 2px,transparent 2.6px) 0 0/38px 38px}}
+.w{{position:absolute;top:252px;left:50%;transform:translateX(-50%);width:300px}}
+.t{{position:absolute;top:378px;left:44px;right:44px;height:236px;display:flex;align-items:center;justify-content:center}}
+h1{{font-size:98px;font-weight:900;color:#fff;line-height:1.14;text-align:center;text-wrap:balance;text-shadow:0 6px 22px rgba(0,0,0,.45)}}
+h1 em{{font-style:normal;background:linear-gradient(90deg,{C['accent']},{C['highlight']});-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45));-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}}
+.p{{position:absolute;top:640px;left:172px;width:680px;height:470px;border-radius:22px;border:3px solid {C['accent']};background:#fff url('{shot}') {view[1]:.0f}px {view[2]:.0f}px/{view[0]:.0f}px auto no-repeat;box-shadow:0 0 46px rgba(141,198,63,.45)}}
+.ic{{position:absolute;top:672px;width:92px;height:92px;border-radius:24px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);font-size:50px;display:flex;align-items:center;justify-content:center}}
+.i0{{right:42px}} .i1{{left:42px}}
+bdi{{unicode-bidi:isolate;direction:ltr;white-space:nowrap}}
+</style></head><body><div class="dots"></div><img class="w" src="{waves}"><div class="t"><h1>{title}</h1></div><div class="p"></div>{chips}
+<script>
+function fit(){{var h=document.querySelector('h1'),f=98;h.style.fontSize=f+'px';while((h.offsetHeight>236||h.scrollWidth>936)&&f>44){{f-=2;h.style.fontSize=f+'px'}}}}
+fit();document.fonts.ready.then(fit);
+</script></body></html>"""
+
+
 def site_cover(out):
-    """Website featured image 1024x1024 (Carmel, 26.11): the video's name as the title, only the waves from the logo, a background tied to the video."""
+    """Website featured image 1024x1024: strong dark background, the video's question large in the middle and a clear screen from the video under it,
+    like the other covers on the site (Tzafnat, 23.12.2026). Only the waves from the logo (Tzafnat, 26.11)."""
     waves = BRAND.get("logo_waves")
     if not waves: return
     st = SPEC.get("thumb_state") or S["demo"][len(S["demo"]) // 2]["state"]
-    title = SPEC.get("site_title") or re.sub("<[^>]+>", "", S["intro"]["name"])
-    if LIGHT:   # light: the screen faded into the light background, navy title (Tzafnat 14.12: lighter background)
-        INK = LT.get("ink", "#2B2C76"); BGL = LT.get("bg_base", "#F7F9F4")
-        html = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
-*{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1024px;height:1024px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;background:{BGL}}}
-.bg{{position:absolute;inset:0;background:url('{(STATES / (st + '.png')).as_uri()}') center/cover;filter:blur(3px);opacity:.35}}
-.tint{{position:absolute;inset:0;background:linear-gradient(180deg,rgba({','.join(map(str, hexrgb(BGL)))},.35),{BGL} 72%)}}
-.w{{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:520px}}
-h1{{position:absolute;right:70px;left:70px;bottom:110px;font-size:92px;font-weight:900;color:{INK};line-height:1.1;text-align:center}}
-bdi{{unicode-bidi:isolate;direction:ltr}}
-</style></head><body><div class="bg"></div><div class="tint"></div><img class="w" src="{(BRAND_DIR / waves).as_uri()}"><h1>{title}</h1></body></html>"""
-        _shot(html, out, 1024, 1024, "site_cover.html"); print("site cover", out); return
-    html = f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{FONT_FACE}
-*{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1024px;height:1024px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;background:{C['bg_dark']}}}
-.bg{{position:absolute;inset:0;background:url('{(STATES / (st + '.png')).as_uri()}') center/cover;filter:blur(3px) saturate(.9);opacity:.55}}
-.tint{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,61,58,.35),{C['bg_dark']} 78%)}}
-.w{{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:520px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.35))}}
-h1{{position:absolute;right:70px;left:70px;bottom:110px;font-size:92px;font-weight:900;color:#fff;line-height:1.1;text-align:center;text-shadow:0 8px 26px rgba(0,0,0,.5)}}
-bdi{{unicode-bidi:isolate;direction:ltr}}
-</style></head><body><div class="bg"></div><div class="tint"></div><img class="w" src="{(BRAND_DIR / waves).as_uri()}"><h1>{title}</h1></body></html>"""
+    title = SPEC.get("site_title") or (COVER or {}).get("q") or S["intro"]["name"]
+    title = re.sub(r"</?(?!/?(?:em|bdi)\b)[a-z][^>]*>", " ", title)   # keep only the highlight and the direction marks
+    # the part of the screen that this step shows in the video, large enough to read; only the top 160 px of the panel are seen on the website
+    cx, cy, z = next((d.get("cam") for d in S["demo"] if d["state"] == st and d.get("cam")), None) or (0.5, 0.35, 1.2)
+    with Image.open(STATES / (st + ".png")) as im: ratio = im.height / im.width
+    w = 680 * min(max(z, 1.3), 1.8); h = w * ratio
+    view = (w, min(0, max(674 - w, 337 - cx * w)), min(0, max(464 - h, 90 - cy * h)))
+    html = site_cover_html(title, (STATES / (st + ".png")).as_uri(), (BRAND_DIR / waves).as_uri(), [v[0] for v in (COVER or {}).get("value", [])], view)
     _shot(html, out, 1024, 1024, "site_cover.html"); print("site cover", out)
 
 
