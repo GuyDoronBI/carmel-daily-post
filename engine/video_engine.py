@@ -671,7 +671,7 @@ h1 em{{color:{C['accent']}}}
 
 def site_cover_html(title, shot, waves, icons=(), view=(680, 0, 0), font_face=FONT_FACE):
     """The page behind site_cover(). The file is 1024x1024, but the website shows only the middle 16:9 band (y 224-800), and on the
-    category page a white title bar covers the top of that band (down to about y 365). So the title sits at y 380-610 and the screen under it. view = the screen's width and its offset inside the 680x470 panel."""
+    category page a white title bar covers the top of that band (down to about y 365). So the title sits at y 380-610 and the screen under it. The logo waves sit at the top middle of the square (y 84-165), like the other covers in the site's gallery (Tzafnat, 23.12.2026). view = the screen's width and its offset inside the 680x470 panel."""
     dark, mid, deep = C.get("site_bg", "#14163F"), C["bg_mid"], C["bg_deep"]
     chips = "".join(f'<div class="ic i{i}">{x}</div>' for i, x in enumerate(list(icons)[:2]))
     return f"""<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{font_face}
@@ -679,7 +679,7 @@ def site_cover_html(title, shot, waves, icons=(), view=(680, 0, 0), font_face=FO
 body{{width:1024px;height:1024px;overflow:hidden;position:relative;font-family:'Heebo',Arial,sans-serif;direction:rtl;
 background:radial-gradient(circle at 12% 66%,{mid} 0,transparent 46%),radial-gradient(circle at 90% 34%,{deep} 0,transparent 52%),{dark}}}
 .dots{{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.10) 2px,transparent 2.6px) 0 0/38px 38px}}
-.w{{position:absolute;top:252px;left:50%;transform:translateX(-50%);width:300px}}
+.w{{position:absolute;top:84px;left:50%;transform:translateX(-50%);width:430px;filter:drop-shadow(0 0 5px rgba(255,255,255,.75)) drop-shadow(0 0 14px rgba(255,255,255,.35))}}
 .t{{position:absolute;top:378px;left:44px;right:44px;height:236px;display:flex;align-items:center;justify-content:center}}
 h1{{font-size:98px;font-weight:900;color:#fff;line-height:1.14;text-align:center;text-wrap:balance;text-shadow:0 6px 22px rgba(0,0,0,.45)}}
 h1 em{{font-style:normal;background:linear-gradient(90deg,{C['accent']},{C['highlight']});-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45));-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none}}
