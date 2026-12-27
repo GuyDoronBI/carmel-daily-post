@@ -25,6 +25,7 @@ MARKS = re.compile("[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 HEB = re.compile("[\u0590-\u05ff]")
 URL = re.compile(r"https?://\S+")
 LI_HEAD = "קישור לסרטון:"
+TAG = "#כרמל_הדרכה"  # in every post (Tzafnat, Guy 27.12.2026)
 
 
 def fail(msg):
@@ -65,6 +66,15 @@ def check_text(text):
         fail("אין קישור בשורת המקור הרשמי")
     if any(not URL.fullmatch(l) for l in tail):
         fail("המקור הרשמי צריך להיות החלק האחרון בפוסט: אחריו מותרים רק הקישורים שלו וההאשטגים")
+
+
+def check_tag(text):
+    """Only with --check (before the draft is saved): a post that is already prepared is never held back for it."""
+    tags = text.rstrip().split("\n")[-1].split()
+    if not tags or tags[0] != TAG or text.count(TAG) != 1:
+        fail(f"שורת ההאשטגים צריכה להתחיל ב-{TAG}, פעם אחת, ואחריו 5 האשטגים באנגלית")
+    if len(tags) != 6 or any(not re.fullmatch(r"#[A-Za-z0-9]+", x) for x in tags[1:]):
+        fail(f"אחרי {TAG} צריכים להיות 5 האשטגים באנגלית")
 
 
 def linkedin(text, video):
@@ -108,6 +118,8 @@ def main():
         fail(f"הקישור לסרטון לא נראה כמו קישור ל-Shorts: {video}")
     text = draft.get("text") or ""
     check_text(text)
+    if chk:
+        check_tag(text)
     li = linkedin(text, video)
     t, d = youtube(draft.get("yt_title") or "", draft.get("yt_desc") or "")
     if chk:
