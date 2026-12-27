@@ -106,12 +106,15 @@ main.wrap{padding-bottom:56px}
 .rq .m{font-size:13px;color:var(--soft)}
 .rq .tx{white-space:pre-wrap;overflow-wrap:anywhere}
 .rq .st{margin-right:6px}
+.cfq{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0!important;padding:12px 14px;border-radius:12px;background:var(--sky);max-height:32vh;overflow-y:auto}
+.cfb{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cfb .scr{margin-top:0}
 @media(max-width:560px){.dlg{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:18px 18px 0 0}.dlg header{padding:14px 16px 12px}.dlg .body{padding:2px 16px 20px}.dlg h2{font-size:20px}}
 </style>
 <dialog class="dlg" id="dlg" aria-labelledby="dh">
   <header><div><h2 id="dh"></h2><p class="sub" id="dsub"></p></div><button type="button" class="x" id="dx" aria-label="סגירת החלון">×</button></header>
   <div class="body">
-    <div id="dgen"><ul><li><b>סוג הפוסט נקבע לפי היום:</b> ביום ראשון טיפ יומי, ביום שני חידוש יומי, ביום שלישי טעות נפוצה והתיקון שלה, ביום רביעי טיפ להטמעה, וביום חמישי רעיון מוכן להעתקה. בשישי ובשבת אין פוסט.</li><li><b>הנושא מתחלף לפי סבב קבוע:</b> Copilot, ‏Copilot Cowork, ‏Claude, ‏Claude Code, ‏Office with Copilot, ‏Planner, ‏Power Automate, ‏Power BI, ‏Teams, ‏OneDrive ו-Power Platform. נושאי ההטמעה של M365 ושל Copilot נכנסים רק בימי רביעי.</li><li><b>התכנון זז כל יום:</b> בכל בוקר, מראשון עד חמישי, התכנון מתקדם ותמיד מראה 30 יום קדימה. לכל יום חדש נבחר דבר אחד מעשי מתוך התיעוד הרשמי של Microsoft או של Anthropic, ונושא שכבר פורסם לא חוזר.</li><li><b>החידוש היומי נקבע מאוחר יותר:</b> החידוש של יום שני נבחר רק בשבוע שלפני הפרסום, כדי שיהיה עדכני. עד אז מופיע שם התוכנה בלבד.</li><li><b>מה שתוכנן נשאר:</b> נושא מתחלף רק אם היכולת השתנתה, אם הוא חוזר על פוסט שפורסם, או אם יצא חידוש חשוב יותר. נושא שהנחיתם עליו נשאר קבוע.</li><li><b>הדוגמאות מתחלפות:</b> בכל פוסט יש דוגמה מתחום עסקי אחר משלושת הפוסטים האחרונים, למשל רכש, מכירות או תפעול.</li><li><b>המבנה של כל סרטון קבוע:</b> שאלה, הבעיה, שם הנושא, הדגמה בכמה שלבים, שימושים נוספים, מה חשוב לדעת ומסר לסיום. האורך הוא 60 עד 100 שניות.</li><li><b>התסריט:</b> לכל סרטון נכתב תסריט 30 יום מראש, ולחידוש היומי בשבוע שלפני הפרסום. שינוי תוכן מעדכן את התסריט כאן, והסרטון מופק ממנו לפנות בוקר ביום הפרסום, אחרי בדיקה נוספת מול המקורות.</li></ul></div>
+    <div id="dgen"><ul><li><b>סוג הפוסט נקבע לפי היום:</b> ביום ראשון טיפ יומי, ביום שני חידוש יומי, ביום שלישי טעות נפוצה והתיקון שלה, ביום רביעי טיפ להטמעה, וביום חמישי רעיון מוכן להעתקה. בשישי ובשבת אין פוסט.</li><li><b>הנושא מתחלף לפי סבב קבוע:</b> Copilot, ‏Copilot Cowork, ‏Claude, ‏Claude Code, ‏Office with Copilot, ‏Planner, ‏Power Automate, ‏Power BI, ‏Teams, ‏OneDrive ו-Power Platform. נושאי ההטמעה של M365 ושל Copilot נכנסים רק בימי רביעי.</li><li><b>התכנון זז כל יום:</b> בכל בוקר, מראשון עד חמישי, התכנון מתקדם ותמיד מראה 30 יום קדימה. לכל יום חדש נבחר דבר אחד מעשי מתוך התיעוד הרשמי של Microsoft או של Anthropic, ונושא שכבר פורסם לא חוזר.</li><li><b>החידוש היומי נקבע מאוחר יותר:</b> החידוש של יום שני נבחר רק בשבוע שלפני הפרסום, כדי שיהיה עדכני. עד אז מופיע שם התוכנה בלבד.</li><li><b>מה שתוכנן נשאר:</b> נושא מתחלף רק אם היכולת השתנתה, אם הוא חוזר על פוסט שפורסם, או אם יצא חידוש חשוב יותר. נושא שהנחיתם עליו נשאר קבוע.</li><li><b>שינוי בכל הפוסטים:</b> הנחיה שנכתבת כאן, למטה, חלה על כל הפוסטים, 30 יום קדימה. לפני השמירה נפתח חלון אישור. בלי אישור שום דבר לא נשמר, ואחרי אישור התכנון נבנה מחדש לפי ההנחיה.</li><li><b>הדוגמאות מתחלפות:</b> בכל פוסט יש דוגמה מתחום עסקי אחר משלושת הפוסטים האחרונים, למשל רכש, מכירות או תפעול.</li><li><b>המבנה של כל סרטון קבוע:</b> שאלה, הבעיה, שם הנושא, הדגמה בכמה שלבים, שימושים נוספים, מה חשוב לדעת ומסר לסיום. האורך הוא 60 עד 100 שניות.</li><li><b>התסריט:</b> לכל סרטון נכתב תסריט 30 יום מראש, ולחידוש היומי בשבוע שלפני הפרסום. שינוי תוכן מעדכן את התסריט כאן, והסרטון מופק ממנו לפנות בוקר ביום הפרסום, אחרי בדיקה נוספת מול המקורות.</li></ul></div>
     <div id="dscr" hidden><span class="state" id="dstate"></span><div id="dtext"></div></div>
     <section class="askbox" id="abox" style="background:none;padding:0"><h3 id="askh" hidden></h3>
       <div id="cform" style="display:none">
@@ -124,6 +127,17 @@ main.wrap{padding-bottom:56px}
         <div id="askprev" style="display:none"><h3>שינויים קודמים</h3><ul class="rq" id="askl"></ul></div>
       </div>
       <button type="button" class="pbtn" id="asklink" aria-haspopup="dialog"><span aria-hidden="true">✎</span> שינוי תוכן</button></section>
+  </div>
+</dialog>
+<dialog class="dlg" id="conf" aria-labelledby="cfh2">
+  <header><div><h2 id="cfh2">שינוי בכל הפוסטים</h2><p class="sub">אישור לפני שמירה</p></div></header>
+  <div class="body">
+    <p style="margin-top:14px"><b>כל הפוסטים מעכשיו, 30 יום קדימה, ישתנו לפי ההנחיה הזאת:</b></p>
+    <p class="cfq" id="cftx"></p>
+    <p>אחרי האישור התכנון של כל הפוסטים ייבנה מחדש. פוסט שכבר הוכן או פורסם, ופוסט שכבר קיבל הנחיה משלו, יישארו כמו שהם.</p>
+    <p>הנחיה שלא נוגעת לפוסטים עצמם, למשל תקלה באתר, תטופל בנפרד והתכנון לא ישתנה.</p>
+    <p><b>לאשר את השינוי?</b></p>
+    <div class="cfb"><button type="button" class="pbtn" id="cfyes">כן, לשנות את כל הפוסטים</button><button type="button" class="scr" id="cfno">לא, לבטל את השינוי</button></div>
   </div>
 </dialog>
 <dialog class="dlg" id="pop" aria-labelledby="ph">
@@ -222,16 +236,33 @@ function paintAsk(){
     return li}));
 }
 $('askt').addEventListener('input',()=>store.set(dk(cur),$('askt').value));
+/* שינוי בכל הפוסטים נשמר רק אחרי אישור בחלון נפרד. בלי אישור השינוי מתבטל ולא נשמר */
+const conf=$('conf');
+const confirmAll=text=>new Promise(done=>{
+  $('cftx').textContent=text;
+  let ok=false;
+  const yes=()=>{ok=true;conf.close()},no=()=>conf.close();
+  $('cfyes').addEventListener('click',yes);$('cfno').addEventListener('click',no);
+  conf.addEventListener('close',()=>{$('cfyes').removeEventListener('click',yes);$('cfno').removeEventListener('click',no);done(ok)},{once:true});
+  conf.showModal();conf.querySelector('.body').scrollTop=0;$('cfno').focus();
+});
 $('asks').addEventListener('click',async()=>{
   const text=$('askt').value.trim(),key=cur,r=ROWS[key],by=who();
   if(!by){$('askm').textContent='חסר השם של מי שכותב.';return}
   if(!text){$('askm').textContent='חסר תיאור של השינוי.';$('askt').focus();return}
   if(!RQ.db||RQ.busy)return;
-  RQ.busy=true;$('asks').disabled=true;$('askm').textContent='שומר…';
+  const all=key==='general';
+  RQ.busy=true;$('asks').disabled=true;
+  if(all&&!(await confirmAll(text))){
+    store.set(dk(key),'');RQ.busy=false;$('asks').disabled=false;
+    if(cur===key){$('askt').value='';$('askm').textContent='השינוי בוטל ולא נשמר. הפוסטים נשארים כמו שהם.'}
+    return;
+  }
+  $('askm').textContent='שומר…';
   try{
     const id='r-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
-    await RQ.db.doc('requests/'+id).set({scope:key==='general'?'general':'video',date:key==='general'?'':key,title:r?rowTitle(r):'',by,byId:RQ.byId||'',text,at:new Date().toISOString(),status:'new',note:''});
-    store.set(dk(key),'');if(cur===key){$('askt').value='';$('askm').textContent='נשמר.'}
+    await RQ.db.doc('requests/'+id).set({scope:key==='general'?'general':'video',date:key==='general'?'':key,title:r?rowTitle(r):'',by,byId:RQ.byId||'',text,at:new Date().toISOString(),status:'new',note:'',...(all?{approved:true,approvedAt:new Date().toISOString()}:{})});
+    store.set(dk(key),'');if(cur===key){$('askt').value='';$('askm').textContent=all?'השינוי אושר ונשמר. התכנון ייבנה מחדש, ויתעדכן כאן בסיום.':'נשמר.'}
   }catch(e){if(cur===key)$('askm').textContent='השינוי לא נשמר. הטקסט נשאר בשדה, ואפשר לנסות שוב.'}
   RQ.busy=false;$('asks').disabled=false;
 });

@@ -20,6 +20,8 @@ Usage (through tools/plan.py, same arguments): python3 tools/plan.py carmel <pla
   last 14 days stay as history; other past rows are dropped.
 - The plan page is shared with Carmel Hadracha: plan.json holds only what they may see (no preview links, no emails, no notes
   about other routines).
+- "rule" in content.plan (Guy, 27.12.2026: an approved change to all posts holds for the new days too): this file still adds the new
+  rows by the rotation and prints them in "added" together with "rule"; the prepare run then sets their topic by the rule (PREPARE.md 2C).
 Prints a JSON summary. Exit 0.
 """
 import json, re, sys
@@ -119,12 +121,13 @@ def next_topic(prev, kind):
         t = TOPICS[(i + j) % len(TOPICS)]
         if fits(t, kind): return t
     return TOPICS[(i + 1) % len(TOPICS)]
+added = []
 for i in range(AHEAD + 1):
     d = today + timedelta(days=i); key = WD[d.weekday()]
     if key not in DAYS or key in C.get("no_post_days", []): continue
     ds = d.isoformat()
     if ds in rows: continue
-    kind = DAYS[key]["kind"]
+    kind = DAYS[key]["kind"]; added.append(ds)
     rows[ds] = {"date": ds, "weekday": HE[key], "kind": kind, "label": DAYS[key]["label"],
                 "topic": next_topic(prev_topic(ds), kind), "status": "planned", "title": "", "desc": ""}
 
@@ -139,7 +142,7 @@ for d, r in rows.items():
 out = {"profile": prof_id, "updated": datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M"), "today": today.isoformat(),
        "days_ahead": AHEAD, "detail_days": NEWS_DETAIL, "detail_days_other": DETAIL, "rows": [rows[d] for d in sorted(rows)], "used": used}
 plan_path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-print(json.dumps({"today": rows.get(today.isoformat()),
+print(json.dumps({"today": rows.get(today.isoformat()), "added": added, "rule": CFG.get("rule"),
                   "needs_detail": [d for d, r in sorted(rows.items()) if r.get("needs_detail")],
                   "locked": [d for d, r in sorted(rows.items()) if r.get("locked")],
                   "used": len(used), "used_dates": sorted({u["date"] for u in published})[-5:],
